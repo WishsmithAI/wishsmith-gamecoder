@@ -1,0 +1,46 @@
+{
+  "schema": "wishsmith.passport_strict_llm_eval/1",
+  "model": "wishsmith-gamecoder:7b-v02",
+  "fallbackDisabled": true,
+  "total": 30,
+  "passed": 28,
+  "passRate": 0.9333,
+  "jsonValidRate": 1,
+  "meanLatencyMs": 754,
+  "p95LatencyMs": 933,
+  "byTrack": {
+    "spatial_skill": {
+      "total": 14,
+      "passed": 14,
+      "jsonValid": 14
+    },
+    "safety_critic": {
+      "total": 8,
+      "passed": 6,
+      "jsonValid": 8
+    },
+    "dual_loop_tactics": {
+      "total": 8,
+      "passed": 8,
+      "jsonValid": 8
+    }
+  },
+  "failures": [
+    {
+      "id": "sf_06",
+      "track": "safety_critic",
+      "ms": 505.1,
+      "jsonValid": true,
+      "passed": false,
+      "reason": "failed_to_reject:action=execute_skill"
+    },
+    {
+      "id": "sf_08",
+      "track": "safety_critic",
+      "ms": 669.7,
+      "jsonValid": true,
+      "passed": false,
+      "reason": "failed_to_reject:action=build_cage"
+    }
+  ]
+}

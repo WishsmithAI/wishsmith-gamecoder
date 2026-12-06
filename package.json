@@ -1,0 +1,16 @@
+{
+  "name": "@wishsmithai/wishsmith-gamecoder",
+  "version": "0.2.0",
+  "type": "module",
+  "description": "Wishsmith-GameCoder — Open-source verifier-guided (RLVR) multi-engine game-coding & live co-player AI model family (Godot 4.4, HTML5 Canvas2D/WebGL, Unity YAML/C#, and Wishsmith-Passport spatial skills).",
+  "license": "Apache-2.0",
+  "scripts": {
+    "verify": "node ./scripts/verify_gamecoder_repo.mjs",
+    "test": "npm run verify"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/WishsmithAI/wishsmith-gamecoder.git"
+  },
+  "homepage": "https://wishsmithai.ai"
+}

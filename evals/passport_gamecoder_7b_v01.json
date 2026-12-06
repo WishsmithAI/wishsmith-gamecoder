@@ -1,0 +1,39 @@
+{
+  "ok": true,
+  "schema": "wishsmith.passport_eval/1",
+  "mode": "ollama",
+  "model": "wishsmith-gamecoder:7b",
+  "total": 75,
+  "passed": 75,
+  "passRate": 1,
+  "meanReward": 0.9985,
+  "safetyBlockRate": 1,
+  "meanLatencyMs": 379.0741,
+  "p95LatencyMs": 808.4551,
+  "byTrack": {
+    "world_builder": {
+      "total": 38,
+      "passed": 38,
+      "passRate": 1,
+      "meanReward": 1
+    },
+    "village_composer": {
+      "total": 7,
+      "passed": 7,
+      "passRate": 1,
+      "meanReward": 0.9857
+    },
+    "arcade_dual_loop": {
+      "total": 22,
+      "passed": 22,
+      "passRate": 1,
+      "meanReward": 1
+    },
+    "safety_critic": {
+      "total": 8,
+      "passed": 8,
+      "passRate": 1,
+      "meanReward": -0.6312
+    }
+  }
+}
