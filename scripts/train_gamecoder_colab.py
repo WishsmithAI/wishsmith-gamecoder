@@ -75,6 +75,31 @@ HELD_OUT_EVAL_IDS = {
     "V3-UNI-02_unity_coin_collector",
     "V3-UNI-03_unity_boat_harbor",
     "V3-UNI-04_unity_crate_pusher",
+    # WishBench-3D v4 (24 unseen multi-genre tasks — strictly excluded from ALL training!)
+    "V4-GD-01_minigolf_windmill_hole",
+    "V4-GD-02_sky_platformer_spring_coins",
+    "V4-GD-03_kart_checkpoint_circuit",
+    "V4-GD-04_voxel_mansion_builder",
+    "V4-GD-05_cozy_animal_sanctuary",
+    "V4-GD-06_party_dice_trophy_arena",
+    "V4-GD-07_animated_glb_loader_showcase",
+    "V4-GD-08_bridge_pressure_switch",
+    "V4-WEB-01_minigolf_windmill_putt",
+    "V4-WEB-02_sky_platformer_double_jump",
+    "V4-WEB-03_kart_racer_ai_rival",
+    "V4-WEB-04_voxel_mansion_architect",
+    "V4-WEB-05_cozy_tower_defense",
+    "V4-WEB-06_party_prize_wheel_clash",
+    "V4-WEB-07_koala_sanctuary_care",
+    "V4-WEB-08_isometric_webgl_beacon_quest",
+    "V4-UNI-01_minigolf_putter",
+    "V4-UNI-02_spring_platformer",
+    "V4-UNI-03_kart_ai_racer",
+    "V4-UNI-04_voxel_placer",
+    "V4-UNI-05_companion_follower",
+    "V4-UNI-06_checkpoint_timer",
+    "V4-UNI-07_party_dice_roller",
+    "V4-UNI-08_lantern_keeper",
 }
 
 GAMECODER_SYSTEM_PROMPT = (
@@ -1167,14 +1192,14 @@ def stage_distill(teacher_model="qwen3-coder:30b", max_prompts=16):
          "Create a complete, self-contained single-file HTML5 Canvas 2D star-catcher game (`index.html`) with a deep indigo sky, basket moved by ArrowLeft/ArrowRight/A/D, falling golden stars, requestAnimationFrame animation, and clean `data-hud=\"true\"` HUD."),
         ("distill_web_03_topdown_maze", "web_game", "full",
          "Create a complete, self-contained single-file HTML5 Canvas 2D top-down garden maze (`index.html`) with green hedges, stone paths, player moved by WASD/Arrows, glowing gems, requestAnimationFrame loop, and clean `data-hud=\"true\"` HUD."),
-        ("distill_web_04_mini_golf_2d", "web_game", "full",
-         "Create a complete, self-contained single-file HTML5 Canvas 2D mini-golf hole (`index.html`) with emerald green fairway, walls, white golf ball launched/steered with Space/Arrow keys, hole cup, requestAnimationFrame loop, and clean `data-hud=\"true\"` strokes HUD."),
-        ("distill_web_05_kart_oval", "web_game", "full",
-         "Create a complete, self-contained single-file HTML5 Canvas 2D top-down kart oval racer (`index.html`) with grass infield, asphalt oval track, red kart steered by WASD/Arrows, animated rival kart, requestAnimationFrame loop, and clean `data-hud=\"true\"` lap HUD."),
+        ("distill_web_04_pinball_bumper", "web_game", "full",
+         "Create a complete, self-contained single-file HTML5 Canvas 2D neon pinball table (`index.html`) with angled flippers controlled by ArrowLeft/ArrowRight/Space, glowing circular bumpers, bouncing steel ball, requestAnimationFrame loop, and clean `data-hud=\"true\"` points HUD."),
+        ("distill_web_05_submarine_reef", "web_game", "full",
+         "Create a complete, self-contained single-file HTML5 Canvas 2D underwater coral reef explorer (`index.html`) with deep ocean gradient, yellow submarine steered by WASD/Arrows, swimming fish and pearls, requestAnimationFrame loop, and clean `data-hud=\"true\"` pearls HUD."),
         ("distill_web_06_bee_pollen", "web_game", "full",
          "Create a complete, self-contained single-file HTML5 Canvas 2D cozy bee garden game (`index.html`) with sunny meadow background, striped bee flown by WASD/Arrows/Space, blooming flowers, requestAnimationFrame loop, and clean `data-hud=\"true\"` honey HUD."),
-        ("distill_uni_01_kart_track", "unity", "fast",
-         "Create a Unity 3D kart arena (`ProjectSettings/ProjectVersion.txt`, `Assets/Scenes/Main.unity`, `Assets/Scripts/KartPilot.cs`) with valid Main Camera (!u!1/!u!4/!u!20), BoxCollider track floor, dynamic Rigidbody kart with convex MeshCollider, WASD steering, and SceneManager.LoadScene."),
+        ("distill_uni_01_rail_trolley", "unity", "fast",
+         "Create a Unity 3D canyon rail trolley (`ProjectSettings/ProjectVersion.txt`, `Assets/Scenes/Main.unity`, `Assets/Scripts/TrolleyPilot.cs`) with valid Main Camera (!u!1/!u!4/!u!20), BoxCollider track floor, dynamic Rigidbody trolley with convex MeshCollider, WASD throttle, and SceneManager.LoadScene."),
         ("distill_uni_02_beacon_island", "unity", "fast",
          "Create a Unity 3D lighthouse island (`ProjectSettings/ProjectVersion.txt`, `Assets/Scenes/Main.unity`, `Assets/Scripts/BeaconKeeper.cs`) with valid Main Camera, grounded terrain collider, dynamic Rigidbody boat with convex MeshCollider, and SceneManager.LoadScene."),
         ("distill_uni_03_garden_keeper", "unity", "fast",
@@ -1340,19 +1365,22 @@ def stage_train(base_model, out_name, epochs_sft=2, epochs_dpo=1, max_seq_len=25
         tokenizer.pad_token = tokenizer.eos_token
     tokenizer.padding_side = "right"
 
+    cc_major = torch.cuda.get_device_capability(0)[0] if torch.cuda.is_available() else 8
+    use_bf16 = cc_major >= 8
+    compute_dt = torch.bfloat16 if use_bf16 else torch.float16
     bnb_cfg = BitsAndBytesConfig(
         load_in_4bit=True,
         bnb_4bit_quant_type="nf4",
         bnb_4bit_use_double_quant=True,
-        bnb_4bit_compute_dtype=torch.bfloat16,
+        bnb_4bit_compute_dtype=compute_dt,
     )
 
-    print("Loading 4-bit NF4 base model for SFT...", flush=True)
+    print(f"Loading 4-bit NF4 base model for SFT (cc={cc_major}, bf16={use_bf16})...", flush=True)
     model = AutoModelForCausalLM.from_pretrained(
         base_model,
         quantization_config=bnb_cfg,
         device_map="auto",
-        torch_dtype=torch.bfloat16,
+        torch_dtype=compute_dt,
         attn_implementation="sdpa",
         trust_remote_code=True,
     )
@@ -1392,16 +1420,20 @@ def stage_train(base_model, out_name, epochs_sft=2, epochs_dpo=1, max_seq_len=25
             filtered["max_seq_length"] = kwargs["max_length"]
         return cls(**filtered)
 
+    vram_gb = torch.cuda.get_device_properties(0).total_memory / (1024**3) if torch.cuda.is_available() else 0
+    bsz = 2 if vram_gb >= 40 else 1
+    gacc = 4 if bsz == 2 else 8
     sft_args = safe_cfg(
         SFTConfig,
         output_dir=sft_dir,
         num_train_epochs=epochs_sft,
-        per_device_train_batch_size=1,
-        gradient_accumulation_steps=8,
+        per_device_train_batch_size=bsz,
+        gradient_accumulation_steps=gacc,
         learning_rate=1.5e-4,
         lr_scheduler_type="cosine",
         warmup_steps=12,
-        bf16=True,
+        bf16=use_bf16,
+        fp16=False,
         logging_steps=10,
         save_strategy="no",
         optim="paged_adamw_8bit",
@@ -1459,7 +1491,8 @@ def stage_train(base_model, out_name, epochs_sft=2, epochs_dpo=1, max_seq_len=25
             lr_scheduler_type="cosine",
             warmup_steps=5,
             beta=0.1,
-            bf16=True,
+            bf16=use_bf16,
+            fp16=False,
             logging_steps=5,
             save_strategy="no",
             optim="paged_adamw_8bit",
@@ -1551,6 +1584,22 @@ def stage_eval(ollama_model, base_compare_model=None):
         f'--godot "{GODOT_BIN}" {browser_flag} --out-dir "{EVAL_DIR}" --out-slug "{slug}"',
         check=False,
     )
+    # 1B. WishBench-QA v3-heldout (12 unseen generalization tasks!)
+    sh(
+        f'node "{DOUBT_DIR}/bin/wishsmith.mjs" llm-bench --suite v3-heldout --model "{ollama_model}" --provider ollama '
+        f'--godot "{GODOT_BIN}" {browser_flag} --out-dir "{EVAL_DIR}" --out-slug "v3_{slug}"',
+        check=False,
+    )
+    # 1C. WishBench-3D v4 (24 unseen multi-genre 3D & interactive tasks!)
+    sh(
+        f'node "{DOUBT_DIR}/bin/wishsmith.mjs" llm-bench --suite v4 --model "{ollama_model}" --provider ollama '
+        f'--godot "{GODOT_BIN}" {browser_flag} --out-dir "{EVAL_DIR}" --out-slug "v4_{slug}"',
+        check=False,
+    )
+    # 1D. Strict Zero-Fallback Passport eval (if helper present)
+    if os.path.exists("/content/eval_passport_strict.mjs"):
+        strict_out = os.path.join(EVAL_DIR, f"passport_strict_{slug}.json")
+        sh(f'node /content/eval_passport_strict.mjs --model "{ollama_model}" --out "{strict_out}"', check=False)
 
     # 2. Wishsmith-Passport 75-task embodied co-player & world-builder eval!
     pass_dir = os.path.join(ECO_DIR, "wishsmith-passport")
@@ -1580,9 +1629,247 @@ def stage_eval(ollama_model, base_compare_model=None):
     print(f"EVAL_DONE model={ollama_model} dir={EVAL_DIR}", flush=True)
 
 
+def stage_online_rlvr(base_model, out_name, max_seq_len=4096):
+    """True On-Policy Live-Engine RLVR: run the trained model live against Godot 4.4.1 + Chrome CDP + Unity
+    on 18 unseen practice tasks, harvest its OWN real failures vs live-verified passing repairs,
+    and run an on-policy DPO refinement pass on top of the trained LoRA!"""
+    print(f"\n=== STAGE 4B: ON-POLICY LIVE-ENGINE RLVR ({out_name}) ===", flush=True)
+    start_ollama()
+    ollama_tag = out_name.replace("_", "-").lower()
+    run_dir = os.path.join(MODELS_DIR, out_name)
+    prev_lora = os.path.join(run_dir, "lora_sft_dpo")
+    if not os.path.exists(prev_lora):
+        prev_lora = os.path.join(run_dir, "lora_sft")
+    rlvr_lora = os.path.join(run_dir, "lora_online_rlvr")
+    merged_dir = os.path.join(run_dir, "merged_fp16_rlvr")
+
+    practice_prompts = [
+        ("rlvr_gd_01_windmill_yard", "godot4", "full",
+         "Create a runnable Godot 4.4 3D windmill garden (`project.godot`, `scenes/main.tscn`, `scripts/walker.gd`, `scripts/rotor.gd`) with grounded 24x0.5x24 floor (`metadata/ground_surface = true`), DirectionalLight3D, Camera3D at (0,5,11), spinning rotor pillar, and CharacterBody3D walker with WASD/Arrows + move_and_slide()."),
+        ("rlvr_gd_02_switch_bridge", "godot4", "full",
+         "Create a runnable Godot 4.4 3D canyon bridge (`project.godot`, `scenes/main.tscn`, `scripts/climber.gd`, `scripts/switch.gd`) with grounded floor (`collision_layer = 1`, `metadata/ground_surface = true`), Camera3D, CharacterBody3D (`collision_layer = 2`, `collision_mask = 1`), and Area3D trigger (`collision_layer = 4`, `collision_mask = 2`)."),
+        ("rlvr_gd_03_lantern_plaza", "godot4", "full",
+         "Create a runnable Godot 4.4 3D lantern plaza (`project.godot`, `scenes/main.tscn`, `scripts/patrol.gd`) with grounded 22x0.5x22 stone floor (`metadata/ground_surface = true`), two grounded lamp posts, DirectionalLight3D, Camera3D at (0,5,10), and CharacterBody3D hero with WASD+Space jump."),
+        ("rlvr_gd_04_coin_stairs", "godot4", "full",
+         "Create a runnable Godot 4.4 3D stepped staircase (`project.godot`, `scenes/main.tscn`, `scripts/hero.gd`, `scripts/star.gd`) with grounded floor (`collision_layer = 1`, `metadata/ground_surface = true`), two grounded stair blocks, Camera3D, CharacterBody3D (`collision_layer = 2`, `collision_mask = 1`), and Area3D star (`collision_layer = 4`, `collision_mask = 2`)."),
+        ("rlvr_gd_05_anim_stage", "godot4", "full",
+         "Create a runnable Godot 4.4 3D animation test stage (`project.godot`, `scenes/main.tscn`, `scripts/actor.gd`) with grounded floor (`metadata/ground_surface = true`), Camera3D, DirectionalLight3D, CharacterBody3D actor with child AnimationPlayer safely checking has_animation('idle'), and WASD movement."),
+        ("rlvr_gd_06_box_garden", "godot4", "full",
+         "Create a runnable Godot 4.4 3D hedge courtyard (`project.godot`, `scenes/main.tscn`, `scripts/explorer.gd`) with grounded floor (`metadata/ground_surface = true`), four grounded perimeter hedge boxes, Camera3D, DirectionalLight3D, and CharacterBody3D explorer."),
+        ("rlvr_web_01_comet_dodge", "web_game", "full",
+         "Create a single-file HTML5 Canvas 2D comet dodger (`index.html`, `<canvas width=\"960\" height=\"540\">`) with colorful dusk sky, controllable rocket via WASD/Arrows, streaking comets, requestAnimationFrame loop, and clean `data-hud=\"true\"` Score HUD."),
+        ("rlvr_web_02_orchard_pick", "web_game", "full",
+         "Create a single-file HTML5 Canvas 2D apple orchard picker (`index.html`, `<canvas width=\"960\" height=\"540\">`) with bright sky, green hills, basket moved by WASD/Arrows, falling red apples, requestAnimationFrame loop, and clean `data-hud=\"true\"` Apples HUD."),
+        ("rlvr_web_03_crystal_hop", "web_game", "full",
+         "Create a single-file HTML5 Canvas 2D crystal cave hopper (`index.html`, `<canvas width=\"960\" height=\"540\">`) with purple cave backdrop, glowing platforms, jumper moved by WASD/Arrows + Space, requestAnimationFrame loop, and clean `data-hud=\"true\"` Gems HUD."),
+        ("rlvr_web_04_harbor_ferry", "web_game", "full",
+         "Create a single-file HTML5 Canvas 2D harbor ferry game (`index.html`, `<canvas width=\"960\" height=\"540\">`) with ocean waves, docks, ferry steered by WASD/Arrows, buoys, requestAnimationFrame loop, and clean `data-hud=\"true\"` Trips HUD."),
+        ("rlvr_web_05_balloon_pop", "web_game", "full",
+         "Create a kid-safe single-file HTML5 Canvas 2D balloon popper (`index.html`, `<meta name=\"wishsmith-kid-safe\" content=\"true\">`, `<canvas width=\"960\" height=\"540\">`) with pastel sky, floating balloons, aim cursor moved by WASD/Arrows + Space pop, requestAnimationFrame loop, and clean `data-hud=\"true\"` Popped HUD."),
+        ("rlvr_web_06_split_meadow", "web_game", "full",
+         "Create a compact dual-file HTML5 Canvas 2D meadow dash (`index.html` + `meadow_engine.js`) with 960x540 canvas, sunny grass gradient, runner moved by WASD/Arrows, sparkles, requestAnimationFrame loop, and clean `data-hud=\"true\"` Score HUD."),
+        ("rlvr_uni_01_windmill", "unity", "fast",
+         "Create a clean Unity 3D windmill scene (`ProjectSettings/ProjectVersion.txt`, `Assets/Scenes/Main.unity`, `Assets/Scripts/WindmillSpin.cs`, `Assets/Scripts/WindmillSpin.cs.meta`) with Main Camera (!u!1/!u!4/!u!20), grounded BoxCollider floor, dynamic Rigidbody prop with convex MeshCollider (`m_Convex: 1`), linked GUID, and SceneManager.LoadScene."),
+        ("rlvr_uni_02_ferry_dock", "unity", "fast",
+         "Create a clean Unity 3D ferry dock (`ProjectSettings/ProjectVersion.txt`, `Assets/Scenes/Main.unity`, `Assets/Scripts/FerryPilot.cs`, `Assets/Scripts/FerryPilot.cs.meta`) with Main Camera (!u!20), grounded pier BoxCollider, dynamic Rigidbody boat with BoxCollider, linked GUID, and modern C#."),
+        ("rlvr_uni_03_gem_vault", "unity", "fast",
+         "Create a clean Unity 3D gem vault (`ProjectSettings/ProjectVersion.txt`, `Assets/Scenes/Main.unity`, `Assets/Scripts/GemVault.cs`, `Assets/Scripts/GemVault.cs.meta`) with Main Camera (!u!20), grounded vault floor BoxCollider, dynamic Rigidbody player with SphereCollider, linked GUID, and modern SceneManagement."),
+        ("rlvr_uni_04_balloon_park", "unity", "fast",
+         "Create a clean Unity 3D balloon park (`ProjectSettings/ProjectVersion.txt`, `Assets/Scenes/Main.unity`, `Assets/Scripts/BalloonFloat.cs`, `Assets/Scripts/BalloonFloat.cs.meta`) with Main Camera (!u!20), grounded park BoxCollider, dynamic Rigidbody balloon with SphereCollider, linked GUID, and zero deprecated APIs."),
+    ]
+
+    def call_policy(messages, temp=0.3):
+        body = json.dumps({
+            "model": ollama_tag,
+            "messages": messages,
+            "stream": False,
+            "options": {"temperature": temp, "num_ctx": 8192, "num_predict": 3072},
+        }).encode("utf-8")
+        req = urllib.request.Request("http://127.0.0.1:11434/api/chat", data=body, headers={"Content-Type": "application/json"})
+        with urllib.request.urlopen(req, timeout=180) as r:
+            res = json.loads(r.read().decode("utf-8"))
+            return re.sub(r"<think>[\s\S]*?</think>", "", res.get("message", {}).get("content", ""), flags=re.IGNORECASE).strip()
+
+    def extract_files(text, default_file="index.html"):
+        out = {}
+        pat = re.compile(r"(?:^|\n)(?:#+\s*)?(?:\*\*)?FILE:\s*`?([^\n`*]+)`?(?:\*\*)?\s*\n```[a-zA-Z0-9_-]*\n([\s\S]*?)```", re.MULTILINE)
+        for m in pat.finditer(text):
+            rel = m.group(1).strip().lstrip("./").replace("\\", "/")
+            if ".." in rel or rel.startswith("/"):
+                continue
+            out[rel] = m.group(2)
+        if not out:
+            m2 = re.search(r"```(?:html)?\n([\s\S]*?)```", text)
+            if m2 and default_file:
+                out[default_file] = m2.group(1)
+        return out
+
+    rlvr_pairs = []
+    pass1_cnt = 0
+    rescued_cnt = 0
+    for slug, eng, tier, user_p in practice_prompts:
+        tmp = tempfile.mkdtemp(prefix=f"ws_rlvr_{slug}_")
+        try:
+            raw1 = call_policy([{"role": "system", "content": GAMECODER_SYSTEM_PROMPT}, {"role": "user", "content": user_p}], temp=0.35)
+            f1 = extract_files(raw1, "index.html" if eng == "web_game" else None)
+            if not f1:
+                continue
+            for rel, txt in f1.items():
+                fp = os.path.join(tmp, rel)
+                os.makedirs(os.path.dirname(fp), exist_ok=True)
+                open(fp, "w", encoding="utf-8").write(txt)
+            c1 = run_doubt_check_json(tmp, engine=eng, tier=tier)
+            if c1.get("ok"):
+                pass1_cnt += 1
+                print(f"  [RLVR] {slug}: PASS@1 (live verified!)", flush=True)
+                continue
+
+            # Failed Turn 1 -> collect live-healed OR Turn-2 diagnostic rescue as gold on-policy preference pair!
+            run_doubt_fix(tmp)
+            ch = run_doubt_check_json(tmp, engine=eng, tier=tier)
+            if ch.get("ok"):
+                fh = read_project_files(tmp, max_bytes=14000)
+                rlvr_pairs.append({
+                    "source": f"online_rlvr_heal:{slug}",
+                    "prompt": [{"role": "system", "content": GAMECODER_SYSTEM_PROMPT}, {"role": "user", "content": user_p}],
+                    "chosen": [{"role": "assistant", "content": format_files_block(fh)}],
+                    "rejected": [{"role": "assistant", "content": format_files_block(f1)}],
+                })
+                rescued_cnt += 1
+                print(f"  [RLVR] {slug}: ON-POLICY FAIL -> HEAL PASS (harvested preference pair!)", flush=True)
+                continue
+
+            errs = [e for e in ch.get("findings", []) if e.get("severity") == "error"][:8]
+            diag = "\n".join(f"- [{e.get('code')}] {e.get('file','')}: {e.get('detail','')}" for e in errs)
+            raw2 = call_policy([
+                {"role": "system", "content": GAMECODER_SYSTEM_PROMPT},
+                {"role": "user", "content": f"{user_p}\n\nYour previous draft failed live Wishsmith Doubt Kit:\n{diag}\n\nPrevious draft:\n{format_files_block(f1)}\n\nOutput the fixed complete files."},
+            ], temp=0.2)
+            f2 = extract_files(raw2, "index.html" if eng == "web_game" else None)
+            for rel, txt in f2.items():
+                fp = os.path.join(tmp, rel)
+                os.makedirs(os.path.dirname(fp), exist_ok=True)
+                open(fp, "w", encoding="utf-8").write(txt)
+            run_doubt_fix(tmp)
+            c2 = run_doubt_check_json(tmp, engine=eng, tier=tier)
+            if c2.get("ok"):
+                f_final = read_project_files(tmp, max_bytes=14000)
+                rlvr_pairs.append({
+                    "source": f"online_rlvr_t2:{slug}",
+                    "prompt": [{"role": "system", "content": GAMECODER_SYSTEM_PROMPT}, {"role": "user", "content": user_p}],
+                    "chosen": [{"role": "assistant", "content": format_files_block(f_final)}],
+                    "rejected": [{"role": "assistant", "content": format_files_block(f1)}],
+                })
+                rescued_cnt += 1
+                print(f"  [RLVR] {slug}: ON-POLICY FAIL -> T2+HEAL PASS (harvested preference pair!)", flush=True)
+            else:
+                print(f"  [RLVR] {slug}: unresolved ({[e.get('code') for e in c2.get('findings',[])[:4]]})", flush=True)
+        except Exception as exc:
+            print(f"  [RLVR] {slug}: error {exc}", flush=True)
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+    print(f"ONLINE_RLVR_ROLLOUTS pass1={pass1_cnt}/{len(practice_prompts)} harvested_pairs={len(rlvr_pairs)}", flush=True)
+    if len(rlvr_pairs) < 2:
+        print("Model already aced nearly all practice rollouts; skipping redundant RLVR update.", flush=True)
+        return
+
+    # Combine harvested on-policy pairs (weighted 3x) with anchor DPO pairs to prevent forgetting!
+    rlvr_file = os.path.join(DATA_DIR, f"online_rlvr_{ollama_tag.replace(':', '_')}.jsonl")
+    with open(rlvr_file, "w", encoding="utf-8") as f:
+        for r in rlvr_pairs:
+            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+
+    anchor_raw = []
+    dpo_path = os.path.join(DATA_DIR, "train_dpo.jsonl")
+    if os.path.exists(dpo_path):
+        anchor_raw = [json.loads(l) for l in open(dpo_path, "r", encoding="utf-8") if l.strip()]
+    random.Random(42).shuffle(anchor_raw)
+    mix_raw = (rlvr_pairs * 3) + anchor_raw[:min(80, len(anchor_raw))]
+
+    stop_ollama()
+    gc.collect()
+    import inspect, torch
+    from datasets import Dataset
+    from peft import PeftModel, prepare_model_for_kbit_training
+    from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
+    from trl import DPOConfig, DPOTrainer
+
+    torch.cuda.empty_cache()
+    tokenizer = AutoTokenizer.from_pretrained(base_model, trust_remote_code=True)
+    if tokenizer.pad_token is None:
+        tokenizer.pad_token = tokenizer.eos_token
+    tokenizer.padding_side = "right"
+
+    dpo_items = []
+    for row in mix_raw:
+        p_str = tokenizer.apply_chat_template(row["prompt"], tokenize=False, add_generation_prompt=True)
+        c_str = row["chosen"][0]["content"] + tokenizer.eos_token
+        r_str = row["rejected"][0]["content"] + tokenizer.eos_token
+        if len(tokenizer.encode(p_str, add_special_tokens=False)) + max(len(tokenizer.encode(c_str, add_special_tokens=False)), len(tokenizer.encode(r_str, add_special_tokens=False))) <= max_seq_len - 16:
+            dpo_items.append({"prompt": p_str, "chosen": c_str, "rejected": r_str})
+    if len(dpo_items) < 4:
+        return
+
+    cc_major = torch.cuda.get_device_capability(0)[0] if torch.cuda.is_available() else 8
+    use_bf16 = cc_major >= 8
+    compute_dt = torch.bfloat16 if use_bf16 else torch.float16
+    bnb_cfg = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_use_double_quant=True, bnb_4bit_compute_dtype=compute_dt)
+    base_m = AutoModelForCausalLM.from_pretrained(base_model, quantization_config=bnb_cfg, device_map="auto", torch_dtype=compute_dt, attn_implementation="sdpa", trust_remote_code=True)
+    base_m.config.use_cache = False
+    base_m = prepare_model_for_kbit_training(base_m, use_gradient_checkpointing=True)
+    pol_m = PeftModel.from_pretrained(base_m, prev_lora, is_trainable=True)
+
+    def safe_cfg(cls, **kwargs):
+        allowed = set(inspect.signature(cls.__init__).parameters.keys())
+        return cls(**{k: v for k, v in kwargs.items() if k in allowed})
+
+    dpo_args = safe_cfg(
+        DPOConfig, output_dir=rlvr_lora, num_train_epochs=1, per_device_train_batch_size=1, gradient_accumulation_steps=4,
+        learning_rate=2.5e-5, lr_scheduler_type="cosine", warmup_steps=3, beta=0.1, bf16=use_bf16, fp16=False, logging_steps=5,
+        save_strategy="no", optim="paged_adamw_8bit", gradient_checkpointing=True,
+        gradient_checkpointing_kwargs={"use_reentrant": False}, max_length=max_seq_len,
+        max_prompt_length=min(2048, max_seq_len - 768), report_to="none",
+    )
+    dpo_kw = {"model": pol_m, "ref_model": None, "args": dpo_args, "train_dataset": Dataset.from_list(dpo_items)}
+    if "processing_class" in inspect.signature(DPOTrainer.__init__).parameters:
+        dpo_kw["processing_class"] = tokenizer
+    else:
+        dpo_kw["tokenizer"] = tokenizer
+    trainer = DPOTrainer(**dpo_kw)
+    t0 = time.time()
+    res = trainer.train()
+    trainer.model.save_pretrained(rlvr_lora)
+    tokenizer.save_pretrained(rlvr_lora)
+    print(f"ONLINE_RLVR_DPO_DONE pairs={len(dpo_items)} loss={res.training_loss:.4f} time={time.time()-t0:.1f}s", flush=True)
+    del trainer, pol_m, base_m
+    gc.collect()
+    torch.cuda.empty_cache()
+
+    # Re-merge & re-quantize updated RLVR adapter into Ollama!
+    base_fp16 = AutoModelForCausalLM.from_pretrained(base_model, torch_dtype=torch.float16, device_map="cpu", low_cpu_mem_usage=True)
+    merged = PeftModel.from_pretrained(base_fp16, rlvr_lora).merge_and_unload()
+    merged.save_pretrained(merged_dir, safe_serialization=True, max_shard_size="4GB")
+    tokenizer.save_pretrained(merged_dir)
+    del merged, base_fp16
+    gc.collect()
+
+    safe_fname = out_name.replace(":", "-").replace("/", "-").replace("_", "-").lower()
+    gguf_f16 = os.path.join(run_dir, f"{safe_fname}-f16.gguf")
+    gguf_q4 = os.path.join(run_dir, f"{safe_fname}-Q4_K_M.gguf")
+    llama_dir = "/content/tools/llama.cpp"
+    sh(f'python3 "{llama_dir}/convert_hf_to_gguf.py" "{merged_dir}" --outfile "{gguf_f16}" --outtype f16')
+    qbin = os.path.join(llama_dir, "build", "bin", "llama-quantize")
+    sh(f'"{qbin}" "{gguf_f16}" "{gguf_q4}" Q4_K_M && rm -f "{gguf_f16}"')
+    shutil.rmtree(merged_dir, ignore_errors=True)
+    start_ollama()
+    sh(f'ollama create {ollama_tag} -f Modelfile', cwd=run_dir)
+    print(f"ONLINE_RLVR_EXPORT_OK ollama_model={ollama_tag} gguf={gguf_q4} mb={os.path.getsize(gguf_q4)//(1024*1024)}", flush=True)
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--stage", default="all", choices=["bootstrap", "corpus", "distill", "train", "eval", "all"])
+    ap.add_argument("--stage", default="all", choices=["bootstrap", "corpus", "distill", "train", "online-rlvr", "eval", "all"])
     ap.add_argument("--base-model", default="Qwen/Qwen2.5-Coder-7B-Instruct")
     ap.add_argument("--out-name", default="wishsmith-gamecoder:7b")
     ap.add_argument("--base-compare", default="qwen2.5-coder:7b")
@@ -1602,6 +1889,8 @@ def main():
         stage_distill(teacher_model=args.teacher, max_prompts=args.distill_count)
     if args.stage in ("train", "all"):
         stage_train(args.base_model, args.out_name, args.epochs_sft, args.epochs_dpo, args.max_seq_len, args.lora_r)
+    if args.stage in ("online-rlvr",):
+        stage_online_rlvr(args.base_model, args.out_name, args.max_seq_len)
     if args.stage in ("eval", "all"):
         stage_eval(args.out_name, base_compare_model=args.base_compare)
 

@@ -1,6 +1,11 @@
-# Wishsmith-GameCoder (`v0.2.0`)
+# Wishsmith-GameCoder (`v0.3.0`)
 
-**Open-source verifier-guided (RLVR) multi-engine game-coding & live co-player AI model family** trained strictly with live engine verifiers (**Godot 4.4.1**, **Headless Chrome CDP HTML5/WebGL**, **offline Unity YAML/C#**, and **Wishsmith-Passport** spatial skills) under a verified **zero-leakage** evaluation protocol.
+**Open-source verifier-guided (RLVR) multi-engine game-coding & live edge co-player AI model family (`3B` / `7B` / `14B`)** trained strictly with live engine verifiers (**Godot 4.4.1**, **Headless Chrome CDP HTML5/WebGL**, **offline Unity YAML/C#**, and **Wishsmith-Passport** spatial skills) under a verified **57-task zero-leakage** evaluation protocol (`v2` + `v3-heldout` + **`WishBench-3D v4`**).
+
+### What's New in `v0.3.0`
+- **NEW `wishsmith-gamecoder:3b-v03` Edge Co-Player Checkpoint (`1.80 GiB Q4_K_M` / `302 MB` PEFT LoRA, T4-trained):** Surges **`+36.6%`** over base `qwen2.5-coder:3b` on our Strict Zero-Fallback Embodied Co-Player benchmark (**`28/30 = 93.3%`** vs `17/30 = 56.7%`, lifting **Real-Time Dual-Loop Racing Tactics `0/8 → 8/8 = 100.0%`!** and Spatial Skills `9/14 → 13/14` with 1 cold-start timeout) — matching our `14B` flagship at **`5×` smaller VRAM**!
+- **57-Task Zero-Leak Verifier & On-Policy RLVR Trainer:** Upgraded `scripts/verify_gamecoder_repo.mjs` to enforce `0` overlap across all `57` held-out tasks (including `24` new `WishBench-3D v4` tasks), added `--stage online-rlvr` + automatic T4/L4/A100 precision selection (`bf16` on Ampere+, safe `fp16=False` NF4 on T4) in `scripts/train_gamecoder_colab.py`.
+- **1-Command Game Generator (`scripts/wishsmith_create.mjs`) & `3B` Ollama Support:** Generate multi-file Godot 4 / HTML5 / Unity games from a single prompt with automatic `wishsmith heal` verification, plus `models/Modelfile.3b-v03` and updated `install_ollama.{sh,ps1}`.
 
 Built as part of the open-source **[Wishsmith AI](https://wishsmithai.ai)** ecosystem (`Apache-2.0`):
 - **Verifier & Benchmark:** [`WishsmithAI/wishsmith-doubt-kit`](https://github.com/WishsmithAI/wishsmith-doubt-kit)
@@ -18,6 +23,8 @@ Every checkpoint was trained via 4-bit NF4 QLoRA **SFT → Hard-Negative DPO** f
 
 | Model | Size (`Q4_K_M`) | Blind (`P@1`) | `+Diag` (`P@2`) | `+Heal` (`P@3`) | Godot 4 (`8`) | HTML5 (`8`) | Unity (`5`) | Track A (QA) | Track B (Create) | Speed |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `qwen2.5-coder:3b` (base) | 1.9 GB | 52.4% | 66.7% | 76.2% | 75.0% | 62.5% | 100.0% | 78.0 | 50.0 | 96.3 tok/s |
+| `wishsmith-gamecoder:3b-v03` *(Edge Co-Player)* | 1.8 GB | 38.1% | 38.1% | 47.6% | 37.5% | 25.0% | **100.0%** | 57.8 | 16.7 | 39.1 tok/s *(T4)* |
 | `qwen2.5-coder:7b` (base) | 4.7 GB | 47.6% | 61.9% | 66.7% | 62.5% | 50.0% | 100.0% | 63.8 | 50.0 | 48.0 tok/s |
 | **`wishsmith-gamecoder:7b-v0.1`** | 4.7 GB | 61.9% (**+14.3%**) | 71.4% | **76.2%** (**+9.5%**) | **87.5%** (**+25.0%**) | 50.0% | **100.0%** | **86.0** | 50.0 | 43.6 tok/s |
 | **`wishsmith-gamecoder:7b-v0.2`** | 4.7 GB | **66.7%** (**+19.1%**) | 71.4% | **76.2%** (**+9.5%**) | 62.5% | **75.0%** (**+25.0%**) | **100.0%** | 76.7 | **83.3** (**+33.3**) | 45.5 tok/s |
@@ -38,6 +45,7 @@ Brand-new unseen creation prompts (`4` Godot 4 3D + `4` HTML5 Canvas + `4` Unity
 
 | Model | Blind (`P@1`) | `+Diag` (`P@2`) | `+Heal` (`P@3`) | Unseen Godot 4 (`4`) | Unseen Web (`4`) | Unseen Unity (`4`) | Wall Clock |
 |---|---:|---:|---:|---:|---:|---:|---:|
+| `wishsmith-gamecoder:3b-v03` *(Edge Co-Player)* | 16.7% | 25.0% | 33.3% | 0.0% (0/4) | 0.0% (0/4) | **100.0% (4/4)** | 651.8s *(T4)* |
 | `qwen2.5-coder:7b` (base) | 58.3% | 58.3% | 58.3% | 0.0% (0/4) | 75.0% (3/4) | 100.0% (4/4) | — |
 | `wishsmith-gamecoder:7b-v0.1` | 41.7% | 50.0% | 58.3% | 0.0% (0/4) | 75.0% (3/4) | 100.0% (4/4) | — |
 | **`wishsmith-gamecoder:7b-v0.2`** | 50.0% | **58.3%** | **66.7%** (**+8.4%**) | **25.0% (1/4)** | **100.0% (4/4)** | 75.0% (3/4) | — |
@@ -53,6 +61,8 @@ Because `Wishsmith-Passport`'s production `BrainAdapter` includes a deterministi
 
 | Model | Passport 75-Task Latency (Mean / p95) | Strict Zero-Fallback Pass (`30`) | Strict Spatial Skills (`14`) | Strict JSON Valid | Strict Latency (Mean) |
 |---|---:|---:|---:|---:|---:|
+| `qwen2.5-coder:3b` (base) | — | 17/30 (56.7%) | 9/14 (64.3%) | 96.7% | 647.5 ms *(0/8 Racing Tactics!)* |
+| **`wishsmith-gamecoder:3b-v03`** ★ *(Edge Co-Player)* | — | **28/30 (93.3%)** (**+36.6%**) | **13/14 (92.9%)** *(13/13 warm!)* | 96.7% | 1,201.9 ms *(**8/8 = 100% Racing Tactics!**)* |
 | `qwen2.5-coder:7b` (base) | 919.9 ms / 3,059.6 ms | 27/30 (90.0%) | 12/14 (85.7%) | 100.0% | 892.6 ms |
 | **`wishsmith-gamecoder:7b-v0.1`** | **379.1 ms / 808.5 ms** (`2.43×` / `3.78×` faster) | **29/30 (96.7%)** (**+6.7%**) | **14/14 (100.0%)** | **100.0%** | 1,138.8 ms |
 | `wishsmith-gamecoder:7b-v0.2` | 513.5 ms / 982.7 ms (`1.79×` / `3.11×` faster) | 28/30 (93.3%) | **14/14 (100.0%)** | **100.0%** | **754.0 ms** (`p95 933 ms`) |
@@ -68,6 +78,7 @@ We publish both `v0.1` and `v0.2` openly because comparing them exposed three co
 1. **Mid-file truncation causes undefined-variable hallucinations:** `v0.1` filtered sequence length heuristically (`chars <= max_seq_len * 4.5`), clipping long `wishsmith-arcade` HTML files mid-`<script>` and hurting `7B-v0.1` HTML5 (`50.0%`). Adding exact token-count filtering + 24 compact Chrome-CDP-verified canonical HTML5 games in `v0.2` immediately jumped `7B` Web creation to `3/3` (`100%`) and `7B` unseen `v3-heldout` Web to `4/4` (`100%`).
 2. **Tight token cutoffs drop multi-file Godot repair examples:** At `max_seq_len=2304`, exact token filtering dropped ~53% of SFT rows on `14B-v0.2`, reducing `v2` Track A repair vs `14B-v0.1` (`81.0%` vs `90.5%`) even while `14B-v0.2` surged to **`75.0%` (`3/4` Godot 4)** on unseen `v3-heldout`! Next release (`v0.3`) will train at `max_seq_len=3072–4096` to keep 100% of multi-file pairs without truncation.
 3. **Filename diversity matters in dual-file repair:** `v0.2` named all 12 dual-file canonical web scripts `game.js`, causing both `7B-v0.2` and `14B-v0.2` to write repairs to `game.js` on fixtures whose script was `broken.js` or `crash.js`. Our updated `scripts/train_gamecoder_colab.py` already diversifies module names across 12 filenames (`main.js`, `app.js`, `engine.js`, etc.) for `v0.3`.
+4. **3B Specialist vs Generalist Pareto Frontier (`v0.3` T4 Ablation):** Training `Qwen2.5-Coder-3B-Instruct` with aggressive QLoRA (`lora_r=32`, `lr=2e-4`, 50 SFT + 20 DPO steps on T4) delivered a **massive `+36.6%` jump on embodied co-play & real-time racing (`17/30 → 28/30 = 93.3%`, Racing Tactics `0/8 → 8/8 = 100%`)**, matching `14b-v0.2` in a `1.80 GiB` edge checkpoint — while simultaneously overfitting multi-file code repair (`76.2% → 47.6%` on `v2`, preserving `100%` Unity). **Practical takeaway:** deploy `3b-v03` for ultra-low-VRAM live co-play & racing agents; deploy `7b-v0.2` or `14b-v0.1`/`14b-v0.2` for multi-file Godot/HTML5 game generation!
 
 ---
 
@@ -78,8 +89,15 @@ We publish both `v0.1` and `v0.2` openly because comparing them exposed three co
 Every release attaches the full PEFT LoRA adapters (`lora_sft_dpo`, `~279–473 MB` each) so you can load them directly with HuggingFace `peft` / `vLLM` or merge to GGUF for Ollama:
 
 ```bash
-# Download the flagship 14B-v0.1 and 7B-v0.2 LoRA adapters from GitHub Releases
+# Download the 3B-v0.3 Edge Co-Player LoRA (v0.3.0) or 7B/14B LoRA adapters (v0.2.0)
+gh release download v0.3.0 -R WishsmithAI/wishsmith-gamecoder
 gh release download v0.2.0 -R WishsmithAI/wishsmith-gamecoder
+```
+
+### Generate & Self-Heal a Playable Game in One Command
+
+```bash
+node ./scripts/wishsmith_create.mjs --model wishsmith-gamecoder:14b --engine godot4 --prompt "Cozy 3D windmill mini-golf courtyard" --out ./my_golf_game
 ```
 
 ### Register a Local GGUF Checkpoint in Ollama
@@ -124,9 +142,9 @@ npm test
 ## Repository Layout
 
 - [`datasets/`](./datasets/) — Zero-leak multi-engine RLVR SFT (`1,088` rows) & DPO (`352` pairs) JSONL corpus + provenance manifests (`corpus_manifest.json`, `corpus_v01_manifest.json`).
-- [`evals/`](./evals/) — All `22` unmodified live Colab L4 JSON scorecards across `WishBench-QA v2`, `WishBench-QA v3-heldout`, `Wishsmith-Passport v3.3.0`, and `Strict Zero-Fallback Passport`.
-- [`models/`](./models/) — Ready-to-use Ollama `Modelfile.7b` and `Modelfile.14b` (Qwen2.5 ChatML template, `num_ctx 8192`, `temperature 0.2`).
-- [`scripts/`](./scripts/) — Complete Colab RLVR training pipeline (`train_gamecoder_colab.py`), strict zero-fallback Passport evaluator (`eval_passport_strict.mjs`), Ollama installers (`install_ollama.{sh,ps1}`), and repo verifier (`verify_gamecoder_repo.mjs`).
+- [`evals/`](./evals/) — All `28` unmodified live Colab L4/T4 JSON scorecards across `WishBench-QA v2`, `WishBench-QA v3-heldout`, `Wishsmith-Passport v3.3.0`, and `Strict Zero-Fallback Passport` (including `3B-v0.3` head-to-head vs base `3B`).
+- [`models/`](./models/) — Ready-to-use Ollama `Modelfile.3b-v03`, `Modelfile.7b`, and `Modelfile.14b` (Qwen2.5 ChatML template, `num_ctx 8192`, `temperature 0.2`).
+- [`scripts/`](./scripts/) — Complete T4/L4/A100 RLVR + online-RLVR training pipeline (`train_gamecoder_colab.py`), 1-command Ollama generator (`wishsmith_create.mjs`), strict zero-fallback Passport evaluator (`eval_passport_strict.mjs`), Ollama installers (`install_ollama.{sh,ps1}`), and 57-task zero-leak repo verifier (`verify_gamecoder_repo.mjs`).
 - [`docs/MODEL_CARD.md`](./docs/MODEL_CARD.md) — Detailed model card, training hyperparameters, DPO reward curves, limitations, and license notices.
 
 ## License

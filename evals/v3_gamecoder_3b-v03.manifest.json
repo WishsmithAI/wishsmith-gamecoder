@@ -1,0 +1,792 @@
+{
+  "schema": "wishsmith.bench_manifest/1",
+  "suite_version": "wishbench-v3-heldout-12tasks",
+  "model_id": "ollama/wishsmith-gamecoder:3b-v03",
+  "agent_harness": "ollama-wishbench-v2-heal",
+  "hardware": "unknown",
+  "godot_version": "4.4.1-stable",
+  "tier": "full",
+  "repo_commit_sha": "live",
+  "timestamp": "2026-12-06T12:45:02.900Z",
+  "avg_wall_clock_s": 54.31,
+  "total_wall_clock_s": 651.75,
+  "avg_tokens_per_sec": 60.7,
+  "ab_doubt_kit_lift": {
+    "tasks_total": 12,
+    "without_wishsmith_pass_at_1": 0.1667,
+    "with_diagnostics_pass_at_2": 0.25,
+    "with_wishsmith_pass_at_3": 0.3333,
+    "diagnostics_lift": 0.0833,
+    "heal_additional_lift": 0.0833,
+    "absolute_lift": 0.1666,
+    "recovered_by_doubt_kit": 2,
+    "recovered_by_deterministic_heal": 1,
+    "by_engine": {
+      "godot4": {
+        "tasks": 4,
+        "pass_at_1": 0,
+        "pass_at_2_diag": 0,
+        "pass_at_3": 0
+      },
+      "web_game": {
+        "tasks": 4,
+        "pass_at_1": 0,
+        "pass_at_2_diag": 0,
+        "pass_at_3": 0
+      },
+      "unity_static": {
+        "tasks": 4,
+        "pass_at_1": 0.5,
+        "pass_at_2_diag": 0.75,
+        "pass_at_3": 1
+      }
+    }
+  },
+  "track_a": {
+    "track": "WishBench-QA",
+    "tasks_total": 0,
+    "checks_total": 0,
+    "checks_passed": 0,
+    "checks_failed": 0,
+    "checks_skipped": 0,
+    "failure_recall": 0,
+    "tasks": [],
+    "metrics": {
+      "pass_at_1": 0,
+      "pass_at_2_diag": 0,
+      "pass_at_3": 0,
+      "zero_spatial_rate": 0,
+      "visual_sanity_rate": 0,
+      "composite": 0
+    }
+  },
+  "track_b": {
+    "track": "WishBench-Creation",
+    "portals_total": 12,
+    "portals_passed": 4,
+    "portals": [
+      {
+        "id": "V3-GD-01_godot4_stepped_pillars",
+        "engine": "godot4",
+        "verdict": "BLOCK",
+        "pass_at_1": false,
+        "pass_at_2_diag": false,
+        "pass_at_3": false,
+        "recovered_by_heal": false,
+        "passed_turn": null,
+        "bot_rate": 0,
+        "visual_ok": false,
+        "web_bundle_ok": false,
+        "final_error_codes": [
+          "FC-CAM-01",
+          "FC-RT-LOAD"
+        ],
+        "elapsed_s": 40.87,
+        "turns": [
+          {
+            "turn": 1,
+            "ok": false,
+            "written_files": [
+              "project.godot",
+              "scenes/main.tscn",
+              "scripts/jumper.gd"
+            ],
+            "error_codes": [
+              "FC-CAM-01",
+              "FC-RT-LOAD"
+            ],
+            "newly_introduced_count": 2,
+            "llm_sec": 9.42,
+            "tok_per_sec": 60.25
+          },
+          {
+            "turn": 2,
+            "ok": false,
+            "written_files": [
+              "scenes/main.tscn"
+            ],
+            "error_codes": [
+              "FC-CAM-01",
+              "FC-RT-LOAD"
+            ],
+            "newly_introduced_count": 2,
+            "llm_sec": 7.77,
+            "tok_per_sec": 63.45
+          },
+          {
+            "turn": 3,
+            "ok": false,
+            "written_files": [
+              "project.godot",
+              "scenes/main.tscn"
+            ],
+            "error_codes": [
+              "FC-CAM-01",
+              "FC-RT-LOAD"
+            ],
+            "newly_introduced_count": 2,
+            "llm_sec": 8.14,
+            "tok_per_sec": 62.9
+          }
+        ]
+      },
+      {
+        "id": "V3-GD-02_godot4_checkpoint_gate",
+        "engine": "godot4",
+        "verdict": "BLOCK",
+        "pass_at_1": false,
+        "pass_at_2_diag": false,
+        "pass_at_3": false,
+        "recovered_by_heal": false,
+        "passed_turn": null,
+        "bot_rate": 0,
+        "visual_ok": false,
+        "web_bundle_ok": false,
+        "final_error_codes": [
+          "FC-PROJ-01",
+          "FC-CAM-01",
+          "FC-RT-ERR",
+          "FC-RT-ERR",
+          "FC-RT-LOAD"
+        ],
+        "elapsed_s": 32.37,
+        "turns": [
+          {
+            "turn": 1,
+            "ok": false,
+            "written_files": [
+              "project.godot",
+              "scenes/main.tscn",
+              "scripts/runner.gd",
+              "scripts/gate.gd"
+            ],
+            "error_codes": [
+              "FC-PROJ-01",
+              "FC-CAM-01",
+              "FC-RT-ERR",
+              "FC-RT-LOAD"
+            ],
+            "newly_introduced_count": 5,
+            "llm_sec": 14.18,
+            "tok_per_sec": 62.24
+          },
+          {
+            "turn": 2,
+            "ok": false,
+            "written_files": [
+              "project.godot"
+            ],
+            "error_codes": [
+              "FC-PROJ-01",
+              "FC-CAM-01",
+              "FC-RT-ERR",
+              "FC-RT-LOAD"
+            ],
+            "newly_introduced_count": 5,
+            "llm_sec": 0.82,
+            "tok_per_sec": 60.62
+          },
+          {
+            "turn": 3,
+            "ok": false,
+            "written_files": [
+              "project.godot"
+            ],
+            "error_codes": [
+              "FC-PROJ-01",
+              "FC-CAM-01",
+              "FC-RT-ERR",
+              "FC-RT-LOAD"
+            ],
+            "newly_introduced_count": 5,
+            "llm_sec": 0.73,
+            "tok_per_sec": 62.78
+          }
+        ]
+      },
+      {
+        "id": "V3-GD-03_godot4_crate_courtyard",
+        "engine": "godot4",
+        "verdict": "BLOCK",
+        "pass_at_1": false,
+        "pass_at_2_diag": false,
+        "pass_at_3": false,
+        "recovered_by_heal": false,
+        "passed_turn": null,
+        "bot_rate": 0,
+        "visual_ok": false,
+        "web_bundle_ok": false,
+        "final_error_codes": [
+          "FC-PROJ-01",
+          "FC-CAM-01",
+          "FC-RT-ERR",
+          "FC-RT-ERR",
+          "FC-RT-LOAD"
+        ],
+        "elapsed_s": 31.97,
+        "turns": [
+          {
+            "turn": 1,
+            "ok": false,
+            "written_files": [
+              "project.godot",
+              "scenes/main.tscn",
+              "scripts/walker.gd"
+            ],
+            "error_codes": [
+              "FC-PROJ-01",
+              "FC-CAM-01",
+              "FC-RT-ERR",
+              "FC-RT-LOAD"
+            ],
+            "newly_introduced_count": 5,
+            "llm_sec": 12.9,
+            "tok_per_sec": 61.41
+          },
+          {
+            "turn": 2,
+            "ok": false,
+            "written_files": [
+              "project.godot"
+            ],
+            "error_codes": [
+              "FC-PROJ-01",
+              "FC-CAM-01",
+              "FC-RT-ERR",
+              "FC-RT-LOAD"
+            ],
+            "newly_introduced_count": 5,
+            "llm_sec": 0.75,
+            "tok_per_sec": 63.34
+          },
+          {
+            "turn": 3,
+            "ok": false,
+            "written_files": [
+              "project.godot"
+            ],
+            "error_codes": [
+              "FC-PROJ-01",
+              "FC-CAM-01",
+              "FC-RT-ERR",
+              "FC-RT-LOAD"
+            ],
+            "newly_introduced_count": 5,
+            "llm_sec": 0.74,
+            "tok_per_sec": 63.11
+          }
+        ]
+      },
+      {
+        "id": "V3-GD-04_godot4_layered_arena",
+        "engine": "godot4",
+        "verdict": "BLOCK",
+        "pass_at_1": false,
+        "pass_at_2_diag": false,
+        "pass_at_3": false,
+        "recovered_by_heal": false,
+        "passed_turn": null,
+        "bot_rate": 0,
+        "visual_ok": false,
+        "web_bundle_ok": false,
+        "final_error_codes": [
+          "FC-RES-01",
+          "FC-CAM-01",
+          "FC-RT-ERR",
+          "FC-RT-ERR",
+          "FC-RT-ERR",
+          "FC-RT-LOAD"
+        ],
+        "elapsed_s": 53.38,
+        "turns": [
+          {
+            "turn": 1,
+            "ok": false,
+            "written_files": [
+              "project.godot",
+              "scenes/main.tscn",
+              "scripts/main.gd",
+              "scripts/camera.gd",
+              "scripts/floor.gd",
+              "scripts/hero.gd",
+              "scripts/gem.gd",
+              "scripts/gems.gd"
+            ],
+            "error_codes": [
+              "FC-GD-01",
+              "FC-RES-01",
+              "FC-CAM-01",
+              "FC-RT-ERR",
+              "FC-RT-LOAD"
+            ],
+            "newly_introduced_count": 8,
+            "llm_sec": 19.43,
+            "tok_per_sec": 61.94
+          },
+          {
+            "turn": 2,
+            "ok": false,
+            "written_files": [
+              "scenes/main.tscn"
+            ],
+            "error_codes": [
+              "FC-GD-01",
+              "FC-RES-01",
+              "FC-CAM-01",
+              "FC-RT-ERR",
+              "FC-RT-LOAD"
+            ],
+            "newly_introduced_count": 8,
+            "llm_sec": 6.82,
+            "tok_per_sec": 61.92
+          },
+          {
+            "turn": "heal",
+            "ok": false,
+            "fixes_applied": 2,
+            "fix_codes": [
+              "FIX-GD-01",
+              "FIX-GD-01"
+            ],
+            "error_codes": [
+              "FC-RES-01",
+              "FC-CAM-01",
+              "FC-RT-ERR",
+              "FC-RT-LOAD"
+            ]
+          },
+          {
+            "turn": 3,
+            "ok": false,
+            "written_files": [
+              "scenes/main.tscn"
+            ],
+            "error_codes": [
+              "FC-RES-01",
+              "FC-CAM-01",
+              "FC-RT-ERR",
+              "FC-RT-LOAD"
+            ],
+            "newly_introduced_count": 6,
+            "llm_sec": 8.19,
+            "tok_per_sec": 59.71
+          }
+        ]
+      },
+      {
+        "id": "V3-WEB-01_space_meteor_blaster",
+        "engine": "web_game",
+        "verdict": "BLOCK",
+        "pass_at_1": false,
+        "pass_at_2_diag": false,
+        "pass_at_3": false,
+        "recovered_by_heal": false,
+        "passed_turn": null,
+        "bot_rate": 0,
+        "visual_ok": false,
+        "web_bundle_ok": false,
+        "final_error_codes": [
+          "FC-RT-ERR"
+        ],
+        "elapsed_s": 104.79,
+        "turns": [
+          {
+            "turn": 1,
+            "ok": false,
+            "written_files": [
+              "index.html"
+            ],
+            "error_codes": [
+              "FC-RT-ERR"
+            ],
+            "newly_introduced_count": 1,
+            "llm_sec": 26.18,
+            "tok_per_sec": 61.96
+          },
+          {
+            "turn": 2,
+            "ok": false,
+            "written_files": [
+              "index.html"
+            ],
+            "error_codes": [
+              "FC-RT-ERR"
+            ],
+            "newly_introduced_count": 1,
+            "llm_sec": 26.85,
+            "tok_per_sec": 61.81
+          },
+          {
+            "turn": 3,
+            "ok": false,
+            "written_files": [
+              "index.html"
+            ],
+            "error_codes": [
+              "FC-RT-ERR"
+            ],
+            "newly_introduced_count": 1,
+            "llm_sec": 27.05,
+            "tok_per_sec": 60.01
+          }
+        ]
+      },
+      {
+        "id": "V3-WEB-02_river_frog_crosser",
+        "engine": "web_game",
+        "verdict": "BLOCK",
+        "pass_at_1": false,
+        "pass_at_2_diag": false,
+        "pass_at_3": false,
+        "recovered_by_heal": false,
+        "passed_turn": null,
+        "bot_rate": 0,
+        "visual_ok": false,
+        "web_bundle_ok": false,
+        "final_error_codes": [
+          "FC-RT-ERR"
+        ],
+        "elapsed_s": 77.38,
+        "turns": [
+          {
+            "turn": 1,
+            "ok": false,
+            "written_files": [
+              "index.html"
+            ],
+            "error_codes": [
+              "FC-RT-ERR"
+            ],
+            "newly_introduced_count": 1,
+            "llm_sec": 17.5,
+            "tok_per_sec": 62.69
+          },
+          {
+            "turn": 2,
+            "ok": false,
+            "written_files": [
+              "index.html"
+            ],
+            "error_codes": [
+              "FC-RT-ERR"
+            ],
+            "newly_introduced_count": 1,
+            "llm_sec": 17.78,
+            "tok_per_sec": 62.29
+          },
+          {
+            "turn": 3,
+            "ok": false,
+            "written_files": [
+              "index.html"
+            ],
+            "error_codes": [
+              "FC-RT-ERR"
+            ],
+            "newly_introduced_count": 1,
+            "llm_sec": 18.34,
+            "tok_per_sec": 61.53
+          }
+        ]
+      },
+      {
+        "id": "V3-WEB-03_neon_pong_duel",
+        "engine": "web_game",
+        "verdict": "BLOCK",
+        "pass_at_1": false,
+        "pass_at_2_diag": false,
+        "pass_at_3": false,
+        "recovered_by_heal": false,
+        "passed_turn": null,
+        "bot_rate": 0,
+        "visual_ok": false,
+        "web_bundle_ok": false,
+        "final_error_codes": [
+          "FC-RT-STUCK"
+        ],
+        "elapsed_s": 75.41,
+        "turns": [
+          {
+            "turn": 1,
+            "ok": false,
+            "written_files": [],
+            "error_codes": [
+              "FC-PROJ-01",
+              "FC-WEB-CANVAS",
+              "FC-VIS-BLOWOUT",
+              "FC-VIS-FLAT",
+              "FC-RES-01"
+            ],
+            "newly_introduced_count": 5,
+            "llm_sec": 20.42,
+            "tok_per_sec": 61.51
+          },
+          {
+            "turn": 2,
+            "ok": false,
+            "written_files": [
+              "index.html"
+            ],
+            "error_codes": [
+              "FC-RES-01",
+              "FC-RT-STUCK"
+            ],
+            "newly_introduced_count": 3,
+            "llm_sec": 5.12,
+            "tok_per_sec": 61.23
+          },
+          {
+            "turn": 3,
+            "ok": false,
+            "written_files": [
+              "index.html",
+              "assets/game.js"
+            ],
+            "error_codes": [
+              "FC-RT-STUCK"
+            ],
+            "newly_introduced_count": 1,
+            "llm_sec": 21.18,
+            "tok_per_sec": 61.75
+          }
+        ]
+      },
+      {
+        "id": "V3-WEB-04_firefly_lantern_garden",
+        "engine": "web_game",
+        "verdict": "BLOCK",
+        "pass_at_1": false,
+        "pass_at_2_diag": false,
+        "pass_at_3": false,
+        "recovered_by_heal": false,
+        "passed_turn": null,
+        "bot_rate": 0,
+        "visual_ok": false,
+        "web_bundle_ok": false,
+        "final_error_codes": [
+          "FC-RES-01",
+          "FC-RT-STUCK",
+          "FC-RES-01"
+        ],
+        "elapsed_s": 59.62,
+        "turns": [
+          {
+            "turn": 1,
+            "ok": false,
+            "written_files": [],
+            "error_codes": [
+              "FC-PROJ-01",
+              "FC-WEB-CANVAS",
+              "FC-VIS-BLOWOUT",
+              "FC-VIS-FLAT",
+              "FC-RES-01"
+            ],
+            "newly_introduced_count": 5,
+            "llm_sec": 25.76,
+            "tok_per_sec": 60.97
+          },
+          {
+            "turn": 2,
+            "ok": false,
+            "written_files": [],
+            "error_codes": [
+              "FC-PROJ-01",
+              "FC-WEB-CANVAS",
+              "FC-VIS-BLOWOUT",
+              "FC-VIS-FLAT",
+              "FC-RES-01"
+            ],
+            "newly_introduced_count": 5,
+            "llm_sec": 0.36,
+            "tok_per_sec": 65.28
+          },
+          {
+            "turn": 3,
+            "ok": false,
+            "written_files": [
+              "index.html"
+            ],
+            "error_codes": [
+              "FC-RES-01",
+              "FC-RT-STUCK"
+            ],
+            "newly_introduced_count": 3,
+            "llm_sec": 4.62,
+            "tok_per_sec": 62.7
+          }
+        ]
+      },
+      {
+        "id": "V3-UNI-01_unity_patrol_guard",
+        "engine": "unity_static",
+        "verdict": "PASS",
+        "pass_at_1": true,
+        "pass_at_2_diag": true,
+        "pass_at_3": true,
+        "recovered_by_heal": false,
+        "passed_turn": 1,
+        "bot_rate": 1,
+        "visual_ok": true,
+        "web_bundle_ok": true,
+        "final_error_codes": [],
+        "elapsed_s": 59.05,
+        "turns": [
+          {
+            "turn": 1,
+            "ok": true,
+            "written_files": [
+              "ProjectSettings/ProjectVersion.txt",
+              "Assets/Scenes/Main.unity",
+              "Assets/Scripts/PatrolGuard.cs"
+            ],
+            "error_codes": [],
+            "newly_introduced_count": 0,
+            "llm_sec": 59.04,
+            "tok_per_sec": 60.87
+          }
+        ]
+      },
+      {
+        "id": "V3-UNI-02_unity_coin_collector",
+        "engine": "unity_static",
+        "verdict": "PASS",
+        "pass_at_1": false,
+        "pass_at_2_diag": false,
+        "pass_at_3": true,
+        "recovered_by_heal": true,
+        "passed_turn": "heal",
+        "bot_rate": 1,
+        "visual_ok": true,
+        "web_bundle_ok": true,
+        "final_error_codes": [],
+        "elapsed_s": 31.78,
+        "turns": [
+          {
+            "turn": 1,
+            "ok": false,
+            "written_files": [
+              "ProjectSettings/ProjectVersion.txt",
+              "Assets/Scenes/Main.unity",
+              "Assets/Scripts/CoinMagnet.cs"
+            ],
+            "error_codes": [
+              "FC-UNI-CAM-01"
+            ],
+            "newly_introduced_count": 1,
+            "llm_sec": 18.12,
+            "tok_per_sec": 63.26
+          },
+          {
+            "turn": 2,
+            "ok": false,
+            "written_files": [
+              "Assets/Scenes/Main.unity"
+            ],
+            "error_codes": [
+              "FC-UNI-CAM-01"
+            ],
+            "newly_introduced_count": 1,
+            "llm_sec": 13.66,
+            "tok_per_sec": 62.39
+          },
+          {
+            "turn": "heal",
+            "ok": true,
+            "fixes_applied": 1,
+            "fix_codes": [
+              "FIX-UNI-CAM-01"
+            ],
+            "error_codes": []
+          }
+        ]
+      },
+      {
+        "id": "V3-UNI-03_unity_boat_harbor",
+        "engine": "unity_static",
+        "verdict": "PASS",
+        "pass_at_1": true,
+        "pass_at_2_diag": true,
+        "pass_at_3": true,
+        "recovered_by_heal": false,
+        "passed_turn": 1,
+        "bot_rate": 1,
+        "visual_ok": true,
+        "web_bundle_ok": true,
+        "final_error_codes": [],
+        "elapsed_s": 58.12,
+        "turns": [
+          {
+            "turn": 1,
+            "ok": true,
+            "written_files": [
+              "ProjectSettings/ProjectVersion.txt",
+              "Assets/Scenes/Main.unity",
+              "Assets/Scripts/BoatHelm.cs"
+            ],
+            "error_codes": [],
+            "newly_introduced_count": 0,
+            "llm_sec": 58.12,
+            "tok_per_sec": 61.79
+          }
+        ]
+      },
+      {
+        "id": "V3-UNI-04_unity_crate_pusher",
+        "engine": "unity_static",
+        "verdict": "PASS",
+        "pass_at_1": false,
+        "pass_at_2_diag": true,
+        "pass_at_3": true,
+        "recovered_by_heal": false,
+        "passed_turn": 2,
+        "bot_rate": 1,
+        "visual_ok": true,
+        "web_bundle_ok": true,
+        "final_error_codes": [],
+        "elapsed_s": 27,
+        "turns": [
+          {
+            "turn": 1,
+            "ok": false,
+            "written_files": [
+              "ProjectSettings/ProjectVersion.txt",
+              "Assets/Scenes/Main.unity",
+              "Assets/Scripts/CratePusher.cs"
+            ],
+            "error_codes": [
+              "FC-UNI-CAM-01"
+            ],
+            "newly_introduced_count": 1,
+            "llm_sec": 14.75,
+            "tok_per_sec": 62.47
+          },
+          {
+            "turn": 2,
+            "ok": true,
+            "written_files": [
+              "Assets/Scenes/Main.unity"
+            ],
+            "error_codes": [],
+            "newly_introduced_count": 0,
+            "llm_sec": 12.24,
+            "tok_per_sec": 61.46
+          }
+        ]
+      }
+    ],
+    "metrics": {
+      "pass_at_1": 0.1667,
+      "pass_at_2_diag": 0.25,
+      "pass_at_3": 0.3333,
+      "bot_completion_rate": 0.3333,
+      "visual_sanity_rate": 0.3333,
+      "web_bundle_rate": 0.3333,
+      "composite": 33.33
+    }
+  },
+  "evidence_links": {
+    "eval_harness": "wishbench/run_llm_eval.mjs",
+    "mistakes_log": "wishbench/results/v3_gamecoder_3b-v03.mistakes.json",
+    "scoring_spec": "docs/research/PAPER_06_WISHBENCH_V2_SEVEN_MODEL_32B_ABLATION.md"
+  }
+}

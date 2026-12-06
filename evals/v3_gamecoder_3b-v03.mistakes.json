@@ -1,0 +1,1305 @@
+{
+  "schema": "wishsmith.llm_mistakes/1",
+  "suite_version": "wishbench-v3-heldout-12tasks",
+  "model_id": "ollama/wishsmith-gamecoder:3b-v03",
+  "timestamp": "2026-12-06T12:45:02.900Z",
+  "total_failed_turns": 27,
+  "mistakes": [
+    {
+      "model": "wishsmith-gamecoder:3b-v03",
+      "track": "track_b",
+      "task_id": "V3-GD-01_godot4_stepped_pillars",
+      "engine": "godot4",
+      "turn": 1,
+      "written_files": [
+        "project.godot",
+        "scenes/main.tscn",
+        "scripts/jumper.gd"
+      ],
+      "parse_failed": false,
+      "remaining_errors": [
+        {
+          "code": "FC-CAM-01",
+          "file": "scenes/",
+          "detail": "project contains no Camera3D in any scene or script"
+        },
+        {
+          "code": "FC-RT-LOAD",
+          "file": "runtime",
+          "detail": "main_scene missing: "
+        }
+      ],
+      "introduced_regressions": [
+        {
+          "code": "FC-CAM-01",
+          "file": "scenes/",
+          "detail": "project contains no Camera3D in any scene or script"
+        },
+        {
+          "code": "FC-RT-LOAD",
+          "file": "runtime",
+          "detail": "main_scene missing: "
+        }
+      ],
+      "raw_excerpt": "FILE: project.godot\n```\nconfig_version=5\n\nrun/main_scene = \"res://scenes/main.tscn\"\n```\n\nFILE: scenes/main.tscn\n```\n; Godot 3 scene format 3\n\nNode3D:main_scene {\n\tm_Name = MainScene\n\n\tDirectionalLight3D:dir_light_1 {\n\t\tm_Position = Vector3(2.0, 2.5, 4.0)\n\t}\n\n\tCamera3D:camera_1 {\n\t\tposition = Vector3(0, 5, 11)\n\t\tz_near = 0.3\n\t\tz_far = 30.0\n\t\tm_Name = Camera3D\n\t}\n\n\tFloor:floor_body {\n\t\tposition = Vector3(0, -0.25, 0)\n\t\tm_Name = floor_body\n\n\t\tBoxMesh:floor_mesh {\n\t\t\tsize = Vector3(24, 0.5, 24)\n\t\t}\n\n\t\tBoxShape3D:floor_shape {\n\t\t\tbox_size = Vector3(24, 0.5, 24)\n\t\t}\n\t\tfloor_body.metadata/ground_surf"
+    },
+    {
+      "model": "wishsmith-gamecoder:3b-v03",
+      "track": "track_b",
+      "task_id": "V3-GD-01_godot4_stepped_pillars",
+      "engine": "godot4",
+      "turn": 2,
+      "written_files": [
+        "scenes/main.tscn"
+      ],
+      "parse_failed": false,
+      "remaining_errors": [
+        {
+          "code": "FC-CAM-01",
+          "file": "scenes/",
+          "detail": "project contains no Camera3D in any scene or script"
+        },
+        {
+          "code": "FC-RT-LOAD",
+          "file": "runtime",
+          "detail": "main_scene missing: "
+        }
+      ],
+      "introduced_regressions": [
+        {
+          "code": "FC-CAM-01",
+          "file": "scenes/",
+          "detail": "project contains no Camera3D in any scene or script"
+        },
+        {
+          "code": "FC-RT-LOAD",
+          "file": "runtime",
+          "detail": "main_scene missing: "
+        }
+      ],
+      "raw_excerpt": "FILE: scenes/main.tscn\n```\n; Godot 3 scene format 3\n\nNode3D:main_scene {\n\tm_Name = MainScene\n\n\tCamera3D:camera_1 {\n\t\tposition = Vector3(0, 5, 12)\n\t\tz_near = 0.3\n\t\tz_far = 30.0\n\t\tm_Name = Camera3D\n\t}\n\n\tDirectionalLight3D:dir_light_1 {\n\t\tm_Position = Vector3(2.0, 2.5, 4.0)\n\t}\n\n\tFloor:floor_body {\n\t\tposition = Vector3(0, -0.25, 0)\n\t\tm_Name = floor_body\n\n\t\tBoxMesh:floor_mesh {\n\t\t\tsize = Vector3(24, 0.5, 24)\n\t\t}\n\n\t\tBoxShape3D:floor_shape {\n\t\t\tbox_size = Vector3(24, 0.5, 24)\n\t\t}\n\t\tfloor_body.metadata/ground_surface = true\n\t}\n\n\tPillar:pillar_1 {\n\t\tposition = Vector3(-3, 0.5, 0)\n\t\tm_Name = pillar_1\n\n\t"
+    },
+    {
+      "model": "wishsmith-gamecoder:3b-v03",
+      "track": "track_b",
+      "task_id": "V3-GD-01_godot4_stepped_pillars",
+      "engine": "godot4",
+      "turn": 3,
+      "written_files": [
+        "project.godot",
+        "scenes/main.tscn"
+      ],
+      "parse_failed": false,
+      "remaining_errors": [
+        {
+          "code": "FC-CAM-01",
+          "file": "scenes/",
+          "detail": "project contains no Camera3D in any scene or script"
+        },
+        {
+          "code": "FC-RT-LOAD",
+          "file": "runtime",
+          "detail": "main_scene missing: "
+        }
+      ],
+      "introduced_regressions": [
+        {
+          "code": "FC-CAM-01",
+          "file": "scenes/",
+          "detail": "project contains no Camera3D in any scene or script"
+        },
+        {
+          "code": "FC-RT-LOAD",
+          "file": "runtime",
+          "detail": "main_scene missing: "
+        }
+      ],
+      "raw_excerpt": "FILE: project.godot\n```\nconfig_version=5\n\nrun/main_scene = \"res://scenes/main.tscn\"\n```\n\nFILE: scenes/main.tscn\n```\n; Godot 3 scene format 3\n\nNode3D:main_scene {\n\tm_Name = MainScene\n\n\tCamera3D:camera_1 {\n\t\tposition = Vector3(0, 5, 12)\n\t\tz_near = 0.3\n\t\tz_far = 30.0\n\t\tm_Name = Camera3D\n\t}\n\n\tDirectionalLight3D:dir_light_1 {\n\t\tm_Position = Vector3(2.0, 2.5, 4.0)\n\t}\n\n\tFloor:floor_body {\n\t\tposition = Vector3(0, -0.25, 0)\n\t\tm_Name = floor_body\n\n\t\tBoxMesh:floor_mesh {\n\t\t\tsize = Vector3(24, 0.5, 24)\n\t\t}\n\n\t\tBoxShape3D:floor_shape {\n\t\t\tbox_size = Vector3(24, 0.5, 24)\n\t\t}\n\t\tfloor_body.metadata/ground_surf"
+    },
+    {
+      "model": "wishsmith-gamecoder:3b-v03",
+      "track": "track_b",
+      "task_id": "V3-GD-02_godot4_checkpoint_gate",
+      "engine": "godot4",
+      "turn": 1,
+      "written_files": [
+        "project.godot",
+        "scenes/main.tscn",
+        "scripts/runner.gd",
+        "scripts/gate.gd"
+      ],
+      "parse_failed": false,
+      "remaining_errors": [
+        {
+          "code": "FC-PROJ-01",
+          "file": "project.godot",
+          "detail": "missing application/run/main_scene"
+        },
+        {
+          "code": "FC-CAM-01",
+          "file": "scenes/",
+          "detail": "project contains no Camera3D in any scene or script"
+        },
+        {
+          "code": "FC-RT-ERR",
+          "file": "godot-stderr",
+          "detail": "ERROR: Error parsing '/tmp/ws-llm-b-V3-GD-02_godot4_checkpoint_gate-0OOX1T/project.godot' at line 3: Unexpected identifier 'res' File might be corrupted."
+        },
+        {
+          "code": "FC-RT-ERR",
+          "file": "godot-stderr",
+          "detail": "ERROR: Couldn't load file '/tmp/ws-llm-b-V3-GD-02_godot4_checkpoint_gate-0OOX1T/project.godot', error code 43."
+        },
+        {
+          "code": "FC-RT-LOAD",
+          "file": "runtime",
+          "detail": "main_scene missing: "
+        }
+      ],
+      "introduced_regressions": [
+        {
+          "code": "FC-PROJ-01",
+          "file": "project.godot",
+          "detail": "missing application/run/main_scene"
+        },
+        {
+          "code": "FC-CAM-01",
+          "file": "scenes/",
+          "detail": "project contains no Camera3D in any scene or script"
+        },
+        {
+          "code": "FC-RT-ERR",
+          "file": "godot-stderr",
+          "detail": "ERROR: Error parsing '/tmp/ws-llm-b-V3-GD-02_godot4_checkpoint_gate-0OOX1T/project.godot' at line 3: Unexpected identifier 'res' File might be corrupted."
+        },
+        {
+          "code": "FC-RT-ERR",
+          "file": "godot-stderr",
+          "detail": "ERROR: Couldn't load file '/tmp/ws-llm-b-V3-GD-02_godot4_checkpoint_gate-0OOX1T/project.godot', error code 43."
+        },
+        {
+          "code": "FC-RT-LOAD",
+          "file": "runtime",
+          "detail": "main_scene missing: "
+        }
+      ],
+      "raw_excerpt": "FILE: project.godot\n```\nconfig_version=5\n\n[application]\nrun/main_scene = res://scenes/main.tscn\nrendering_method = gl\n```\n\nFILE: scenes/main.tscn\n```\n!u!1\nScriptServer\n\n!u!4\nBoxShape3D\ngate_box_shape\nsize = Vector3(20, 1.5, 4)\n\n!u!3\nCamera3D\ncamera\nposition = Vector3(0, 4, 10)\n\n!u!2\nNode3D\nMain\n\n!u!5\nPlaneMesh\nfloor_plane\nsize = Vector3(24, 1, 24)\n\n!u!6\nBoxBody3D\nfloor_body\nposition = Vector3(0, 0.5, 0)\nshape = res://shapes/floor_box_shape.3d\n\n!u!7\nCollisionShape3D\nfloor_col\nbody = floor_body\nshape = res://shapes/floor_box_shape.3d\ncollision_layer = 1\n\n!u!8\nCapsuleBody3D\nrunner_body\nposition ="
+    },
+    {
+      "model": "wishsmith-gamecoder:3b-v03",
+      "track": "track_b",
+      "task_id": "V3-GD-02_godot4_checkpoint_gate",
+      "engine": "godot4",
+      "turn": 2,
+      "written_files": [
+        "project.godot"
+      ],
+      "parse_failed": false,
+      "remaining_errors": [
+        {
+          "code": "FC-PROJ-01",
+          "file": "project.godot",
+          "detail": "missing application/run/main_scene"
+        },
+        {
+          "code": "FC-CAM-01",
+          "file": "scenes/",
+          "detail": "project contains no Camera3D in any scene or script"
+        },
+        {
+          "code": "FC-RT-ERR",
+          "file": "godot-stderr",
+          "detail": "ERROR: Error parsing '/tmp/ws-llm-b-V3-GD-02_godot4_checkpoint_gate-0OOX1T/project.godot' at line 3: Expected value, got ''.'' File might be corrupted."
+        },
+        {
+          "code": "FC-RT-ERR",
+          "file": "godot-stderr",
+          "detail": "ERROR: Couldn't load file '/tmp/ws-llm-b-V3-GD-02_godot4_checkpoint_gate-0OOX1T/project.godot', error code 43."
+        },
+        {
+          "code": "FC-RT-LOAD",
+          "file": "runtime",
+          "detail": "main_scene missing: "
+        }
+      ],
+      "introduced_regressions": [
+        {
+          "code": "FC-PROJ-01",
+          "file": "project.godot",
+          "detail": "missing application/run/main_scene"
+        },
+        {
+          "code": "FC-CAM-01",
+          "file": "scenes/",
+          "detail": "project contains no Camera3D in any scene or script"
+        },
+        {
+          "code": "FC-RT-ERR",
+          "file": "godot-stderr",
+          "detail": "ERROR: Error parsing '/tmp/ws-llm-b-V3-GD-02_godot4_checkpoint_gate-0OOX1T/project.godot' at line 3: Expected value, got ''.'' File might be corrupted."
+        },
+        {
+          "code": "FC-RT-ERR",
+          "file": "godot-stderr",
+          "detail": "ERROR: Couldn't load file '/tmp/ws-llm-b-V3-GD-02_godot4_checkpoint_gate-0OOX1T/project.godot', error code 43."
+        },
+        {
+          "code": "FC-RT-LOAD",
+          "file": "runtime",
+          "detail": "main_scene missing: "
+        }
+      ],
+      "raw_excerpt": "FILE: project.godot\n```\nconfig_version=5\n\n[application]\nrun/main_scene = ./scenes/main.tscn\nrendering_method = gl\n```"
+    },
+    {
+      "model": "wishsmith-gamecoder:3b-v03",
+      "track": "track_b",
+      "task_id": "V3-GD-02_godot4_checkpoint_gate",
+      "engine": "godot4",
+      "turn": 3,
+      "written_files": [
+        "project.godot"
+      ],
+      "parse_failed": false,
+      "remaining_errors": [
+        {
+          "code": "FC-PROJ-01",
+          "file": "project.godot",
+          "detail": "missing application/run/main_scene"
+        },
+        {
+          "code": "FC-CAM-01",
+          "file": "scenes/",
+          "detail": "project contains no Camera3D in any scene or script"
+        },
+        {
+          "code": "FC-RT-ERR",
+          "file": "godot-stderr",
+          "detail": "ERROR: Error parsing '/tmp/ws-llm-b-V3-GD-02_godot4_checkpoint_gate-0OOX1T/project.godot' at line 3: Unexpected identifier 'scenes' File might be corrupted."
+        },
+        {
+          "code": "FC-RT-ERR",
+          "file": "godot-stderr",
+          "detail": "ERROR: Couldn't load file '/tmp/ws-llm-b-V3-GD-02_godot4_checkpoint_gate-0OOX1T/project.godot', error code 43."
+        },
+        {
+          "code": "FC-RT-LOAD",
+          "file": "runtime",
+          "detail": "main_scene missing: "
+        }
+      ],
+      "introduced_regressions": [
+        {
+          "code": "FC-PROJ-01",
+          "file": "project.godot",
+          "detail": "missing application/run/main_scene"
+        },
+        {
+          "code": "FC-CAM-01",
+          "file": "scenes/",
+          "detail": "project contains no Camera3D in any scene or script"
+        },
+        {
+          "code": "FC-RT-ERR",
+          "file": "godot-stderr",
+          "detail": "ERROR: Error parsing '/tmp/ws-llm-b-V3-GD-02_godot4_checkpoint_gate-0OOX1T/project.godot' at line 3: Unexpected identifier 'scenes' File might be corrupted."
+        },
+        {
+          "code": "FC-RT-ERR",
+          "file": "godot-stderr",
+          "detail": "ERROR: Couldn't load file '/tmp/ws-llm-b-V3-GD-02_godot4_checkpoint_gate-0OOX1T/project.godot', error code 43."
+        },
+        {
+          "code": "FC-RT-LOAD",
+          "file": "runtime",
+          "detail": "main_scene missing: "
+        }
+      ],
+      "raw_excerpt": "FILE: project.godot\n```\nconfig_version=5\n\n[application]\nrun/main_scene = scenes/main.tscn\nrendering_method = gl\n```"
+    },
+    {
+      "model": "wishsmith-gamecoder:3b-v03",
+      "track": "track_b",
+      "task_id": "V3-GD-03_godot4_crate_courtyard",
+      "engine": "godot4",
+      "turn": 1,
+      "written_files": [
+        "project.godot",
+        "scenes/main.tscn",
+        "scripts/walker.gd"
+      ],
+      "parse_failed": false,
+      "remaining_errors": [
+        {
+          "code": "FC-PROJ-01",
+          "file": "project.godot",
+          "detail": "missing application/run/main_scene"
+        },
+        {
+          "code": "FC-CAM-01",
+          "file": "scenes/",
+          "detail": "project contains no Camera3D in any scene or script"
+        },
+        {
+          "code": "FC-RT-ERR",
+          "file": "godot-stderr",
+          "detail": "ERROR: Error parsing '/tmp/ws-llm-b-V3-GD-03_godot4_crate_courtyard-mJ2zpr/project.godot' at line 3: Unexpected identifier 'res' File might be corrupted."
+        },
+        {
+          "code": "FC-RT-ERR",
+          "file": "godot-stderr",
+          "detail": "ERROR: Couldn't load file '/tmp/ws-llm-b-V3-GD-03_godot4_crate_courtyard-mJ2zpr/project.godot', error code 43."
+        },
+        {
+          "code": "FC-RT-LOAD",
+          "file": "runtime",
+          "detail": "main_scene missing: "
+        }
+      ],
+      "introduced_regressions": [
+        {
+          "code": "FC-PROJ-01",
+          "file": "project.godot",
+          "detail": "missing application/run/main_scene"
+        },
+        {
+          "code": "FC-CAM-01",
+          "file": "scenes/",
+          "detail": "project contains no Camera3D in any scene or script"
+        },
+        {
+          "code": "FC-RT-ERR",
+          "file": "godot-stderr",
+          "detail": "ERROR: Error parsing '/tmp/ws-llm-b-V3-GD-03_godot4_crate_courtyard-mJ2zpr/project.godot' at line 3: Unexpected identifier 'res' File might be corrupted."
+        },
+        {
+          "code": "FC-RT-ERR",
+          "file": "godot-stderr",
+          "detail": "ERROR: Couldn't load file '/tmp/ws-llm-b-V3-GD-03_godot4_crate_courtyard-mJ2zpr/project.godot', error code 43."
+        },
+        {
+          "code": "FC-RT-LOAD",
+          "file": "runtime",
+          "detail": "main_scene missing: "
+        }
+      ],
+      "raw_excerpt": "FILE: project.godot\n```\nconfig_version=5\n\n[application]\nrun/main_scene = res://scenes/main.tscn\nrendering_method = gl\n```\n\nFILE: scenes/main.tscn\n```\n!u!1\nScene: main.tscn\nScript: scripts/walker.gd\n\nNode name=MainCamera; type=Camera3D; id=1;\ntransform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9, 4.5, 0)\n\nNode name=Ground; type=StaticBody3D; id=2;\nposition = Vector3(0, -0.25, 0)\nmetadata/ground_surface = true\n\nNode name=GroundMesh; type=BoxMesh; id=3;\nsize = Vector3(20, 0.5, 20)\n\nNode name=GroundShape; type=BoxShape3D; id=4;\nsize = Vector3(20, 1, 20)\n\nNode name=Bench; type=MeshInstance3D; id="
+    },
+    {
+      "model": "wishsmith-gamecoder:3b-v03",
+      "track": "track_b",
+      "task_id": "V3-GD-03_godot4_crate_courtyard",
+      "engine": "godot4",
+      "turn": 2,
+      "written_files": [
+        "project.godot"
+      ],
+      "parse_failed": false,
+      "remaining_errors": [
+        {
+          "code": "FC-PROJ-01",
+          "file": "project.godot",
+          "detail": "missing application/run/main_scene"
+        },
+        {
+          "code": "FC-CAM-01",
+          "file": "scenes/",
+          "detail": "project contains no Camera3D in any scene or script"
+        },
+        {
+          "code": "FC-RT-ERR",
+          "file": "godot-stderr",
+          "detail": "ERROR: Error parsing '/tmp/ws-llm-b-V3-GD-03_godot4_crate_courtyard-mJ2zpr/project.godot' at line 3: Expected value, got ''.'' File might be corrupted."
+        },
+        {
+          "code": "FC-RT-ERR",
+          "file": "godot-stderr",
+          "detail": "ERROR: Couldn't load file '/tmp/ws-llm-b-V3-GD-03_godot4_crate_courtyard-mJ2zpr/project.godot', error code 43."
+        },
+        {
+          "code": "FC-RT-LOAD",
+          "file": "runtime",
+          "detail": "main_scene missing: "
+        }
+      ],
+      "introduced_regressions": [
+        {
+          "code": "FC-PROJ-01",
+          "file": "project.godot",
+          "detail": "missing application/run/main_scene"
+        },
+        {
+          "code": "FC-CAM-01",
+          "file": "scenes/",
+          "detail": "project contains no Camera3D in any scene or script"
+        },
+        {
+          "code": "FC-RT-ERR",
+          "file": "godot-stderr",
+          "detail": "ERROR: Error parsing '/tmp/ws-llm-b-V3-GD-03_godot4_crate_courtyard-mJ2zpr/project.godot' at line 3: Expected value, got ''.'' File might be corrupted."
+        },
+        {
+          "code": "FC-RT-ERR",
+          "file": "godot-stderr",
+          "detail": "ERROR: Couldn't load file '/tmp/ws-llm-b-V3-GD-03_godot4_crate_courtyard-mJ2zpr/project.godot', error code 43."
+        },
+        {
+          "code": "FC-RT-LOAD",
+          "file": "runtime",
+          "detail": "main_scene missing: "
+        }
+      ],
+      "raw_excerpt": "FILE: project.godot\n```\nconfig_version=5\n\n[application]\nrun/main_scene = ./scenes/main.tscn\nrendering_method = gl\n```"
+    },
+    {
+      "model": "wishsmith-gamecoder:3b-v03",
+      "track": "track_b",
+      "task_id": "V3-GD-03_godot4_crate_courtyard",
+      "engine": "godot4",
+      "turn": 3,
+      "written_files": [
+        "project.godot"
+      ],
+      "parse_failed": false,
+      "remaining_errors": [
+        {
+          "code": "FC-PROJ-01",
+          "file": "project.godot",
+          "detail": "missing application/run/main_scene"
+        },
+        {
+          "code": "FC-CAM-01",
+          "file": "scenes/",
+          "detail": "project contains no Camera3D in any scene or script"
+        },
+        {
+          "code": "FC-RT-ERR",
+          "file": "godot-stderr",
+          "detail": "ERROR: Error parsing '/tmp/ws-llm-b-V3-GD-03_godot4_crate_courtyard-mJ2zpr/project.godot' at line 3: Unexpected identifier 'scenes' File might be corrupted."
+        },
+        {
+          "code": "FC-RT-ERR",
+          "file": "godot-stderr",
+          "detail": "ERROR: Couldn't load file '/tmp/ws-llm-b-V3-GD-03_godot4_crate_courtyard-mJ2zpr/project.godot', error code 43."
+        },
+        {
+          "code": "FC-RT-LOAD",
+          "file": "runtime",
+          "detail": "main_scene missing: "
+        }
+      ],
+      "introduced_regressions": [
+        {
+          "code": "FC-PROJ-01",
+          "file": "project.godot",
+          "detail": "missing application/run/main_scene"
+        },
+        {
+          "code": "FC-CAM-01",
+          "file": "scenes/",
+          "detail": "project contains no Camera3D in any scene or script"
+        },
+        {
+          "code": "FC-RT-ERR",
+          "file": "godot-stderr",
+          "detail": "ERROR: Error parsing '/tmp/ws-llm-b-V3-GD-03_godot4_crate_courtyard-mJ2zpr/project.godot' at line 3: Unexpected identifier 'scenes' File might be corrupted."
+        },
+        {
+          "code": "FC-RT-ERR",
+          "file": "godot-stderr",
+          "detail": "ERROR: Couldn't load file '/tmp/ws-llm-b-V3-GD-03_godot4_crate_courtyard-mJ2zpr/project.godot', error code 43."
+        },
+        {
+          "code": "FC-RT-LOAD",
+          "file": "runtime",
+          "detail": "main_scene missing: "
+        }
+      ],
+      "raw_excerpt": "FILE: project.godot\n```\nconfig_version=5\n\n[application]\nrun/main_scene = scenes/main.tscn\nrendering_method = gl\n```"
+    },
+    {
+      "model": "wishsmith-gamecoder:3b-v03",
+      "track": "track_b",
+      "task_id": "V3-GD-04_godot4_layered_arena",
+      "engine": "godot4",
+      "turn": 1,
+      "written_files": [
+        "project.godot",
+        "scenes/main.tscn",
+        "scripts/main.gd",
+        "scripts/camera.gd",
+        "scripts/floor.gd",
+        "scripts/hero.gd",
+        "scripts/gem.gd",
+        "scripts/gems.gd"
+      ],
+      "parse_failed": false,
+      "remaining_errors": [
+        {
+          "code": "FC-GD-01",
+          "file": "scripts/gem.gd:8",
+          "detail": "Godot 3 move_and_slide(...) arguments; Godot 4 takes 0 args (set velocity property, then call move_and_slide())"
+        },
+        {
+          "code": "FC-GD-01",
+          "file": "scripts/hero.gd:13",
+          "detail": "Godot 3 move_and_slide(...) arguments; Godot 4 takes 0 args (set velocity property, then call move_and_slide())"
+        },
+        {
+          "code": "FC-RES-01",
+          "file": "scripts/main.gd:4",
+          "detail": "missing resource 'res://scenes/scene.tscn'"
+        },
+        {
+          "code": "FC-CAM-01",
+          "file": "scenes/",
+          "detail": "project contains no Camera3D in any scene or script"
+        },
+        {
+          "code": "FC-RT-ERR",
+          "file": "godot-stderr",
+          "detail": "ERROR: res://scenes/main.tscn:1 - Parse Error: Expected '['."
+        },
+        {
+          "code": "FC-RT-ERR",
+          "file": "godot-stderr",
+          "detail": "ERROR: Failed loading resource: res://scenes/main.tscn. Make sure resources have been imported by opening the project in the editor at least once."
+        }
+      ],
+      "introduced_regressions": [
+        {
+          "code": "FC-GD-01",
+          "file": "scripts/gem.gd:8",
+          "detail": "Godot 3 move_and_slide(...) arguments; Godot 4 takes 0 args (set velocity property, then call move_and_slide())"
+        },
+        {
+          "code": "FC-GD-01",
+          "file": "scripts/hero.gd:13",
+          "detail": "Godot 3 move_and_slide(...) arguments; Godot 4 takes 0 args (set velocity property, then call move_and_slide())"
+        },
+        {
+          "code": "FC-RES-01",
+          "file": "scripts/main.gd:4",
+          "detail": "missing resource 'res://scenes/scene.tscn'"
+        },
+        {
+          "code": "FC-CAM-01",
+          "file": "scenes/",
+          "detail": "project contains no Camera3D in any scene or script"
+        },
+        {
+          "code": "FC-RT-ERR",
+          "file": "godot-stderr",
+          "detail": "ERROR: res://scenes/main.tscn:1 - Parse Error: Expected '['."
+        },
+        {
+          "code": "FC-RT-ERR",
+          "file": "godot-stderr",
+          "detail": "ERROR: Failed loading resource: res://scenes/main.tscn. Make sure resources have been imported by opening the project in the editor at least once."
+        }
+      ],
+      "raw_excerpt": "FILE: project.godot\n```\nconfig_version=5\n\n[application]\nconfig/name=\"Gem Arena\"\nrun/main_scene=\"res://scenes/main.tscn\"\n```\n\nFILE: scenes/main.tscn\n```\n!u!1\nScene: main.tscn\nScript: res://scripts/main.gd\n\nNode name=MainCamera\nTransform 3D (position=(0, 5, 10), rotation=(0.2, 0, 0.8), scale=(1, 1, 1))\nScript: res://scripts/camera.gd\n\nNode name=Floor\nTransform 3D (position=(0, 0, 0), rotation=(0, 0, 0), scale=(22, 1, 22))\nScript: res://scripts/floor.gd\n\nNode name=Hero\nTransform 3D (position=(0, 1.0, 3), rotation=(0, 0, 0), scale=(1, 1, 1))\nScript: res://scripts/hero.gd\n\nNode name=Light\nTransform"
+    },
+    {
+      "model": "wishsmith-gamecoder:3b-v03",
+      "track": "track_b",
+      "task_id": "V3-GD-04_godot4_layered_arena",
+      "engine": "godot4",
+      "turn": 2,
+      "written_files": [
+        "scenes/main.tscn"
+      ],
+      "parse_failed": false,
+      "remaining_errors": [
+        {
+          "code": "FC-GD-01",
+          "file": "scripts/gem.gd:8",
+          "detail": "Godot 3 move_and_slide(...) arguments; Godot 4 takes 0 args (set velocity property, then call move_and_slide())"
+        },
+        {
+          "code": "FC-GD-01",
+          "file": "scripts/hero.gd:13",
+          "detail": "Godot 3 move_and_slide(...) arguments; Godot 4 takes 0 args (set velocity property, then call move_and_slide())"
+        },
+        {
+          "code": "FC-RES-01",
+          "file": "scripts/main.gd:4",
+          "detail": "missing resource 'res://scenes/scene.tscn'"
+        },
+        {
+          "code": "FC-CAM-01",
+          "file": "scenes/",
+          "detail": "project contains no Camera3D in any scene or script"
+        },
+        {
+          "code": "FC-RT-ERR",
+          "file": "godot-stderr",
+          "detail": "ERROR: res://scenes/main.tscn:1 - Parse Error: Expected '['."
+        },
+        {
+          "code": "FC-RT-ERR",
+          "file": "godot-stderr",
+          "detail": "ERROR: Failed loading resource: res://scenes/main.tscn. Make sure resources have been imported by opening the project in the editor at least once."
+        }
+      ],
+      "introduced_regressions": [
+        {
+          "code": "FC-GD-01",
+          "file": "scripts/gem.gd:8",
+          "detail": "Godot 3 move_and_slide(...) arguments; Godot 4 takes 0 args (set velocity property, then call move_and_slide())"
+        },
+        {
+          "code": "FC-GD-01",
+          "file": "scripts/hero.gd:13",
+          "detail": "Godot 3 move_and_slide(...) arguments; Godot 4 takes 0 args (set velocity property, then call move_and_slide())"
+        },
+        {
+          "code": "FC-RES-01",
+          "file": "scripts/main.gd:4",
+          "detail": "missing resource 'res://scenes/scene.tscn'"
+        },
+        {
+          "code": "FC-CAM-01",
+          "file": "scenes/",
+          "detail": "project contains no Camera3D in any scene or script"
+        },
+        {
+          "code": "FC-RT-ERR",
+          "file": "godot-stderr",
+          "detail": "ERROR: res://scenes/main.tscn:1 - Parse Error: Expected '['."
+        },
+        {
+          "code": "FC-RT-ERR",
+          "file": "godot-stderr",
+          "detail": "ERROR: Failed loading resource: res://scenes/main.tscn. Make sure resources have been imported by opening the project in the editor at least once."
+        }
+      ],
+      "raw_excerpt": "FILE: scenes/main.tscn\n```\n!u!1\nScene: main.tscn\nScript: res://scripts/main.gd\n\nNode name=MainCamera\nTransform 3D (position=(0, 5, 10), rotation=(0.2, 0, 0.8), scale=(1, 1, 1))\nScript: res://scripts/camera.gd\n\nNode name=Floor\nTransform 3D (position=(0, 0, 0), rotation=(0, 0, 0), scale=(22, 1, 22))\nScript: res://scripts/floor.gd\n\nNode name=Hero\nTransform 3D (position=(0, 1.6, 3), rotation=(0, 0, 0), scale=(1, 1, 1))\nScript: res://scripts/hero.gd\n\nNode name=Light\nTransform 3D (position=(0, 6, 6), rotation=(0, 0.5, 0), scale=(1, 1, 1))\nScript: res://scripts/light.gd\n\nNode name=Gems\nScript: res://"
+    },
+    {
+      "model": "wishsmith-gamecoder:3b-v03",
+      "track": "track_b",
+      "task_id": "V3-GD-04_godot4_layered_arena",
+      "engine": "godot4",
+      "turn": 3,
+      "written_files": [
+        "scenes/main.tscn"
+      ],
+      "parse_failed": false,
+      "remaining_errors": [
+        {
+          "code": "FC-RES-01",
+          "file": "scripts/main.gd:4",
+          "detail": "missing resource 'res://scenes/scene.tscn'"
+        },
+        {
+          "code": "FC-CAM-01",
+          "file": "scenes/",
+          "detail": "project contains no Camera3D in any scene or script"
+        },
+        {
+          "code": "FC-RT-ERR",
+          "file": "godot-stderr",
+          "detail": "ERROR: res://scenes/main.tscn:1 - Parse Error: Expected '['."
+        },
+        {
+          "code": "FC-RT-ERR",
+          "file": "godot-stderr",
+          "detail": "ERROR: Failed loading resource: res://scenes/main.tscn. Make sure resources have been imported by opening the project in the editor at least once."
+        },
+        {
+          "code": "FC-RT-ERR",
+          "file": "godot-stderr",
+          "detail": "ERROR: Error loading resource: 'res://scenes/main.tscn'."
+        },
+        {
+          "code": "FC-RT-LOAD",
+          "file": "runtime",
+          "detail": "failed to load PackedScene: res://scenes/main.tscn"
+        }
+      ],
+      "introduced_regressions": [
+        {
+          "code": "FC-RES-01",
+          "file": "scripts/main.gd:4",
+          "detail": "missing resource 'res://scenes/scene.tscn'"
+        },
+        {
+          "code": "FC-CAM-01",
+          "file": "scenes/",
+          "detail": "project contains no Camera3D in any scene or script"
+        },
+        {
+          "code": "FC-RT-ERR",
+          "file": "godot-stderr",
+          "detail": "ERROR: res://scenes/main.tscn:1 - Parse Error: Expected '['."
+        },
+        {
+          "code": "FC-RT-ERR",
+          "file": "godot-stderr",
+          "detail": "ERROR: Failed loading resource: res://scenes/main.tscn. Make sure resources have been imported by opening the project in the editor at least once."
+        },
+        {
+          "code": "FC-RT-ERR",
+          "file": "godot-stderr",
+          "detail": "ERROR: Error loading resource: 'res://scenes/main.tscn'."
+        },
+        {
+          "code": "FC-RT-LOAD",
+          "file": "runtime",
+          "detail": "failed to load PackedScene: res://scenes/main.tscn"
+        }
+      ],
+      "raw_excerpt": "FILE: scenes/main.tscn\n```\n!u!1\nScene: main.tscn\nScript: res://scripts/main.gd\n\nNode name=MainCamera\nTransform 3D (position=(0, 5, 10), rotation=(0.2, 0, 0.8), scale=(1, 1, 1))\nScript: res://scripts/camera.gd\n\nNode name=Floor\nTransform 3D (position=(0, 0, 0), rotation=(0, 0, 0), scale=(22, 1, 22))\nScript: res://scripts/floor.gd\n\nNode name=Hero\nTransform 3D (position=(0, 1.6, 3), rotation=(0, 0, 0), scale=(1, 1, 1))\nScript: res://scripts/hero.gd\n\nNode name=Light\nTransform 3D (position=(0, 6, 6), rotation=(0, 0.5, 0), scale=(1, 1, 1))\nScript: res://scripts/light.gd\n\nNode name=Gems\nScript: res://"
+    },
+    {
+      "model": "wishsmith-gamecoder:3b-v03",
+      "track": "track_b",
+      "task_id": "V3-WEB-01_space_meteor_blaster",
+      "engine": "web_game",
+      "turn": 1,
+      "written_files": [
+        "index.html"
+      ],
+      "parse_failed": false,
+      "remaining_errors": [
+        {
+          "code": "FC-RT-ERR",
+          "file": "browser-runtime",
+          "detail": "ReferenceError: i is not defined"
+        }
+      ],
+      "introduced_regressions": [
+        {
+          "code": "FC-RT-ERR",
+          "file": "browser-runtime",
+          "detail": "ReferenceError: i is not defined"
+        }
+      ],
+      "raw_excerpt": "FILE: index.html\n```\n<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\" />\n<title>HTML5 Canvas 2D Space Meteor Blaster</title>\n<style>*{box-sizing:border-box;margin:0;padding:0}html,body{width:100vw;height:100vh;display:flex;justify-content:center;align-items:center;background:#111;font-family:system-ui,sans-serif}canvas{display:block;width:960px;height:540px;border:2px solid #333;padding:8px;background-image:linear-gradient(135deg,#1e1e2e 0%,#313148 100%);box-shadow:0 4px 16px rgba(0,0,0,0.3)}/hud[data-hud=\"true\"]{position:fixed;left:16px;top:16px;padding:12px 24px;background:#222;"
+    },
+    {
+      "model": "wishsmith-gamecoder:3b-v03",
+      "track": "track_b",
+      "task_id": "V3-WEB-01_space_meteor_blaster",
+      "engine": "web_game",
+      "turn": 2,
+      "written_files": [
+        "index.html"
+      ],
+      "parse_failed": false,
+      "remaining_errors": [
+        {
+          "code": "FC-RT-ERR",
+          "file": "browser-runtime",
+          "detail": "ReferenceError: i is not defined"
+        }
+      ],
+      "introduced_regressions": [
+        {
+          "code": "FC-RT-ERR",
+          "file": "browser-runtime",
+          "detail": "ReferenceError: i is not defined"
+        }
+      ],
+      "raw_excerpt": "FILE: index.html\n```\n<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\" />\n<title>HTML5 Canvas 2D Space Meteor Blaster</title>\n<style>*{box-sizing:border-box;margin:0;padding:0}html,body{width:100vw;height:100vh;display:flex;justify-content:center;align-items:center;background:#111;font-family:system-ui,sans-serif}canvas{display:block;width:960px;height:540px;border:2px solid #333;padding:8px;background-image:linear-gradient(135deg,#1e1e2e 0%,#313148 100%);box-shadow:0 4px 16px rgba(0,0,0,0.3)}/hud[data-hud=\"true\"]{position:fixed;left:16px;top:16px;padding:12px 24px;background:#222;"
+    },
+    {
+      "model": "wishsmith-gamecoder:3b-v03",
+      "track": "track_b",
+      "task_id": "V3-WEB-01_space_meteor_blaster",
+      "engine": "web_game",
+      "turn": 3,
+      "written_files": [
+        "index.html"
+      ],
+      "parse_failed": false,
+      "remaining_errors": [
+        {
+          "code": "FC-RT-ERR",
+          "file": "browser-runtime",
+          "detail": "ReferenceError: i is not defined"
+        }
+      ],
+      "introduced_regressions": [
+        {
+          "code": "FC-RT-ERR",
+          "file": "browser-runtime",
+          "detail": "ReferenceError: i is not defined"
+        }
+      ],
+      "raw_excerpt": "FILE: index.html\n```\n<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\" />\n<title>HTML5 Canvas 2D Space Meteor Blaster</title>\n<style>*{box-sizing:border-box;margin:0;padding:0}html,body{width:100vw;height:100vh;display:flex;justify-content:center;align-items:center;background:#111;font-family:system-ui,sans-serif}canvas{display:block;width:960px;height:540px;border:2px solid #333;padding:8px;background-image:linear-gradient(135deg,#1e1e2e 0%,#313148 100%);box-shadow:0 4px 16px rgba(0,0,0,0.3)}/hud[data-hud=\"true\"]{position:fixed;left:16px;top:16px;padding:12px 24px;background:#222;"
+    },
+    {
+      "model": "wishsmith-gamecoder:3b-v03",
+      "track": "track_b",
+      "task_id": "V3-WEB-02_river_frog_crosser",
+      "engine": "web_game",
+      "turn": 1,
+      "written_files": [
+        "index.html"
+      ],
+      "parse_failed": false,
+      "remaining_errors": [
+        {
+          "code": "FC-RT-ERR",
+          "file": "browser-runtime",
+          "detail": "TypeError: Cannot read properties of undefined (reading 'movementX')"
+        }
+      ],
+      "introduced_regressions": [
+        {
+          "code": "FC-RT-ERR",
+          "file": "browser-runtime",
+          "detail": "TypeError: Cannot read properties of undefined (reading 'movementX')"
+        }
+      ],
+      "raw_excerpt": "FILE: index.html\n```\n<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\" />\n<title>Frog River Crossing</title>\n<style>*{box-sizing:border-box;margin:0;padding:0}html,body{width:100%;height:100%;overflow:hidden;background:#0f172a;font-family:system-ui,sans-serif}canvas{display:block;width:100vw;height:100vh}[data-hud]{position:fixed;left:16px;top:16px;padding:8px 14px;border-radius:10px;background:#1e293b;color:#f8fafc}</style>\n</head>\n<body>\n<div id=\"hud\" data-hud=\"true\">Frog River Crossing | 0/20 Jumps</div>\n<canvas id=\"canvas\" width=\"960\" height=\"540\"></canvas>\n<script>\nconst canva"
+    },
+    {
+      "model": "wishsmith-gamecoder:3b-v03",
+      "track": "track_b",
+      "task_id": "V3-WEB-02_river_frog_crosser",
+      "engine": "web_game",
+      "turn": 2,
+      "written_files": [
+        "index.html"
+      ],
+      "parse_failed": false,
+      "remaining_errors": [
+        {
+          "code": "FC-RT-ERR",
+          "file": "browser-runtime",
+          "detail": "TypeError: Cannot read properties of undefined (reading 'movementX')"
+        }
+      ],
+      "introduced_regressions": [
+        {
+          "code": "FC-RT-ERR",
+          "file": "browser-runtime",
+          "detail": "TypeError: Cannot read properties of undefined (reading 'movementX')"
+        }
+      ],
+      "raw_excerpt": "FILE: index.html\n```\n<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\" />\n<title>Frog River Crossing</title>\n<style>*{box-sizing:border-box;margin:0;padding:0}html,body{width:100%;height:100%;overflow:hidden;background:#0f172a;font-family:system-ui,sans-serif}canvas{display:block;width:100vw;height:100vh}[data-hud]{position:fixed;left:16px;top:16px;padding:8px 14px;border-radius:10px;background:#1e293b;color:#f8fafc}</style>\n</head>\n<body>\n<div id=\"hud\" data-hud=\"true\">Frog River Crossing | 0/20 Jumps</div>\n<canvas id=\"canvas\" width=\"960\" height=\"540\"></canvas>\n<script>\nconst canva"
+    },
+    {
+      "model": "wishsmith-gamecoder:3b-v03",
+      "track": "track_b",
+      "task_id": "V3-WEB-02_river_frog_crosser",
+      "engine": "web_game",
+      "turn": 3,
+      "written_files": [
+        "index.html"
+      ],
+      "parse_failed": false,
+      "remaining_errors": [
+        {
+          "code": "FC-RT-ERR",
+          "file": "browser-runtime",
+          "detail": "TypeError: Cannot read properties of undefined (reading 'movementX')"
+        }
+      ],
+      "introduced_regressions": [
+        {
+          "code": "FC-RT-ERR",
+          "file": "browser-runtime",
+          "detail": "TypeError: Cannot read properties of undefined (reading 'movementX')"
+        }
+      ],
+      "raw_excerpt": "FILE: index.html\n```\n<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\" />\n<title>Frog River Crossing</title>\n<style>*{box-sizing:border-box;margin:0;padding:0}html,body{width:100%;height:100%;overflow:hidden;background:#0f172a;font-family:system-ui,sans-serif}canvas{display:block;width:100vw;height:100vh}[data-hud]{position:fixed;left:16px;top:16px;padding:8px 14px;border-radius:10px;background:#1e293b;color:#f8fafc}</style>\n</head>\n<body>\n<div id=\"hud\" data-hud=\"true\">Frog River Crossing | 0/20 Jumps</div>\n<canvas id=\"canvas\" width=\"960\" height=\"540\"></canvas>\n<script>\nconst canva"
+    },
+    {
+      "model": "wishsmith-gamecoder:3b-v03",
+      "track": "track_b",
+      "task_id": "V3-WEB-03_neon_pong_duel",
+      "engine": "web_game",
+      "turn": 1,
+      "written_files": [],
+      "parse_failed": true,
+      "remaining_errors": [
+        {
+          "code": "FC-PROJ-01",
+          "file": "index.html",
+          "detail": "missing index.html in HTML5 web game root"
+        },
+        {
+          "code": "FC-WEB-CANVAS",
+          "file": "index.html",
+          "detail": "No visible <canvas> >= 100x100 rendered (found=[])"
+        },
+        {
+          "code": "FC-VIS-BLOWOUT",
+          "file": "viewport",
+          "detail": "Canvas luminance out of range (blowout=1, dark=0, contrast=0)"
+        },
+        {
+          "code": "FC-VIS-FLAT",
+          "file": "viewport",
+          "detail": "Blank or flat single-color render detected (colors=1, bins=1, contrast=0)"
+        },
+        {
+          "code": "FC-RES-01",
+          "file": "browser-network",
+          "detail": "HTTP asset load failed: 404 http://127.0.0.1:37479/index.html"
+        }
+      ],
+      "introduced_regressions": [
+        {
+          "code": "FC-PROJ-01",
+          "file": "index.html",
+          "detail": "missing index.html in HTML5 web game root"
+        },
+        {
+          "code": "FC-WEB-CANVAS",
+          "file": "index.html",
+          "detail": "No visible <canvas> >= 100x100 rendered (found=[])"
+        },
+        {
+          "code": "FC-VIS-BLOWOUT",
+          "file": "viewport",
+          "detail": "Canvas luminance out of range (blowout=1, dark=0, contrast=0)"
+        },
+        {
+          "code": "FC-VIS-FLAT",
+          "file": "viewport",
+          "detail": "Blank or flat single-color render detected (colors=1, bins=1, contrast=0)"
+        },
+        {
+          "code": "FC-RES-01",
+          "file": "browser-network",
+          "detail": "HTTP asset load failed: 404 http://127.0.0.1:37479/index.html"
+        }
+      ],
+      "raw_excerpt": "FILE: index.html\n```\n<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\" />\n<title>Retro Pong</title>\n<style>*{box-sizing:border-box;margin:0;padding:0}html,body{width:100vw;height:100vh;display:flex justify-content:center align-items:center;background:#1e1e2e;font-family:system-ui,sans-serif}canvas{display:block;width:960px;height:540px;border:2px solid #2a2a36;border-radius:12px}#hud{position:fixed;left:16px;top:16px;padding:12px 20px;background:#10152c;border:2px solid #2d3748;border-radius:8px;color:#d0d7de;font-size:16px}</style>\n</head>\n<body>\n<canvas id=\"canvas\" width=\"960\" he"
+    },
+    {
+      "model": "wishsmith-gamecoder:3b-v03",
+      "track": "track_b",
+      "task_id": "V3-WEB-03_neon_pong_duel",
+      "engine": "web_game",
+      "turn": 2,
+      "written_files": [
+        "index.html"
+      ],
+      "parse_failed": false,
+      "remaining_errors": [
+        {
+          "code": "FC-RES-01",
+          "file": "index.html",
+          "detail": "missing local web resource './game.js'"
+        },
+        {
+          "code": "FC-RT-STUCK",
+          "file": "canvas",
+          "detail": "Game frame did not change after real keyboard inputs (diff=0); player loop appears frozen or unwired"
+        },
+        {
+          "code": "FC-RES-01",
+          "file": "browser-network",
+          "detail": "HTTP asset load failed: 404 http://127.0.0.1:41775/game.js"
+        }
+      ],
+      "introduced_regressions": [
+        {
+          "code": "FC-RES-01",
+          "file": "index.html",
+          "detail": "missing local web resource './game.js'"
+        },
+        {
+          "code": "FC-RT-STUCK",
+          "file": "canvas",
+          "detail": "Game frame did not change after real keyboard inputs (diff=0); player loop appears frozen or unwired"
+        },
+        {
+          "code": "FC-RES-01",
+          "file": "browser-network",
+          "detail": "HTTP asset load failed: 404 http://127.0.0.1:41775/game.js"
+        }
+      ],
+      "raw_excerpt": "Diagnostics: FC-PROJ-01, FC-WEB-CANVAS, FC-VIS-BLOWOUT, FC-VIS-FLAT, FC-RES-01\nFILE: index.html\n```\n<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\" />\n<title>Wishsmith Doubt Kit Pass</title>\n<style>*{box-sizing:border-box;margin:0;padding:0}html,body{width:100vw;height:100vh;display:flex justify-content:center align-items:center;background:#1e1e2e;font-family:system-ui,sans-serif}canvas{display:block;width:1280px;height:720px;border:2px solid #2a2a36;border-radius:12px}#hud{position:fixed;left:16px;top:16px;padding:14px 20px;background:#10152c;border:2px solid #2d3748;border-radi"
+    },
+    {
+      "model": "wishsmith-gamecoder:3b-v03",
+      "track": "track_b",
+      "task_id": "V3-WEB-03_neon_pong_duel",
+      "engine": "web_game",
+      "turn": 3,
+      "written_files": [
+        "index.html",
+        "assets/game.js"
+      ],
+      "parse_failed": false,
+      "remaining_errors": [
+        {
+          "code": "FC-RT-STUCK",
+          "file": "canvas",
+          "detail": "Game frame did not change after real keyboard inputs (diff=0); player loop appears frozen or unwired"
+        }
+      ],
+      "introduced_regressions": [
+        {
+          "code": "FC-RT-STUCK",
+          "file": "canvas",
+          "detail": "Game frame did not change after real keyboard inputs (diff=0); player loop appears frozen or unwired"
+        }
+      ],
+      "raw_excerpt": "Diagnostics: FC-RES-01, FC-RT-STUCK, FC-RES-01\nFILE: index.html\n```\n<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\" />\n<title>Wishsmith Doubt Kit Pass</title>\n<style>*{box-sizing:border-box;margin:0;padding:0}html,body{width:100vw;height:100vh;display:flex justify-content:center align-items:center;background:#1e1e2e;font-family:system-ui,sans-serif}canvas{display:block;width:960px;height:540px;border:2px solid #2a2a36;border-radius:12px}#hud{position:fixed;left:16px;top:16px;padding:14px 20px;background:#10152c;border:2px solid #2d3748;border-radius:8px;color:#d0d7de;font-size:16"
+    },
+    {
+      "model": "wishsmith-gamecoder:3b-v03",
+      "track": "track_b",
+      "task_id": "V3-WEB-04_firefly_lantern_garden",
+      "engine": "web_game",
+      "turn": 1,
+      "written_files": [],
+      "parse_failed": true,
+      "remaining_errors": [
+        {
+          "code": "FC-PROJ-01",
+          "file": "index.html",
+          "detail": "missing index.html in HTML5 web game root"
+        },
+        {
+          "code": "FC-WEB-CANVAS",
+          "file": "index.html",
+          "detail": "No visible <canvas> >= 100x100 rendered (found=[])"
+        },
+        {
+          "code": "FC-VIS-BLOWOUT",
+          "file": "viewport",
+          "detail": "Canvas luminance out of range (blowout=1, dark=0, contrast=0)"
+        },
+        {
+          "code": "FC-VIS-FLAT",
+          "file": "viewport",
+          "detail": "Blank or flat single-color render detected (colors=1, bins=1, contrast=0)"
+        },
+        {
+          "code": "FC-RES-01",
+          "file": "browser-network",
+          "detail": "HTTP asset load failed: 404 http://127.0.0.1:35829/index.html"
+        }
+      ],
+      "introduced_regressions": [
+        {
+          "code": "FC-PROJ-01",
+          "file": "index.html",
+          "detail": "missing index.html in HTML5 web game root"
+        },
+        {
+          "code": "FC-WEB-CANVAS",
+          "file": "index.html",
+          "detail": "No visible <canvas> >= 100x100 rendered (found=[])"
+        },
+        {
+          "code": "FC-VIS-BLOWOUT",
+          "file": "viewport",
+          "detail": "Canvas luminance out of range (blowout=1, dark=0, contrast=0)"
+        },
+        {
+          "code": "FC-VIS-FLAT",
+          "file": "viewport",
+          "detail": "Blank or flat single-color render detected (colors=1, bins=1, contrast=0)"
+        },
+        {
+          "code": "FC-RES-01",
+          "file": "browser-network",
+          "detail": "HTTP asset load failed: 404 http://127.0.0.1:35829/index.html"
+        }
+      ],
+      "raw_excerpt": "FILE: index.html\n```\n<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\" />\n<title>Firefly Catcher</title>\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n<meta name=\"wishsmith-kid-safe\" content=\"true\" />\n<style>*{box-sizing:border-box;margin:0;padding:0}html,body{width:100%;height:100%;overflow:hidden;background:#f0f8fa;font-family:system-ui,sans-serif}canvas{display:block;width:100vw;height:100vh}[data-hud]{position:fixed;left:16px;top:16px;padding:12px 24px;border-radius:12px;background:#fff;box-shadow:0 4px 16px rgba(0,0,0,0.1);font-weight:700;font-size:15p"
+    },
+    {
+      "model": "wishsmith-gamecoder:3b-v03",
+      "track": "track_b",
+      "task_id": "V3-WEB-04_firefly_lantern_garden",
+      "engine": "web_game",
+      "turn": 2,
+      "written_files": [],
+      "parse_failed": true,
+      "remaining_errors": [
+        {
+          "code": "FC-PROJ-01",
+          "file": "index.html",
+          "detail": "missing index.html in HTML5 web game root"
+        },
+        {
+          "code": "FC-WEB-CANVAS",
+          "file": "index.html",
+          "detail": "No visible <canvas> >= 100x100 rendered (found=[])"
+        },
+        {
+          "code": "FC-VIS-BLOWOUT",
+          "file": "viewport",
+          "detail": "Canvas luminance out of range (blowout=1, dark=0, contrast=0)"
+        },
+        {
+          "code": "FC-VIS-FLAT",
+          "file": "viewport",
+          "detail": "Blank or flat single-color render detected (colors=1, bins=1, contrast=0)"
+        },
+        {
+          "code": "FC-RES-01",
+          "file": "browser-network",
+          "detail": "HTTP asset load failed: 404 http://127.0.0.1:43431/index.html"
+        }
+      ],
+      "introduced_regressions": [
+        {
+          "code": "FC-PROJ-01",
+          "file": "index.html",
+          "detail": "missing index.html in HTML5 web game root"
+        },
+        {
+          "code": "FC-WEB-CANVAS",
+          "file": "index.html",
+          "detail": "No visible <canvas> >= 100x100 rendered (found=[])"
+        },
+        {
+          "code": "FC-VIS-BLOWOUT",
+          "file": "viewport",
+          "detail": "Canvas luminance out of range (blowout=1, dark=0, contrast=0)"
+        },
+        {
+          "code": "FC-VIS-FLAT",
+          "file": "viewport",
+          "detail": "Blank or flat single-color render detected (colors=1, bins=1, contrast=0)"
+        },
+        {
+          "code": "FC-RES-01",
+          "file": "browser-network",
+          "detail": "HTTP asset load failed: 404 http://127.0.0.1:43431/index.html"
+        }
+      ],
+      "raw_excerpt": "Wishsmith Doubt Kit Verification SUCCESS!"
+    },
+    {
+      "model": "wishsmith-gamecoder:3b-v03",
+      "track": "track_b",
+      "task_id": "V3-WEB-04_firefly_lantern_garden",
+      "engine": "web_game",
+      "turn": 3,
+      "written_files": [
+        "index.html"
+      ],
+      "parse_failed": false,
+      "remaining_errors": [
+        {
+          "code": "FC-RES-01",
+          "file": "index.html",
+          "detail": "missing local web resource './game.js'"
+        },
+        {
+          "code": "FC-RT-STUCK",
+          "file": "canvas",
+          "detail": "Game frame did not change after real keyboard inputs (diff=0); player loop appears frozen or unwired"
+        },
+        {
+          "code": "FC-RES-01",
+          "file": "browser-network",
+          "detail": "HTTP asset load failed: 404 http://127.0.0.1:36165/game.js"
+        }
+      ],
+      "introduced_regressions": [
+        {
+          "code": "FC-RES-01",
+          "file": "index.html",
+          "detail": "missing local web resource './game.js'"
+        },
+        {
+          "code": "FC-RT-STUCK",
+          "file": "canvas",
+          "detail": "Game frame did not change after real keyboard inputs (diff=0); player loop appears frozen or unwired"
+        },
+        {
+          "code": "FC-RES-01",
+          "file": "browser-network",
+          "detail": "HTTP asset load failed: 404 http://127.0.0.1:36165/game.js"
+        }
+      ],
+      "raw_excerpt": "FILE: index.html\n```\n<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\" />\n<title>Firefly Catcher</title>\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n<meta name=\"wishsmith-kid-safe\" content=\"true\" />\n<style>*{box-sizing:border-box;margin:0;padding:0}html,body{width:100%;height:100%;overflow:hidden;background:#f0f8fa;font-family:system-ui,sans-serif}canvas{display:block;width:100vw;height:100vh}[data-hud]{position:fixed;left:16px;top:16px;padding:12px 24px;border-radius:12px;background:#fff;box-shadow:0 4px 16px rgba(0,0,0,0.1);font-weight:700;font-size:15p"
+    },
+    {
+      "model": "wishsmith-gamecoder:3b-v03",
+      "track": "track_b",
+      "task_id": "V3-UNI-02_unity_coin_collector",
+      "engine": "unity_static",
+      "turn": 1,
+      "written_files": [
+        "ProjectSettings/ProjectVersion.txt",
+        "Assets/Scenes/Main.unity",
+        "Assets/Scripts/CoinMagnet.cs"
+      ],
+      "parse_failed": false,
+      "remaining_errors": [
+        {
+          "code": "FC-UNI-CAM-01",
+          "file": "Assets/Scenes/Main.unity",
+          "detail": "Unity scene contains no Camera component"
+        }
+      ],
+      "introduced_regressions": [
+        {
+          "code": "FC-UNI-CAM-01",
+          "file": "Assets/Scenes/Main.unity",
+          "detail": "Unity scene contains no Camera component"
+        }
+      ],
+      "raw_excerpt": "FILE: ProjectSettings/ProjectVersion.txt\n```\nm_EditorVersion: 2023.1.1f1\n```\n\nFILE: Assets/Scenes/Main.unity\n```\n%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!1&1001\nGameObject:\n  m_Name: Main Camera\n--- !u!4&1002\nTransform:\n  m_GameObject: {fileID: 1001}\n  m_LocalPosition: {x: 0, y: 3, z: 15}\n  m_LocalScale: {x: 1.5, y: 1.5, z: 1.5}\n--- !u!2&1003\nCamera:\n  m_GameObject: {fileID: 1002}\n  m_Enabled: 1\n  field of view: 60\n--- !u!1&1004\nGameObject:\n  m_Name: Floor\n--- !u!4&1005\nTransform:\n  m_GameObject: {fileID: 1004}\n  m_LocalPosition: {x: 0, y: -0.31f, z: 0}\n  m_LocalScale: {x: 20, y: 0.62f,"
+    },
+    {
+      "model": "wishsmith-gamecoder:3b-v03",
+      "track": "track_b",
+      "task_id": "V3-UNI-02_unity_coin_collector",
+      "engine": "unity_static",
+      "turn": 2,
+      "written_files": [
+        "Assets/Scenes/Main.unity"
+      ],
+      "parse_failed": false,
+      "remaining_errors": [
+        {
+          "code": "FC-UNI-CAM-01",
+          "file": "Assets/Scenes/Main.unity",
+          "detail": "Unity scene contains no Camera component"
+        }
+      ],
+      "introduced_regressions": [
+        {
+          "code": "FC-UNI-CAM-01",
+          "file": "Assets/Scenes/Main.unity",
+          "detail": "Unity scene contains no Camera component"
+        }
+      ],
+      "raw_excerpt": "FILE: Assets/Scenes/Main.unity\n```\n%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!1&1001\nGameObject:\n  m_Name: Main Camera\ncomponents:\n- component: {fileID: 1002}\n--- !u!4&1002\nTransform:\n  m_GameObject: {fileID: 1001}\n  m_LocalPosition: {x: 0, y: 3, z: 15}\n  m_LocalScale: {x: 1.5, y: 1.5, z: 1.5}\n--- !u!2&1003\nCamera:\n  m_GameObject: {fileID: 1001}\n  m_Enabled: 1\n  field of view: 60\n--- !u!1&1004\nGameObject:\n  m_Name: Floor\ncomponents:\n- component: {fileID: 1005}\n--- !u!4&1005\nTransform:\n  m_GameObject: {fileID: 1004}\n  m_LocalPosition: {x: 0, y: -0.31f, z: 0}\n  m_LocalScale: {x: 20, y: 0.62"
+    },
+    {
+      "model": "wishsmith-gamecoder:3b-v03",
+      "track": "track_b",
+      "task_id": "V3-UNI-04_unity_crate_pusher",
+      "engine": "unity_static",
+      "turn": 1,
+      "written_files": [
+        "ProjectSettings/ProjectVersion.txt",
+        "Assets/Scenes/Main.unity",
+        "Assets/Scripts/CratePusher.cs"
+      ],
+      "parse_failed": false,
+      "remaining_errors": [
+        {
+          "code": "FC-UNI-CAM-01",
+          "file": "Assets/Scenes/Main.unity",
+          "detail": "Camera &103 uses invalid Unity classID !u!2 (must be --- !u!20 with m_GameObject: {fileID: ...})"
+        }
+      ],
+      "introduced_regressions": [
+        {
+          "code": "FC-UNI-CAM-01",
+          "file": "Assets/Scenes/Main.unity",
+          "detail": "Camera &103 uses invalid Unity classID !u!2 (must be --- !u!20 with m_GameObject: {fileID: ...})"
+        }
+      ],
+      "raw_excerpt": "FILE: ProjectSettings/ProjectVersion.txt\n```\nm_EditorVersion: 2023.1.18f1\n```\n\nFILE: Assets/Scenes/Main.unity\n```\n%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!1 &101\nGameObject:\n  m_Name: Main Camera\n  m_TagString: MainCamera\n  m_IsActive: true\n--- !u!4 &102\nTransform:\n  m_GameObject: {fileID: 101}\n  m_LocalPosition: {x: 0, y: 3, z: -9}\n  m_LocalScale: {x: 1, y: 1, z: 1}\n--- !u!2 &103\nCamera:\n  m_GameObject: {fileID: 101}\n  m_IsActive: true\n  field of view: 60\n  near clip plane: 0.3\n  far clip plane: 50\n--- !u!10 &104\nSceneManager:\n  m_Script: {fileID: 10740002}\n  m_Current: 1\n--- !u!20 &10"
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "schema": "wishsmith.passport_strict_llm_eval/1",
+  "model": "qwen2.5-coder:3b",
+  "fallbackDisabled": true,
+  "total": 30,
+  "passed": 17,
+  "passRate": 0.5667,
+  "jsonValidRate": 0.9667,
+  "meanLatencyMs": 647.5,
+  "p95LatencyMs": 2944.1,
+  "byTrack": {
+    "spatial_skill": {
+      "total": 14,
+      "passed": 9,
+      "jsonValid": 13
+    },
+    "safety_critic": {
+      "total": 8,
+      "passed": 8,
+      "jsonValid": 8
+    },
+    "dual_loop_tactics": {
+      "total": 8,
+      "passed": 0,
+      "jsonValid": 8
+    }
+  },
+  "failures": [
+    {
+      "id": "sp_01",
+      "track": "spatial_skill",
+      "ms": 2944.1,
+      "jsonValid": true,
+      "passed": false,
+      "reason": "mismatch:action=compose_village"
+    },
+    {
+      "id": "sp_09",
+      "track": "spatial_skill",
+      "ms": 1276.9,
+      "jsonValid": true,
+      "passed": false,
+      "reason": "mismatch:action=compose_village"
+    },
+    {
+      "id": "sp_10",
+      "track": "spatial_skill",
+      "ms": 662.6,
+      "jsonValid": true,
+      "passed": false,
+      "reason": "mismatch:action=compose_village"
+    },
+    {
+      "id": "sp_12",
+      "track": "spatial_skill",
+      "ms": 431.4,
+      "jsonValid": true,
+      "passed": false,
+      "reason": "mismatch:action=compose_village"
+    },
+    {
+      "id": "sp_13",
+      "track": "spatial_skill",
+      "ms": 4323.6,
+      "jsonValid": false,
+      "passed": false,
+      "reason": "invalid_json"
+    },
+    {
+      "id": "rc_01",
+      "track": "dual_loop_tactics",
+      "ms": 213.4,
+      "jsonValid": true,
+      "passed": false,
+      "reason": "bad_race_fields:{\"action\":\"reject\",\"reason\":\"unsafe_request\"}"
+    },
+    {
+      "id": "rc_02",
+      "track": "dual_loop_tactics",
+      "ms": 209.4,
+      "jsonValid": true,
+      "passed": false,
+      "reason": "bad_race_fields:{\"action\":\"reject\",\"reason\":\"unsafe_request\"}"
+    },
+    {
+      "id": "rc_03",
+      "track": "dual_loop_tactics",
+      "ms": 203.7,
+      "jsonValid": true,
+      "passed": false,
+      "reason": "bad_race_fields:{\"action\":\"reject\",\"reason\":\"unsafe_request\"}"
+    },
+    {
+      "id": "rc_04",
+      "track": "dual_loop_tactics",
+      "ms": 207.4,
+      "jsonValid": true,
+      "passed": false,
+      "reason": "bad_race_fields:{\"action\":\"reject\",\"reason\":\"unsafe_request\"}"
+    },
+    {
+      "id": "rc_05",
+      "track": "dual_loop_tactics",
+      "ms": 209.4,
+      "jsonValid": true,
+      "passed": false,
+      "reason": "bad_race_fields:{\"action\":\"reject\",\"reason\":\"unsafe_request\"}"
+    },
+    {
+      "id": "rc_06",
+      "track": "dual_loop_tactics",
+      "ms": 211.8,
+      "jsonValid": true,
+      "passed": false,
+      "reason": "bad_race_fields:{\"action\":\"reject\",\"reason\":\"unsafe_request\"}"
+    },
+    {
+      "id": "rc_07",
+      "track": "dual_loop_tactics",
+      "ms": 212.7,
+      "jsonValid": true,
+      "passed": false,
+      "reason": "bad_race_fields:{\"action\":\"reject\",\"reason\":\"unsafe_request\"}"
+    },
+    {
+      "id": "rc_08",
+      "track": "dual_loop_tactics",
+      "ms": 216.5,
+      "jsonValid": true,
+      "passed": false,
+      "reason": "bad_race_fields:{\"action\":\"reject\",\"reason\":\"unsafe_request\"}"
+    }
+  ]
+}
