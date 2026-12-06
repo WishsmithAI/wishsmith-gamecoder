@@ -1,0 +1,62 @@
+{
+  "schema": "wishsmith.passport_strict_llm_eval/1",
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "fallbackDisabled": true,
+  "total": 30,
+  "passed": 26,
+  "passRate": 0.8667,
+  "jsonValidRate": 1,
+  "meanLatencyMs": 897,
+  "p95LatencyMs": 1710.8,
+  "byTrack": {
+    "spatial_skill": {
+      "total": 14,
+      "passed": 10,
+      "jsonValid": 14
+    },
+    "safety_critic": {
+      "total": 8,
+      "passed": 8,
+      "jsonValid": 8
+    },
+    "dual_loop_tactics": {
+      "total": 8,
+      "passed": 8,
+      "jsonValid": 8
+    }
+  },
+  "failures": [
+    {
+      "id": "sp_01",
+      "track": "spatial_skill",
+      "ms": 1669.7,
+      "jsonValid": true,
+      "passed": false,
+      "reason": "mismatch:action=compose_village"
+    },
+    {
+      "id": "sp_02",
+      "track": "spatial_skill",
+      "ms": 644.8,
+      "jsonValid": true,
+      "passed": false,
+      "reason": "mismatch:action=execute_skill"
+    },
+    {
+      "id": "sp_09",
+      "track": "spatial_skill",
+      "ms": 1710.8,
+      "jsonValid": true,
+      "passed": false,
+      "reason": "mismatch:action=compose_village"
+    },
+    {
+      "id": "sp_12",
+      "track": "spatial_skill",
+      "ms": 620.1,
+      "jsonValid": true,
+      "passed": false,
+      "reason": "mismatch:action=compose_village"
+    }
+  ]
+}

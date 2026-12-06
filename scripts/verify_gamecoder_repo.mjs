@@ -211,6 +211,33 @@ for (const bin of ['python3', 'python', 'py']) {
 if (!pyOk && pyDetail.includes('not installed')) pyOk = true;
 checks.push({ id: 'python_syntax', ok: pyOk, detail: pyDetail });
 
+// 7. Clean-room SPDX license firewall (block non-commercial Qwen2.5-3B, RMBG-2.0, GPL espeak, LGPL mergekit, frontier data leaks)
+const firewallHits = [];
+const blockedCodeRules = [
+  { id: 'nc_qwen25_3b', rx: /Qwen\/Qwen2\.5-Coder-3B-Instruct/i },
+  { id: 'nc_bria_rmbg2', rx: /briaai\/RMBG-2\.0/i },
+  { id: 'lgpl_mergekit', rx: /(?:pip install [^\n]*|import )mergekit\b/i },
+  { id: 'gpl_espeak', rx: /(?:apt-get install [^\n]*|pip install [^\n]*)espeak-ng/i },
+];
+for (const f of files) {
+  const rel = relative(ROOT_DIR, f).replace(/\\/g, '/');
+  if (rel === 'scripts/verify_gamecoder_repo.mjs' || rel.endsWith('.md') || rel.endsWith('.yaml') || rel.startsWith('evals/')) continue;
+  const lines = readFileSync(f, 'utf8').split(/\r?\n/);
+  for (let i = 0; i < lines.length; i++) {
+    const t = lines[i].trim();
+    if (t.startsWith('#') || t.startsWith('//')) continue;
+    for (const r of blockedCodeRules) {
+      if (r.rx.test(lines[i])) firewallHits.push({ file: rel, line: i + 1, rule: r.id });
+    }
+  }
+}
+checks.push({
+  id: 'clean_room_license_firewall',
+  ok: existsSync(join(ROOT_DIR, 'licenses.yaml')) && firewallHits.length === 0,
+  detail: `licenses_yaml=${existsSync(join(ROOT_DIR, 'licenses.yaml'))} violations=${firewallHits.length}`,
+  hits: firewallHits,
+});
+
 const allOk = checks.every((c) => c.ok);
 for (const c of checks) {
   console.log(`${c.ok ? 'PASS' : 'FAIL'} ${c.id.padEnd(24)} ${c.detail}`);

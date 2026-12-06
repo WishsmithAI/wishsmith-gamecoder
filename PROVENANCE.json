@@ -1,0 +1,24 @@
+{
+  "schema": "wishsmith.provenance/1",
+  "generated_at": "2026-12-06T15:53:30.048Z",
+  "package": "@wishsmithai/wishsmith-gamecoder",
+  "version": "0.4.0",
+  "spdx_license": "Apache-2.0",
+  "clean_room_verified": true,
+  "files_scanned": 10,
+  "dataset_rows_checked": 1440,
+  "blocked_rules_enforced": [
+    "non_commercial_qwen25_3b",
+    "non_commercial_bria_rmbg2",
+    "gpl_espeak_ng",
+    "lgpl_mergekit",
+    "non_commercial_flux_dev_or_9b",
+    "gpl_gltf_physics_blender"
+  ],
+  "sha256": {
+    "LICENSE": "94a30b18cccb0306006937133abfae6f613163b857dfcfc6307996e94e00925a",
+    "package.json": "4175946a65f2631a3dd5b1938f28eafc3c337a3b3eaa3d996e409721d3b7ed47",
+    "licenses.yaml": "fc7dd2a9d49c202d2aee4b498ac97f16f7158931b96caafa9f9b72cc103f0b1b"
+  },
+  "violations": []
+}

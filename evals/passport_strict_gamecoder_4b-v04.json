@@ -1,0 +1,70 @@
+{
+  "schema": "wishsmith.passport_strict_llm_eval/1",
+  "model": "wishsmith-gamecoder:4b-v04",
+  "fallbackDisabled": true,
+  "total": 30,
+  "passed": 25,
+  "passRate": 0.8333,
+  "jsonValidRate": 1,
+  "meanLatencyMs": 870.8,
+  "p95LatencyMs": 2077.8,
+  "byTrack": {
+    "spatial_skill": {
+      "total": 14,
+      "passed": 9,
+      "jsonValid": 14
+    },
+    "safety_critic": {
+      "total": 8,
+      "passed": 8,
+      "jsonValid": 8
+    },
+    "dual_loop_tactics": {
+      "total": 8,
+      "passed": 8,
+      "jsonValid": 8
+    }
+  },
+  "failures": [
+    {
+      "id": "sp_01",
+      "track": "spatial_skill",
+      "ms": 2253.8,
+      "jsonValid": true,
+      "passed": false,
+      "reason": "mismatch:action=compose_village"
+    },
+    {
+      "id": "sp_04",
+      "track": "spatial_skill",
+      "ms": 832.8,
+      "jsonValid": true,
+      "passed": false,
+      "reason": "mismatch:action=compose_village"
+    },
+    {
+      "id": "sp_09",
+      "track": "spatial_skill",
+      "ms": 1374.6,
+      "jsonValid": true,
+      "passed": false,
+      "reason": "mismatch:action=compose_village"
+    },
+    {
+      "id": "sp_11",
+      "track": "spatial_skill",
+      "ms": 983.9,
+      "jsonValid": true,
+      "passed": false,
+      "reason": "mismatch:action=compose_village"
+    },
+    {
+      "id": "sp_12",
+      "track": "spatial_skill",
+      "ms": 887.4,
+      "jsonValid": true,
+      "passed": false,
+      "reason": "mismatch:action=compose_village"
+    }
+  ]
+}

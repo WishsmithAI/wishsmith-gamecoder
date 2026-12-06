@@ -1,10 +1,10 @@
 # Register a local Wishsmith-GameCoder GGUF checkpoint into Ollama (Windows PowerShell).
 # Usage:
-#   .\scripts\install_ollama.ps1 -Size 3b-v03 -GgufPath .\wishsmith-gamecoder-3b-v0.3-Q4_K_M.gguf
+#   .\scripts\install_ollama.ps1 -Size 4b-v04 -GgufPath .\wishsmith-gamecoder-4b-v0.4-Q4_K_M.gguf
 #   .\scripts\install_ollama.ps1 -Size 7b     -GgufPath .\wishsmith-gamecoder-7b-Q4_K_M.gguf
 param(
-  [ValidateSet("3b", "3b-v03", "7b", "14b")]
-  [string]$Size = "3b-v03",
+  [ValidateSet("4b", "4b-v04", "7b", "14b")]
+  [string]$Size = "4b-v04",
   [string]$GgufPath = ""
 )
 

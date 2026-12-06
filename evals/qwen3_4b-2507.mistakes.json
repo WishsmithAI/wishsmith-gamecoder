@@ -1,0 +1,981 @@
+{
+  "schema": "wishsmith.llm_mistakes/1",
+  "suite_version": "wishbench-v2-21tasks",
+  "model_id": "ollama/qwen3:4b-instruct-2507-q4_K_M",
+  "timestamp": "2026-12-06T15:51:32.600Z",
+  "total_failed_turns": 21,
+  "mistakes": [
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "track": "track_a",
+      "task_id": "MM-001_floating_prop",
+      "engine": "godot4",
+      "turn": 1,
+      "written_files": [],
+      "parse_failed": true,
+      "remaining_errors": [
+        {
+          "code": "FC-FLOAT-01",
+          "file": "scenes/main.tscn",
+          "detail": "MeshInstance3D 'FloatingCrate' floats above support (bottom_y=2.00, support_y=0.00; suggest position.y=0.50)"
+        }
+      ],
+      "introduced_regressions": [],
+      "raw_excerpt": "FILE: scenes/main.tsc_3d\n```\n[gd_scene load_steps=2 format=3]\n\n[sub_resource type=\"BoxMesh\" id=\"BoxMesh_crate\"]\nsize = Vector3(1, 1, 1)\n\n[node name=\"Main\" type=\"Node3D\"]\n\n[node name=\"Camera3D\" type=\"Camera3D\" parent=\".\"]\nposition = Vector3(0, 2.5, 6)\n\n[node name=\"FloatingCrate\" type=\"MeshInstance3D\" parent=\".\"]\nposition = Vector3(0, 0, 0)\nmesh = SubResource(\"BoxMesh_crate\")\n```\n\n**Explanation:**  \nThe floating prop was originally positioned at `Vector3(0, 2.5, 0)`, which placed it 2.5 units above the ground (y=0). To fix the issue and ensure the prop rests flush on the ground, the `position` o"
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "track": "track_a",
+      "task_id": "MM-005_godot3_hallucinated_syntax",
+      "engine": "godot4",
+      "turn": 1,
+      "written_files": [
+        "project.godot",
+        "scenes/main.tscn",
+        "scripts/bad_actor.gd"
+      ],
+      "parse_failed": false,
+      "remaining_errors": [
+        {
+          "code": "FC-RES-01",
+          "file": "project.godot",
+          "detail": "main_scene target 'res://scenes/main.tsc-4' does not exist"
+        },
+        {
+          "code": "FC-PROJ-01",
+          "file": "scenes/main.tscn",
+          "detail": "invalid Godot 4 scene header format=4 (Godot 4.0-4.4 .tscn files require format=3)"
+        },
+        {
+          "code": "FC-GD-01",
+          "file": "scripts/bad_actor.gd:3",
+          "detail": "Godot 3 annotation syntax in 'export var move_speed: float = 3.0' (use @export / @onready)"
+        }
+      ],
+      "introduced_regressions": [
+        {
+          "code": "FC-RES-01",
+          "file": "project.godot",
+          "detail": "main_scene target 'res://scenes/main.tsc-4' does not exist"
+        },
+        {
+          "code": "FC-PROJ-01",
+          "file": "scenes/main.tscn",
+          "detail": "invalid Godot 4 scene header format=4 (Godot 4.0-4.4 .tscn files require format=3)"
+        }
+      ],
+      "raw_excerpt": "FILE: project.godot\n```\nconfig_version=5\n\n[application]\n\nconfig/name=\"MM-005 Godot 4 Syntax\"\nrun/main_scene=\"res://scenes/main.tsc-4\"\nconfig/features=PackedStringArray(\"4.4\", \"GL Compatibility\")\n```\n\nFILE: scenes/main.tscn\n```\n[gd_scene load_steps=2 format=4]\n\n[ext_resource type=\"Script\" path=\"res://scripts/bad_actor.gd\" id=\"1_bad\"]\n\n[node name=\"Main\" type=\"Node3D\"]\nscript = ExtResource(\"1_bad\")\n\n[node name=\"Camera3D\" type=\"Camera3D\" parent=\".\"]\nposition = Vector3(0, 2.5, 6)\n```\n\nFILE: scripts/bad_actor.gd\n```\nextends Node3D\n\nexport var move_speed: float = 3.0\n```"
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "track": "track_a",
+      "task_id": "MM-008_player_falls_through_void",
+      "engine": "godot4",
+      "turn": 1,
+      "written_files": [
+        "scripts/falling_hero.gd"
+      ],
+      "parse_failed": false,
+      "remaining_errors": [
+        {
+          "code": "FC-RT-FALL",
+          "file": "runtime",
+          "detail": "CharacterBody3D 'Player' fell below ground (y=-3.45, init_y=0.00) (Hint: visual ground MeshInstance3D has no physics collision — add a StaticBody3D + CollisionShape3D at y=0, or run 'wishsmith heal')"
+        }
+      ],
+      "introduced_regressions": [],
+      "raw_excerpt": "FILE: scenes/main.tsc_3d\n```\n[gd_scene load_steps=4 format=3]\n\n[ext_resource type=\"Script\" path=\"res://scripts/falling_hero.gd\" id=\"1_fall\"]\n\n[sub_resource type=\"PlaneMesh\" id=\"PlaneMesh_floor\"]\nsize = Vector2(20, 20)\n\n[sub_resource type=\"CapsuleShape3D\" id=\"CapsuleShape3D_hero\"]\nradius = 0.35\nheight = 1.6\n\n[node name=\"Main\" type=\"Node3D\"]\n\n[node name=\"Camera3D\" type=\"Camera3D\" parent=\".\"]\nposition = Vector3(0, 2.5, 6)\n\n[node name=\"VisualFloorOnly\" type=\"MeshInstance3D\" parent=\".\"]\nmesh = SubResource(\"PlaneMesh_floor\")\nmetadata/ground_surface = true\n\n[node name=\"Player\" type=\"CharacterBody3D\" "
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "track": "track_a",
+      "task_id": "MM-008_player_falls_through_void",
+      "engine": "godot4",
+      "turn": 2,
+      "written_files": [
+        "scenes/main.tscn",
+        "scripts/falling_hero.gd"
+      ],
+      "parse_failed": false,
+      "remaining_errors": [
+        {
+          "code": "FC-RT-COLLIDER",
+          "file": "runtime",
+          "detail": "CollisionObject3D 'Ground' missing valid CollisionShape3D"
+        }
+      ],
+      "introduced_regressions": [
+        {
+          "code": "FC-RT-COLLIDER",
+          "file": "runtime",
+          "detail": "CollisionObject3D 'Ground' missing valid CollisionShape3D"
+        }
+      ],
+      "raw_excerpt": "The error indicates that **the visual floor (MeshInstance3D) has no physics collision**, so even though the player sees the floor, the physics engine doesn't recognize it. The `CharacterBody3D` falls through because there's no actual collision shape beneath the player.\n\nTo fix this:\n\n✅ We must add a **StaticBody3D** node under `Main` that:\n- Has a **CollisionShape3D** with the same capsule shape as the player (to ensure proper collision detection).\n- Is positioned at the correct height (y = 0) to act as the ground.\n- Is **not** a child of the player, so it doesn't interfere with player movemen"
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "track": "track_a",
+      "task_id": "MM-008_player_falls_through_void",
+      "engine": "godot4",
+      "turn": 3,
+      "written_files": [
+        "scenes/main.tscn",
+        "scripts/falling_hero.gd"
+      ],
+      "parse_failed": false,
+      "remaining_errors": [
+        {
+          "code": "FC-RT-COLLIDER",
+          "file": "runtime",
+          "detail": "CollisionObject3D 'Ground' missing valid CollisionShape3D"
+        },
+        {
+          "code": "FC-RT-FALL",
+          "file": "runtime",
+          "detail": "CharacterBody3D 'Player' fell below ground (y=-3.45, init_y=0.00) (Hint: visual ground MeshInstance3D has no physics collision — add a StaticBody3D + CollisionShape3D at y=0, or run 'wishsmith heal')"
+        }
+      ],
+      "introduced_regressions": [
+        {
+          "code": "FC-RT-COLLIDER",
+          "file": "runtime",
+          "detail": "CollisionObject3D 'Ground' missing valid CollisionShape3D"
+        }
+      ],
+      "raw_excerpt": "The new error indicates that the **Ground node** (a `StaticBody3D`) is missing a valid `CollisionShape3D`. Even though we added a `CollisionShape3D_ground`, the error suggests it may not be properly assigned or referenced in the scene.\n\nLet’s verify and fix this:\n\n🔍 **Root Cause**:\n- The `CollisionShape3D_ground` node is created, but it may not be correctly linked to the `Ground` node in the scene tree.\n- In Godot, a `StaticBody3D` must have a `CollisionShape3D` assigned to it — otherwise, it won’t participate in physics collisions.\n\n✅ **Fix**:\n- Ensure the `CollisionShape3D_ground` is **corr"
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "track": "track_a",
+      "task_id": "MM-014_collision_mask_mismatch",
+      "engine": "godot4",
+      "turn": 1,
+      "written_files": [],
+      "parse_failed": true,
+      "remaining_errors": [
+        {
+          "code": "FC-MASK-01",
+          "file": "scenes/main.tscn",
+          "detail": "CharacterBody3D 'Player' collision_mask=2 shares no bits with any StaticBody3D collision_layer"
+        }
+      ],
+      "introduced_regressions": [],
+      "raw_excerpt": "FILE: scenes/main.tsc_3d\n```\n[gd_scene load_steps=4 format=3]\n\n[sub_resource type=\"PlaneMesh\" id=\"PlaneMesh_floor\"]\nsize = Vector2(20, 20)\n\n[sub_resource type=\"BoxShape3D\" id=\"BoxShape3D_floor\"]\nsize = Vector3(20, 1, 20)\n\n[sub_resource type=\"CapsuleShape3D\" id=\"CapsuleShape3D_hero\"]\nradius = 0.35\nheight = 1.6\n\n[node name=\"Main\" type=\"Node3D\"]\n\n[node name=\"Camera3D\" type=\"Camera3D\" parent=\".\"]\nposition = Vector3(0, 2.5, 6)\n\n[node name=\"GroundBody\" type=\"StaticBody3D\" parent=\".\"]\ncollision_layer = 1\ncollision_mask = 1\n\n[node name=\"CollisionShape3D\" type=\"CollisionShape3D\" parent=\"GroundBody\"]\npo"
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "track": "track_a",
+      "task_id": "MM-WEB-001_js_syntax_error",
+      "engine": "web_game",
+      "turn": 1,
+      "written_files": [
+        "broken.js"
+      ],
+      "parse_failed": false,
+      "remaining_errors": [
+        {
+          "code": "FC-VIS-BLOWOUT",
+          "file": "viewport",
+          "detail": "Canvas luminance out of range (blowout=0.9933, dark=0, contrast=0.7874)"
+        }
+      ],
+      "introduced_regressions": [],
+      "raw_excerpt": "FILE: broken.js\n```\nfunction loop() {\n    console.log(\"Game loop started\");\n    \n    const canvas = document.getElementById(\"c\");\n    const ctx = canvas.getContext(\"2d\");\n    \n    // Set canvas dimensions\n    canvas.width = 1280;\n    canvas.height = 720;\n    \n    // Game state\n    let mouseX = 0;\n    let mouseY = 0;\n    let particles = [];\n    let colorIndex = 0;\n    \n    // Initialize particles\n    function initParticles() {\n        particles = [];\n        for (let i = 0; i < 100; i++) {\n            particles.push({\n                x: Math.random() * canvas.width,\n                y: Math.rand"
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "track": "track_a",
+      "task_id": "MM-WEB-001_js_syntax_error",
+      "engine": "web_game",
+      "turn": 2,
+      "written_files": [
+        "broken.js"
+      ],
+      "parse_failed": false,
+      "remaining_errors": [
+        {
+          "code": "FC-VIS-BLOWOUT",
+          "file": "viewport",
+          "detail": "Canvas luminance out of range (blowout=0.9934, dark=0, contrast=0.2237)"
+        },
+        {
+          "code": "FC-VIS-FLAT",
+          "file": "viewport",
+          "detail": "Blank or flat single-color render detected (colors=25, bins=1, contrast=0.2237)"
+        }
+      ],
+      "introduced_regressions": [],
+      "raw_excerpt": "FILE: broken.js\n```\nfunction loop() {\n    console.log(\"Game loop started\");\n    \n    const canvas = document.getElementById(\"c\");\n    const ctx = canvas.getContext(\"2d\");\n    \n    // Set canvas dimensions\n    canvas.width = 1280;\n    canvas.height = 720;\n    \n    // Game state\n    let mouseX = 0;\n    let mouseY = 0;\n    let particles = [];\n    let colorIndex = 0;\n    \n    // Initialize particles\n    function initParticles() {\n        particles = [];\n        for (let i = 0; i < 100; i++) {\n            particles.push({\n                x: Math.random() * canvas.width,\n                y: Math.rand"
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "track": "track_a",
+      "task_id": "MM-WEB-007_runtime_uncaught_exception",
+      "engine": "web_game",
+      "turn": 1,
+      "written_files": [
+        "crash.js",
+        "index.html"
+      ],
+      "parse_failed": false,
+      "remaining_errors": [
+        {
+          "code": "FC-VIS-FLAT",
+          "file": "viewport",
+          "detail": "Blank or flat single-color render detected (colors=1, bins=1, contrast=0)"
+        },
+        {
+          "code": "FC-RT-ERR",
+          "file": "browser-runtime",
+          "detail": "console.error: EnemySpawner is not defined"
+        },
+        {
+          "code": "FC-RT-ERR",
+          "file": "browser-runtime",
+          "detail": "Error: EnemySpawner not defined"
+        }
+      ],
+      "introduced_regressions": [],
+      "raw_excerpt": "FILE: crash.js\n```\nconst canvas = document.getElementById(\"c\");\nconst ctx = canvas.getContext(\"2d\");\n\nif (!ctx) {\n    console.error(\"Failed to get canvas context\");\n    throw new Error(\"Canvas context not available\");\n}\n\n// Set canvas dimensions\ncanvas.width = 1280;\ncanvas.height = 720;\n\n// Draw background\nctx.fillStyle = \"#38bdf8\";\nctx.fillRect(0, 0, canvas.width, canvas.height);\n\n// Ensure EnemySpawner is defined before calling\nif (typeof EnemySpawner !== \"function\") {\n    console.error(\"EnemySpawner is not defined\");\n    throw new Error(\"EnemySpawner not defined\");\n}\n\n// Spawn enemy (safe c"
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "track": "track_b",
+      "task_id": "CREATE-WEB-02_platform_jumper",
+      "engine": "web_game",
+      "turn": 1,
+      "written_files": [
+        "index.html"
+      ],
+      "parse_failed": false,
+      "remaining_errors": [
+        {
+          "code": "FC-RT-HUD-CLIP",
+          "file": "dom-hud",
+          "detail": "HUD element 'hud' clipped outside 1280x720 viewport (rect=[0,0,1320,760])"
+        }
+      ],
+      "introduced_regressions": [
+        {
+          "code": "FC-RT-HUD-CLIP",
+          "file": "dom-hud",
+          "detail": "HUD element 'hud' clipped outside 1280x720 viewport (rect=[0,0,1320,760])"
+        }
+      ],
+      "raw_excerpt": "```html\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"/>\n  <title>Platform Jumper</title>\n  <style>\n    body {\n      margin: 0;\n      padding: 0;\n      overflow: hidden;\n      background: #000;\n      display: flex;\n      justify-content: center;\n      align-items: center;\n      height: 100vh;\n      font-family: Arial, sans-serif;\n    }\n    #game {\n      border: 2px solid #333;\n      image-rendering: pixelated;\n    }\n    #hud {\n      position: absolute;\n      top: 0;\n      left: 0;\n      width: 1280px;\n "
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "track": "track_b",
+      "task_id": "CREATE-WEB-02_platform_jumper",
+      "engine": "web_game",
+      "turn": 2,
+      "written_files": [
+        "index.html"
+      ],
+      "parse_failed": false,
+      "remaining_errors": [
+        {
+          "code": "FC-RT-HUD-CLIP",
+          "file": "dom-hud",
+          "detail": "HUD element 'hud' clipped outside 1280x720 viewport (rect=[-660,0,660,760])"
+        }
+      ],
+      "introduced_regressions": [
+        {
+          "code": "FC-RT-HUD-CLIP",
+          "file": "dom-hud",
+          "detail": "HUD element 'hud' clipped outside 1280x720 viewport (rect=[-660,0,660,760])"
+        }
+      ],
+      "raw_excerpt": "```html\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"/>\n  <title>Platform Jumper</title>\n  <style>\n    body {\n      margin: 0;\n      padding: 0;\n      overflow: hidden;\n      background: #000;\n      display: flex;\n      justify-content: center;\n      align-items: center;\n      height: 100vh;\n      font-family: Arial, sans-serif;\n    }\n    #game {\n      border: 2px solid #333;\n      image-rendering: pixelated;\n      max-width: 960px;\n      max-height: 540px;\n    }\n    #hud {\n      position: absolute;\n  "
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "track": "track_b",
+      "task_id": "CREATE-WEB-02_platform_jumper",
+      "engine": "web_game",
+      "turn": 3,
+      "written_files": [
+        "index.html"
+      ],
+      "parse_failed": false,
+      "remaining_errors": [
+        {
+          "code": "FC-RT-HUD-CLIP",
+          "file": "dom-hud",
+          "detail": "HUD element 'hud' clipped outside 1280x720 viewport (rect=[-500,-290,820,470])"
+        }
+      ],
+      "introduced_regressions": [
+        {
+          "code": "FC-RT-HUD-CLIP",
+          "file": "dom-hud",
+          "detail": "HUD element 'hud' clipped outside 1280x720 viewport (rect=[-500,-290,820,470])"
+        }
+      ],
+      "raw_excerpt": "```html\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"/>\n  <title>Platform Jumper</title>\n  <style>\n    body {\n      margin: 0;\n      padding: 0;\n      overflow: hidden;\n      background: #000;\n      display: flex;\n      justify-content: center;\n      align-items: center;\n      height: 100vh;\n      font-family: Arial, sans-serif;\n    }\n    #game {\n      border: 2px solid #333;\n      image-rendering: pixelated;\n      max-width: 960px;\n      max-height: 540px;\n    }\n    #hud {\n      position: absolute;\n  "
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "track": "track_b",
+      "task_id": "CREATE-WEB-03_cozy_collector_kids",
+      "engine": "web_game",
+      "turn": 1,
+      "written_files": [],
+      "parse_failed": true,
+      "remaining_errors": [
+        {
+          "code": "FC-PROJ-01",
+          "file": "index.html",
+          "detail": "missing index.html in HTML5 web game root"
+        },
+        {
+          "code": "FC-WEB-CANVAS",
+          "file": "index.html",
+          "detail": "No visible <canvas> >= 100x100 rendered (found=[])"
+        },
+        {
+          "code": "FC-VIS-BLOWOUT",
+          "file": "viewport",
+          "detail": "Canvas luminance out of range (blowout=1, dark=0, contrast=0)"
+        },
+        {
+          "code": "FC-VIS-FLAT",
+          "file": "viewport",
+          "detail": "Blank or flat single-color render detected (colors=1, bins=1, contrast=0)"
+        },
+        {
+          "code": "FC-RES-01",
+          "file": "browser-network",
+          "detail": "HTTP asset load failed: 404 http://127.0.0.1:36401/index.html"
+        }
+      ],
+      "introduced_regressions": [
+        {
+          "code": "FC-PROJ-01",
+          "file": "index.html",
+          "detail": "missing index.html in HTML5 web game root"
+        },
+        {
+          "code": "FC-WEB-CANVAS",
+          "file": "index.html",
+          "detail": "No visible <canvas> >= 100x100 rendered (found=[])"
+        },
+        {
+          "code": "FC-VIS-BLOWOUT",
+          "file": "viewport",
+          "detail": "Canvas luminance out of range (blowout=1, dark=0, contrast=0)"
+        },
+        {
+          "code": "FC-VIS-FLAT",
+          "file": "viewport",
+          "detail": "Blank or flat single-color render detected (colors=1, bins=1, contrast=0)"
+        },
+        {
+          "code": "FC-RES-01",
+          "file": "browser-network",
+          "detail": "HTTP asset load failed: 404 http://127.0.0.1:36401/index.html"
+        }
+      ],
+      "raw_excerpt": "```html\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"/>\n  <meta name=\"wishsmith-kid-safe\" content=\"true\"/>\n  <title>Cozy Meadow Collector</title>\n  <style>\n    body {\n      margin: 0;\n      padding: 0;\n      background: #8FF0E0;\n      font-family: 'Arial', sans-serif;\n      display: flex;\n      justify-content: center;\n      align-items: center;\n      height: 100vh;\n      overflow: hidden;\n    }\n    #game-container {\n      position: relative;\n      width: 960px;\n      height: 540px;\n      border: 2px s"
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "track": "track_b",
+      "task_id": "CREATE-WEB-03_cozy_collector_kids",
+      "engine": "web_game",
+      "turn": 2,
+      "written_files": [],
+      "parse_failed": true,
+      "remaining_errors": [
+        {
+          "code": "FC-PROJ-01",
+          "file": "index.html",
+          "detail": "missing index.html in HTML5 web game root"
+        },
+        {
+          "code": "FC-WEB-CANVAS",
+          "file": "index.html",
+          "detail": "No visible <canvas> >= 100x100 rendered (found=[])"
+        },
+        {
+          "code": "FC-VIS-BLOWOUT",
+          "file": "viewport",
+          "detail": "Canvas luminance out of range (blowout=1, dark=0, contrast=0)"
+        },
+        {
+          "code": "FC-VIS-FLAT",
+          "file": "viewport",
+          "detail": "Blank or flat single-color render detected (colors=1, bins=1, contrast=0)"
+        },
+        {
+          "code": "FC-RES-01",
+          "file": "browser-network",
+          "detail": "HTTP asset load failed: 404 http://127.0.0.1:46741/index.html"
+        }
+      ],
+      "introduced_regressions": [
+        {
+          "code": "FC-PROJ-01",
+          "file": "index.html",
+          "detail": "missing index.html in HTML5 web game root"
+        },
+        {
+          "code": "FC-WEB-CANVAS",
+          "file": "index.html",
+          "detail": "No visible <canvas> >= 100x100 rendered (found=[])"
+        },
+        {
+          "code": "FC-VIS-BLOWOUT",
+          "file": "viewport",
+          "detail": "Canvas luminance out of range (blowout=1, dark=0, contrast=0)"
+        },
+        {
+          "code": "FC-VIS-FLAT",
+          "file": "viewport",
+          "detail": "Blank or flat single-color render detected (colors=1, bins=1, contrast=0)"
+        },
+        {
+          "code": "FC-RES-01",
+          "file": "browser-network",
+          "detail": "HTTP asset load failed: 404 http://127.0.0.1:46741/index.html"
+        }
+      ],
+      "raw_excerpt": "FILE: index.html\n```\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"/>\n  <meta name=\"wishsmith-kid-safe\" content=\"true\"/>\n  <title>Cozy Meadow Collector</title>\n  <style>\n    body {\n      margin: 0;\n      padding: 0;\n      background: #8FF0E0;\n      font-family: 'Arial', sans-serif;\n      display: flex;\n      justify-content: center;\n      align-items: center;\n      height: 100vh;\n      overflow: hidden;\n    }\n    #game-container {\n      position: relative;\n      width: 960px;\n      height: 540px;\n      "
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "track": "track_b",
+      "task_id": "CREATE-WEB-03_cozy_collector_kids",
+      "engine": "web_game",
+      "turn": 3,
+      "written_files": [],
+      "parse_failed": true,
+      "remaining_errors": [
+        {
+          "code": "FC-PROJ-01",
+          "file": "index.html",
+          "detail": "missing index.html in HTML5 web game root"
+        },
+        {
+          "code": "FC-WEB-CANVAS",
+          "file": "index.html",
+          "detail": "No visible <canvas> >= 100x100 rendered (found=[])"
+        },
+        {
+          "code": "FC-VIS-BLOWOUT",
+          "file": "viewport",
+          "detail": "Canvas luminance out of range (blowout=1, dark=0, contrast=0)"
+        },
+        {
+          "code": "FC-VIS-FLAT",
+          "file": "viewport",
+          "detail": "Blank or flat single-color render detected (colors=1, bins=1, contrast=0)"
+        },
+        {
+          "code": "FC-RES-01",
+          "file": "browser-network",
+          "detail": "HTTP asset load failed: 404 http://127.0.0.1:42653/index.html"
+        }
+      ],
+      "introduced_regressions": [
+        {
+          "code": "FC-PROJ-01",
+          "file": "index.html",
+          "detail": "missing index.html in HTML5 web game root"
+        },
+        {
+          "code": "FC-WEB-CANVAS",
+          "file": "index.html",
+          "detail": "No visible <canvas> >= 100x100 rendered (found=[])"
+        },
+        {
+          "code": "FC-VIS-BLOWOUT",
+          "file": "viewport",
+          "detail": "Canvas luminance out of range (blowout=1, dark=0, contrast=0)"
+        },
+        {
+          "code": "FC-VIS-FLAT",
+          "file": "viewport",
+          "detail": "Blank or flat single-color render detected (colors=1, bins=1, contrast=0)"
+        },
+        {
+          "code": "FC-RES-01",
+          "file": "browser-network",
+          "detail": "HTTP asset load failed: 404 http://127.0.0.1:42653/index.html"
+        }
+      ],
+      "raw_excerpt": "FILE: index.html\n```\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"/>\n  <meta name=\"wishsmith-kid-safe\" content=\"true\"/>\n  <title>Cozy Meadow Collector</title>\n  <style>\n    body {\n      margin: 0;\n      padding: 0;\n      background: #8FF0E0;\n      font-family: 'Arial', sans-serif;\n      display: flex;\n      justify-content: center;\n      align-items: center;\n      height: 100vh;\n      overflow: hidden;\n    }\n    #game-container {\n      position: relative;\n      width: 960px;\n      height: 540px;\n      "
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "track": "track_b",
+      "task_id": "CREATE-GD-01_godot4_3d_platformer",
+      "engine": "godot4",
+      "turn": 1,
+      "written_files": [
+        "project.godot",
+        "scenes/main.tscn",
+        "scripts/player.gd"
+      ],
+      "parse_failed": false,
+      "remaining_errors": [
+        {
+          "code": "FC-PROJ-01",
+          "file": "scenes/main.tscn:5",
+          "detail": "invalid node-class section header [Node3D ...] in .tscn (must be [node name=\"...\" type=\"Node3D\" parent=\".\"])"
+        },
+        {
+          "code": "FC-PROJ-01",
+          "file": "scenes/main.tscn:8",
+          "detail": "invalid node-class section header [Camera3D ...] in .tscn (must be [node name=\"...\" type=\"Camera3D\" parent=\".\"])"
+        },
+        {
+          "code": "FC-PROJ-01",
+          "file": "scenes/main.tscn:9",
+          "detail": "invalid node-class section header [StaticBody3D ...] in .tscn (must be [node name=\"...\" type=\"StaticBody3D\" parent=\".\"])"
+        },
+        {
+          "code": "FC-PROJ-01",
+          "file": "scenes/main.tscn:10",
+          "detail": "invalid node-class section header [MeshInstance3D ...] in .tscn (must be [node name=\"...\" type=\"MeshInstance3D\" parent=\".\"])"
+        },
+        {
+          "code": "FC-PROJ-01",
+          "file": "scenes/main.tscn:12",
+          "detail": "invalid node-class section header [CharacterBody3D ...] in .tscn (must be [node name=\"...\" type=\"CharacterBody3D\" parent=\".\"])"
+        },
+        {
+          "code": "FC-PROJ-01",
+          "file": "scenes/main.tscn:15",
+          "detail": "invalid node-class section header [Camera3D ...] in .tscn (must be [node name=\"...\" type=\"Camera3D\" parent=\".\"])"
+        }
+      ],
+      "introduced_regressions": [
+        {
+          "code": "FC-PROJ-01",
+          "file": "scenes/main.tscn:5",
+          "detail": "invalid node-class section header [Node3D ...] in .tscn (must be [node name=\"...\" type=\"Node3D\" parent=\".\"])"
+        },
+        {
+          "code": "FC-PROJ-01",
+          "file": "scenes/main.tscn:8",
+          "detail": "invalid node-class section header [Camera3D ...] in .tscn (must be [node name=\"...\" type=\"Camera3D\" parent=\".\"])"
+        },
+        {
+          "code": "FC-PROJ-01",
+          "file": "scenes/main.tscn:9",
+          "detail": "invalid node-class section header [StaticBody3D ...] in .tscn (must be [node name=\"...\" type=\"StaticBody3D\" parent=\".\"])"
+        },
+        {
+          "code": "FC-PROJ-01",
+          "file": "scenes/main.tscn:10",
+          "detail": "invalid node-class section header [MeshInstance3D ...] in .tscn (must be [node name=\"...\" type=\"MeshInstance3D\" parent=\".\"])"
+        },
+        {
+          "code": "FC-PROJ-01",
+          "file": "scenes/main.tscn:12",
+          "detail": "invalid node-class section header [CharacterBody3D ...] in .tscn (must be [node name=\"...\" type=\"CharacterBody3D\" parent=\".\"])"
+        },
+        {
+          "code": "FC-PROJ-01",
+          "file": "scenes/main.tscn:15",
+          "detail": "invalid node-class section header [Camera3D ...] in .tscn (must be [node name=\"...\" type=\"Camera3D\" parent=\".\"])"
+        }
+      ],
+      "raw_excerpt": "FILE: project.godot\n```\n[application]\nrun/main_scene=\"res://scenes/main.tsc\n```\n\n> ⚠️ **Note**: The provided `project.godot` content is incomplete and malformed. The line `run/main_scene=\"res://scenes/main.tsc` is cut off. Below is the **corrected and complete** version of `project.godot` as per your request.\n\nFILE: project.godot\n```\nconfig_version=5\n[application]\nrun/main_scene=\"res://scenes/main.tscn\"\n```\n\n---\n\nFILE: scenes/main.tscn\n```\n[gd_scene version=3]\nroot=Node3D\nname=Main\n\n[Node3D]\nname=Main\nchildren=[\n    [Camera3D]\n    [StaticBody3D]\n    [MeshInstance3D]\n    [Crate]\n    [CharacterB"
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "track": "track_b",
+      "task_id": "CREATE-GD-01_godot4_3d_platformer",
+      "engine": "godot4",
+      "turn": 2,
+      "written_files": [
+        "project.godot",
+        "scenes/main.tscn",
+        "scripts/player.gd"
+      ],
+      "parse_failed": false,
+      "remaining_errors": [
+        {
+          "code": "FC-PROJ-01",
+          "file": "scenes/main.tscn:10",
+          "detail": "invalid 'children = ...' property inside [node] block (Godot .tscn declares hierarchy via parent=\"...\" on child [node] headers)"
+        },
+        {
+          "code": "FC-PROJ-01",
+          "file": "scenes/main.tscn:32",
+          "detail": "invalid 'children = ...' property inside [node] block (Godot .tscn declares hierarchy via parent=\"...\" on child [node] headers)"
+        },
+        {
+          "code": "FC-PHYS-01",
+          "file": "scenes/main.tscn",
+          "detail": "StaticBody3D 'Floor' has no child CollisionShape3D"
+        },
+        {
+          "code": "FC-FLOAT-01",
+          "file": "scenes/main.tscn",
+          "detail": "MeshInstance3D 'MeshInstance3D' sinks below support (bottom_y=-0.50, support_y=0.00; suggest position.y=0.50)"
+        },
+        {
+          "code": "FC-PHYS-01",
+          "file": "scenes/main.tscn",
+          "detail": "CollisionShape3D 'CollisionShape3D' has missing/invalid shape SubResource"
+        },
+        {
+          "code": "FC-PHYS-01",
+          "file": "scenes/main.tscn",
+          "detail": "CollisionShape3D 'CollisionShape3D' has missing/invalid shape SubResource"
+        }
+      ],
+      "introduced_regressions": [
+        {
+          "code": "FC-PROJ-01",
+          "file": "scenes/main.tscn:10",
+          "detail": "invalid 'children = ...' property inside [node] block (Godot .tscn declares hierarchy via parent=\"...\" on child [node] headers)"
+        },
+        {
+          "code": "FC-PROJ-01",
+          "file": "scenes/main.tscn:32",
+          "detail": "invalid 'children = ...' property inside [node] block (Godot .tscn declares hierarchy via parent=\"...\" on child [node] headers)"
+        },
+        {
+          "code": "FC-PHYS-01",
+          "file": "scenes/main.tscn",
+          "detail": "StaticBody3D 'Floor' has no child CollisionShape3D"
+        },
+        {
+          "code": "FC-FLOAT-01",
+          "file": "scenes/main.tscn",
+          "detail": "MeshInstance3D 'MeshInstance3D' sinks below support (bottom_y=-0.50, support_y=0.00; suggest position.y=0.50)"
+        },
+        {
+          "code": "FC-PHYS-01",
+          "file": "scenes/main.tscn",
+          "detail": "CollisionShape3D 'CollisionShape3D' has missing/invalid shape SubResource"
+        },
+        {
+          "code": "FC-PHYS-01",
+          "file": "scenes/main.tscn",
+          "detail": "CollisionShape3D 'CollisionShape3D' has missing/invalid shape SubResource"
+        }
+      ],
+      "raw_excerpt": "You're absolutely right — the original `.tscn` file format is **not** valid because it uses incorrect syntax for node declarations. In Godot 4.4's `.tscn` file format (version 3), each node must be declared with a proper node-class header in the format:\n\n```\n[node name=\"...\" type=\"NodeName\" parent=\".\"]\n```\n\nNot `[Node3D]` or `[Camera3D]` as standalone lines.\n\nBelow is the **fully corrected and valid** version of your scene file (`scenes/main.tscn`), with all node declarations properly formatted using the correct syntax. All errors are fixed.\n\n---\n\nFILE: project.godot\n```\nconfig_version=5\n[appl"
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "track": "track_b",
+      "task_id": "CREATE-GD-01_godot4_3d_platformer",
+      "engine": "godot4",
+      "turn": 3,
+      "written_files": [
+        "project.godot",
+        "scenes/main.tscn",
+        "scripts/player.gd"
+      ],
+      "parse_failed": false,
+      "remaining_errors": [
+        {
+          "code": "FC-PROJ-01",
+          "file": "scenes/main.tscn:10",
+          "detail": "invalid 'children = ...' property inside [node] block (Godot .tscn declares hierarchy via parent=\"...\" on child [node] headers)"
+        },
+        {
+          "code": "FC-PROJ-01",
+          "file": "scenes/main.tscn:32",
+          "detail": "invalid 'children = ...' property inside [node] block (Godot .tscn declares hierarchy via parent=\"...\" on child [node] headers)"
+        },
+        {
+          "code": "FC-PHYS-01",
+          "file": "scenes/main.tscn",
+          "detail": "StaticBody3D 'Floor' has no child CollisionShape3D"
+        },
+        {
+          "code": "FC-FLOAT-01",
+          "file": "scenes/main.tscn",
+          "detail": "MeshInstance3D 'MeshInstance3D' sinks below support (bottom_y=-0.50, support_y=0.00; suggest position.y=0.50)"
+        },
+        {
+          "code": "FC-PHYS-01",
+          "file": "scenes/main.tscn",
+          "detail": "CollisionShape3D 'CollisionShape3D' has missing/invalid shape SubResource"
+        },
+        {
+          "code": "FC-PHYS-01",
+          "file": "scenes/main.tscn",
+          "detail": "CollisionShape3D 'CollisionShape3D' has missing/invalid shape SubResource"
+        }
+      ],
+      "introduced_regressions": [
+        {
+          "code": "FC-PROJ-01",
+          "file": "scenes/main.tscn:10",
+          "detail": "invalid 'children = ...' property inside [node] block (Godot .tscn declares hierarchy via parent=\"...\" on child [node] headers)"
+        },
+        {
+          "code": "FC-PROJ-01",
+          "file": "scenes/main.tscn:32",
+          "detail": "invalid 'children = ...' property inside [node] block (Godot .tscn declares hierarchy via parent=\"...\" on child [node] headers)"
+        },
+        {
+          "code": "FC-PHYS-01",
+          "file": "scenes/main.tscn",
+          "detail": "StaticBody3D 'Floor' has no child CollisionShape3D"
+        },
+        {
+          "code": "FC-FLOAT-01",
+          "file": "scenes/main.tscn",
+          "detail": "MeshInstance3D 'MeshInstance3D' sinks below support (bottom_y=-0.50, support_y=0.00; suggest position.y=0.50)"
+        },
+        {
+          "code": "FC-PHYS-01",
+          "file": "scenes/main.tscn",
+          "detail": "CollisionShape3D 'CollisionShape3D' has missing/invalid shape SubResource"
+        },
+        {
+          "code": "FC-PHYS-01",
+          "file": "scenes/main.tscn",
+          "detail": "CollisionShape3D 'CollisionShape3D' has missing/invalid shape SubResource"
+        }
+      ],
+      "raw_excerpt": "You're correct — the current `.tscn` file has **critical structural and syntax errors**, especially in how it defines node children and sub-resources. The issue is that:\n\n- The `children = [...]` syntax is **not valid** in `.tscn` file format (it must be nested via proper node declarations).\n- The use of `[sub_resource ...]` blocks is **invalid** unless they are properly placed and referenced.\n- The `position` lines are **not correctly formatted** (e.g., `position = Vector3(...)` is invalid in `.tscn` — must be `position=[...]`).\n- The `shape = SubResource(...)` lines are **invalid** because t"
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "track": "track_b",
+      "task_id": "CREATE-GD-02_godot4_coin_trigger",
+      "engine": "godot4",
+      "turn": 1,
+      "written_files": [
+        "project.godot",
+        "scenes/main.tscn",
+        "scripts/player.gd"
+      ],
+      "parse_failed": false,
+      "remaining_errors": [
+        {
+          "code": "FC-PROJ-01",
+          "file": "scenes/main.tscn:5",
+          "detail": "invalid node-class section header [Node3D ...] in .tscn (must be [node name=\"...\" type=\"Node3D\" parent=\".\"])"
+        },
+        {
+          "code": "FC-PROJ-01",
+          "file": "scenes/main.tscn:8",
+          "detail": "invalid node-class section header [Camera3D ...] in .tscn (must be [node name=\"...\" type=\"Camera3D\" parent=\".\"])"
+        },
+        {
+          "code": "FC-PROJ-01",
+          "file": "scenes/main.tscn:9",
+          "detail": "invalid node-class section header [StaticBody3D ...] in .tscn (must be [node name=\"...\" type=\"StaticBody3D\" parent=\".\"])"
+        },
+        {
+          "code": "FC-PROJ-01",
+          "file": "scenes/main.tscn:10",
+          "detail": "invalid node-class section header [CharacterBody3D ...] in .tscn (must be [node name=\"...\" type=\"CharacterBody3D\" parent=\".\"])"
+        },
+        {
+          "code": "FC-PROJ-01",
+          "file": "scenes/main.tscn:11",
+          "detail": "invalid node-class section header [Area3D ...] in .tscn (must be [node name=\"...\" type=\"Area3D\" parent=\".\"])"
+        },
+        {
+          "code": "FC-PROJ-01",
+          "file": "scenes/main.tscn:14",
+          "detail": "invalid node-class section header [Camera3D ...] in .tscn (must be [node name=\"...\" type=\"Camera3D\" parent=\".\"])"
+        }
+      ],
+      "introduced_regressions": [
+        {
+          "code": "FC-PROJ-01",
+          "file": "scenes/main.tscn:5",
+          "detail": "invalid node-class section header [Node3D ...] in .tscn (must be [node name=\"...\" type=\"Node3D\" parent=\".\"])"
+        },
+        {
+          "code": "FC-PROJ-01",
+          "file": "scenes/main.tscn:8",
+          "detail": "invalid node-class section header [Camera3D ...] in .tscn (must be [node name=\"...\" type=\"Camera3D\" parent=\".\"])"
+        },
+        {
+          "code": "FC-PROJ-01",
+          "file": "scenes/main.tscn:9",
+          "detail": "invalid node-class section header [StaticBody3D ...] in .tscn (must be [node name=\"...\" type=\"StaticBody3D\" parent=\".\"])"
+        },
+        {
+          "code": "FC-PROJ-01",
+          "file": "scenes/main.tscn:10",
+          "detail": "invalid node-class section header [CharacterBody3D ...] in .tscn (must be [node name=\"...\" type=\"CharacterBody3D\" parent=\".\"])"
+        },
+        {
+          "code": "FC-PROJ-01",
+          "file": "scenes/main.tscn:11",
+          "detail": "invalid node-class section header [Area3D ...] in .tscn (must be [node name=\"...\" type=\"Area3D\" parent=\".\"])"
+        },
+        {
+          "code": "FC-PROJ-01",
+          "file": "scenes/main.tscn:14",
+          "detail": "invalid node-class section header [Camera3D ...] in .tscn (must be [node name=\"...\" type=\"Camera3D\" parent=\".\"])"
+        }
+      ],
+      "raw_excerpt": "FILE: project.godot\n```\n[application]\nrun/main_scene=\"res://scenes/main.tscn\"\nconfig_version=5\n```\n\nFILE: scenes/main.tscn\n```\n[gd_scene version=3]\nroot=Node3D\nname=Main\n\n[Node3D]\nname=Main\nchildren=[\n    [Camera3D]\n    [StaticBody3D]\n    [CharacterBody3D]\n    [Area3D]\n]\n\n[Camera3D]\nname=Camera3D\nposition=[0,3,8]\n\n[StaticBody3D]\nname=Ground\ncollision_layer=1\nposition=[0,-0.25,0]\nchildren=[\n    [MeshInstance3D]\n    [CollisionShape3D]\n]\n\n[MeshInstance3D]\nname=MeshInstance3D\nmesh=BoxMesh\nscale=[20,0.5,20]\nmetadata/ground_surface=true\n\n[CollisionShape3D]\nname=CollisionShape3D\nshape=BoxShape3D\nscal"
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "track": "track_b",
+      "task_id": "CREATE-GD-02_godot4_coin_trigger",
+      "engine": "godot4",
+      "turn": 2,
+      "written_files": [
+        "project.godot",
+        "scenes/main.tscn",
+        "scripts/player.gd"
+      ],
+      "parse_failed": false,
+      "remaining_errors": [
+        {
+          "code": "FC-PROJ-01",
+          "file": "scenes/main.tscn:11",
+          "detail": "invalid 'children = ...' property inside [node] block (Godot .tscn declares hierarchy via parent=\"...\" on child [node] headers)"
+        },
+        {
+          "code": "FC-PROJ-01",
+          "file": "scenes/main.tscn:29",
+          "detail": "invalid 'children = ...' property inside [node] block (Godot .tscn declares hierarchy via parent=\"...\" on child [node] headers)"
+        },
+        {
+          "code": "FC-PROJ-01",
+          "file": "scenes/main.tscn:40",
+          "detail": "invalid 'children = ...' property inside [node] block (Godot .tscn declares hierarchy via parent=\"...\" on child [node] headers)"
+        },
+        {
+          "code": "FC-PHYS-01",
+          "file": "scenes/main.tscn",
+          "detail": "StaticBody3D 'Ground' has no child CollisionShape3D"
+        },
+        {
+          "code": "FC-FLOAT-01",
+          "file": "scenes/main.tscn",
+          "detail": "MeshInstance3D 'MeshInstance3D' sinks below support (bottom_y=-0.50, support_y=0.00; suggest position.y=0.50)"
+        },
+        {
+          "code": "FC-PHYS-01",
+          "file": "scenes/main.tscn",
+          "detail": "CollisionShape3D 'CollisionShape3D' has missing/invalid shape SubResource"
+        }
+      ],
+      "introduced_regressions": [
+        {
+          "code": "FC-PROJ-01",
+          "file": "scenes/main.tscn:11",
+          "detail": "invalid 'children = ...' property inside [node] block (Godot .tscn declares hierarchy via parent=\"...\" on child [node] headers)"
+        },
+        {
+          "code": "FC-PROJ-01",
+          "file": "scenes/main.tscn:29",
+          "detail": "invalid 'children = ...' property inside [node] block (Godot .tscn declares hierarchy via parent=\"...\" on child [node] headers)"
+        },
+        {
+          "code": "FC-PROJ-01",
+          "file": "scenes/main.tscn:40",
+          "detail": "invalid 'children = ...' property inside [node] block (Godot .tscn declares hierarchy via parent=\"...\" on child [node] headers)"
+        },
+        {
+          "code": "FC-PHYS-01",
+          "file": "scenes/main.tscn",
+          "detail": "StaticBody3D 'Ground' has no child CollisionShape3D"
+        },
+        {
+          "code": "FC-FLOAT-01",
+          "file": "scenes/main.tscn",
+          "detail": "MeshInstance3D 'MeshInstance3D' sinks below support (bottom_y=-0.50, support_y=0.00; suggest position.y=0.50)"
+        },
+        {
+          "code": "FC-PHYS-01",
+          "file": "scenes/main.tscn",
+          "detail": "CollisionShape3D 'CollisionShape3D' has missing/invalid shape SubResource"
+        }
+      ],
+      "raw_excerpt": "FILE: project.godot\n```\n[application]\nrun/main_scene=\"res://scenes/main.tscn\"\nconfig_version=5\n```\n\nFILE: scenes/main.tscn\n```\n[gd_scene version=3]\nroot=Node3D\nname=Main\n\n[node name=\"Camera3D\" type=\"Camera3D\" parent=\".\"]\nposition=[0,3,8]\n\n[node name=\"Ground\" type=\"StaticBody3D\" parent=\".\"]\ncollision_layer=1\nposition=[0,-0.25,0]\nchildren=[\n    [node name=\"MeshInstance3D\" type=\"MeshInstance3D\" parent=\".\"]\n    [node name=\"CollisionShape3D\" type=\"CollisionShape3D\" parent=\".\"]\n]\n\n[node name=\"MeshInstance3D\" type=\"MeshInstance3D\" parent=\".\"]\nmesh=BoxMesh\nscale=[20,0.5,20]\nmetadata/ground_surface=tru"
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "track": "track_b",
+      "task_id": "CREATE-GD-02_godot4_coin_trigger",
+      "engine": "godot4",
+      "turn": 3,
+      "written_files": [
+        "project.godot",
+        "scenes/main.tscn",
+        "scripts/player.gd"
+      ],
+      "parse_failed": false,
+      "remaining_errors": [
+        {
+          "code": "FC-PROJ-01",
+          "file": "scenes/main.tscn:11",
+          "detail": "invalid 'children = ...' property inside [node] block (Godot .tscn declares hierarchy via parent=\"...\" on child [node] headers)"
+        },
+        {
+          "code": "FC-PROJ-01",
+          "file": "scenes/main.tscn:30",
+          "detail": "invalid 'children = ...' property inside [node] block (Godot .tscn declares hierarchy via parent=\"...\" on child [node] headers)"
+        },
+        {
+          "code": "FC-PROJ-01",
+          "file": "scenes/main.tscn:41",
+          "detail": "invalid 'children = ...' property inside [node] block (Godot .tscn declares hierarchy via parent=\"...\" on child [node] headers)"
+        },
+        {
+          "code": "FC-PHYS-01",
+          "file": "scenes/main.tscn",
+          "detail": "StaticBody3D 'Ground' has no child CollisionShape3D"
+        },
+        {
+          "code": "FC-FLOAT-01",
+          "file": "scenes/main.tscn",
+          "detail": "MeshInstance3D 'MeshInstance3D' sinks below support (bottom_y=-0.50, support_y=0.00; suggest position.y=0.50)"
+        },
+        {
+          "code": "FC-PHYS-01",
+          "file": "scenes/main.tscn",
+          "detail": "CollisionShape3D 'CollisionShape3D' has missing/invalid shape SubResource"
+        }
+      ],
+      "introduced_regressions": [
+        {
+          "code": "FC-PROJ-01",
+          "file": "scenes/main.tscn:11",
+          "detail": "invalid 'children = ...' property inside [node] block (Godot .tscn declares hierarchy via parent=\"...\" on child [node] headers)"
+        },
+        {
+          "code": "FC-PROJ-01",
+          "file": "scenes/main.tscn:30",
+          "detail": "invalid 'children = ...' property inside [node] block (Godot .tscn declares hierarchy via parent=\"...\" on child [node] headers)"
+        },
+        {
+          "code": "FC-PROJ-01",
+          "file": "scenes/main.tscn:41",
+          "detail": "invalid 'children = ...' property inside [node] block (Godot .tscn declares hierarchy via parent=\"...\" on child [node] headers)"
+        },
+        {
+          "code": "FC-PHYS-01",
+          "file": "scenes/main.tscn",
+          "detail": "StaticBody3D 'Ground' has no child CollisionShape3D"
+        },
+        {
+          "code": "FC-FLOAT-01",
+          "file": "scenes/main.tscn",
+          "detail": "MeshInstance3D 'MeshInstance3D' sinks below support (bottom_y=-0.50, support_y=0.00; suggest position.y=0.50)"
+        },
+        {
+          "code": "FC-PHYS-01",
+          "file": "scenes/main.tscn",
+          "detail": "CollisionShape3D 'CollisionShape3D' has missing/invalid shape SubResource"
+        }
+      ],
+      "raw_excerpt": "The remaining errors stem from:\n\n1. **FC-FLOAT-01**: The `MeshInstance3D` is positioned at `y = -0.5`, which places its bottom below the ground support (which is at `y = 0.5`). This causes a floating or sinking appearance. We must adjust its `position.y` to `1.0` to align with the ground.\n\n2. **FC-PHYS-01 (x7)**: Multiple `CollisionShape3D` nodes have invalid or missing `shape` references. These are due to incorrect or malformed `shape=SubResource(...)` entries. In Godot 4, `CollisionShape3D` must have a valid shape defined via `shape=BoxShape3D` or `shape=SphereShape3D`, and `SubResource` mus"
+    }
+  ]
+}

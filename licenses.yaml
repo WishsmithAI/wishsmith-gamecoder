@@ -1,0 +1,121 @@
+# Wishsmith AI — Clean-Room SPDX License & Model Provenance Firewall (v1.0)
+# Enforced in CI across all WishsmithAI repositories via `wishsmith provenance`.
+schema: wishsmith.license_firewall/1
+updated: "2026-12-06"
+
+allowed_spdx:
+  - MIT
+  - Apache-2.0
+  - CC0-1.0
+  - BSD-3-Clause
+  - ISC
+  - Unlicense
+
+allowed_open_weights:
+  # Causal & Multimodal LLMs (100% Apache-2.0 / MIT verified via HF API 2026-12-06)
+  - id: Qwen/Qwen3-1.7B
+    spdx: Apache-2.0
+    tier: edge_coplayer
+  - id: Qwen/Qwen3-4B-Instruct-2507
+    spdx: Apache-2.0
+    tier: edge_coplayer
+  - id: Qwen/Qwen3.5-2B
+    spdx: Apache-2.0
+    tier: edge_multimodal
+  - id: Qwen/Qwen3.5-4B
+    spdx: Apache-2.0
+    tier: edge_multimodal
+  - id: Qwen/Qwen3.5-9B
+    spdx: Apache-2.0
+    tier: workstation
+  - id: Qwen/Qwen2.5-Coder-7B-Instruct
+    spdx: Apache-2.0
+    tier: workstation
+  - id: Qwen/Qwen2.5-Coder-14B-Instruct
+    spdx: Apache-2.0
+    tier: flagship_lan
+  - id: Qwen/Qwen3-Coder-30B-A3B-Instruct
+    spdx: Apache-2.0
+    tier: teacher
+  - id: Qwen/Qwen3.8-27B
+    spdx: Apache-2.0
+    tier: teacher_vlm
+  - id: google/gemma-4-E4B-it
+    spdx: Apache-2.0
+    tier: edge_multimodal
+  - id: google/gemma-4-26B-A4B-it
+    spdx: Apache-2.0
+    tier: teacher_vlm
+  - id: deepseek-ai/DeepSeek-R1
+    spdx: MIT
+    tier: teacher
+  # 2D -> 3D -> Rig -> Voice Clean-Room Chain (100% Apache-2.0 / MIT)
+  - id: black-forest-labs/FLUX.2-klein-4B
+    spdx: Apache-2.0
+    tier: forge_2d
+  - id: shuttleai/shuttle-3.1-aesthetic
+    spdx: Apache-2.0
+    tier: forge_2d
+  - id: stabilityai/sdxl-turbo
+    spdx: MIT
+    tier: forge_2d_fast
+  - id: microsoft/TRELLIS.2-4B
+    spdx: MIT
+    tier: forge_3d
+  - id: stabilityai/TripoSR
+    spdx: MIT
+    tier: forge_3d_fast
+  - id: ZhengPeng7/BiRefNet
+    spdx: MIT
+    tier: forge_seg
+  - id: u2netp
+    spdx: MIT
+    tier: forge_seg_lowram
+  - id: JeffreyXiang/CuMesh
+    spdx: MIT
+    tier: forge_bake
+  - id: VAST-AI-Research/SkinTokens
+    spdx: MIT
+    tier: forge_rig
+  - id: VAST-AI-Research/UniRig
+    spdx: MIT
+    tier: forge_rig
+  - id: hexgrad/Kokoro-82M
+    spdx: Apache-2.0
+    tier: voice_tts
+  - id: hexgrad/misaki
+    spdx: Apache-2.0
+    tier: voice_g2p
+
+blocked_dependencies_and_weights:
+  - id: Qwen/Qwen2.5-Coder-3B-Instruct
+    reason: Non-commercial Qwen RESEARCH LICENSE AGREEMENT (use Qwen/Qwen3-4B-Instruct-2507 or Qwen/Qwen3.5-4B Apache-2.0)
+  - id: briaai/RMBG-2.0
+    reason: Non-commercial CC BY-NC 4.0 (use ZhengPeng7/BiRefNet MIT or u2netp MIT)
+  - id: espeak-ng
+    reason: Copyleft GPL-3.0 (use hexgrad/Kokoro-82M + hexgrad/misaki Apache-2.0)
+  - id: OHF-Voice/piper1-gpl
+    reason: Copyleft GPL-3.0 (use Kokoro-82M + misaki Apache-2.0)
+  - id: arcee-ai/mergekit
+    reason: Copyleft LGPL-3.0 (use clean-room Apache-2.0 safetensors linear/DELLA merge)
+  - id: black-forest-labs/FLUX.1-dev
+    reason: Non-commercial FLUX.1-dev license (use black-forest-labs/FLUX.2-klein-4B Apache-2.0)
+  - id: black-forest-labs/FLUX.2-klein-9B
+    reason: Non-commercial FLUX.2-klein-9B license (use 4B Apache-2.0)
+  - id: Tencent/Hunyuan3D-2.1
+    reason: Restrictive community license (use microsoft/TRELLIS.2-4B MIT)
+  - id: Supertone/supertonic-2
+    reason: OpenRAIL weights restriction (use Kokoro-82M Apache-2.0)
+  - id: glTF_Physics_Blender_Exporter
+    reason: Copyleft GPL-3.0 (use Wishsmith glb_fixer.mjs MIT JSON dual-stamping)
+
+clean_room_training_rules:
+  frontier_models_code_only: true
+  banned_training_sources:
+    - claude
+    - opus
+    - sonnet
+    - gemini
+    - gpt-4
+    - gpt-5
+    - grok

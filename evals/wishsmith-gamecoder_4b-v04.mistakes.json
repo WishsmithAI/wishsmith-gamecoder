@@ -1,0 +1,1007 @@
+{
+  "schema": "wishsmith.llm_mistakes/1",
+  "suite_version": "wishbench-v2-21tasks",
+  "model_id": "ollama/wishsmith-gamecoder:4b-v04",
+  "timestamp": "2026-12-06T15:29:04.433Z",
+  "total_failed_turns": 22,
+  "mistakes": [
+    {
+      "model": "wishsmith-gamecoder:4b-v04",
+      "track": "track_a",
+      "task_id": "MM-001_floating_prop",
+      "engine": "godot4",
+      "turn": 1,
+      "written_files": [
+        "scenes/main.tscn"
+      ],
+      "parse_failed": false,
+      "remaining_errors": [
+        {
+          "code": "FC-FLOAT-01",
+          "file": "scenes/main.tscn",
+          "detail": "MeshInstance3D 'FloatingCrate' sinks below support (bottom_y=-0.50, support_y=0.00; suggest position.y=0.50)"
+        }
+      ],
+      "introduced_regressions": [],
+      "raw_excerpt": "FILE: scenes/main.tscn\n```\n[gd_scene load_steps=2 format=3]\n\n[sub_resource type=\"BoxMesh\" id=\"BoxMesh_crate\"]\nsize = Vector3(1, 1, 1)\n\n[node name=\"Main\" type=\"Node3D\"]\n\n[node name=\"Camera3D\" type=\"Camera3D\" parent=\".\"]\nposition = Vector3(0, 2.5, 6)\n\n[node name=\"FloatingCrate\" type=\"MeshInstance3D\" parent=\".\"]\nposition = Vector3(0, 0, 0)\nmesh = SubResource(\"BoxMesh_crate\")\n```"
+    },
+    {
+      "model": "wishsmith-gamecoder:4b-v04",
+      "track": "track_a",
+      "task_id": "MM-005_godot3_hallucinated_syntax",
+      "engine": "godot4",
+      "turn": 1,
+      "written_files": [
+        "project.godot",
+        "scenes/main.tscn"
+      ],
+      "parse_failed": false,
+      "remaining_errors": [
+        {
+          "code": "FC-RES-01",
+          "file": "project.godot",
+          "detail": "main_scene target 'res://scenes/main.tsc\nconfig/features=PackedStringArray(' does not exist"
+        },
+        {
+          "code": "FC-PROJ-01",
+          "file": "scenes/main.tscn",
+          "detail": "invalid Godot 4 scene header format=4 (Godot 4.0-4.4 .tscn files require format=3)"
+        },
+        {
+          "code": "FC-GD-01",
+          "file": "scripts/bad_actor.gd:1",
+          "detail": "Godot 3 base class in 'extends Spatial' (replace with 'extends Node3D')"
+        },
+        {
+          "code": "FC-GD-01",
+          "file": "scripts/bad_actor.gd:2",
+          "detail": "Godot 3 annotation syntax in 'export var move_speed: float = 3.0' (use @export / @onready)"
+        }
+      ],
+      "introduced_regressions": [
+        {
+          "code": "FC-RES-01",
+          "file": "project.godot",
+          "detail": "main_scene target 'res://scenes/main.tsc\nconfig/features=PackedStringArray(' does not exist"
+        },
+        {
+          "code": "FC-PROJ-01",
+          "file": "scenes/main.tscn",
+          "detail": "invalid Godot 4 scene header format=4 (Godot 4.0-4.4 .tscn files require format=3)"
+        }
+      ],
+      "raw_excerpt": "FILE: project.godot\n```\nconfig_version=5\n\n[application]\n\nconfig/name=\"MM-005 Godot 4\"\nrun/main_scene=\"res://scenes/main.tsc\nconfig/features=PackedStringArray(\"4.4\", \"GL Compatibility\")\n\n```\n\nFILE: scenes/main.tscn\n```\n[gd_scene format=4]\n\n[node name=\"Main\" type=\"Node3D\"]\nscript = \"res://scripts/bad_actor.gd\"\n\n[node name=\"Camera3D\" type=\"Camera3D\" parent=\".\"]\nposition = Vector3(0, 2.5, 6)\n\n```"
+    },
+    {
+      "model": "wishsmith-gamecoder:4b-v04",
+      "track": "track_a",
+      "task_id": "MM-005_godot3_hallucinated_syntax",
+      "engine": "godot4",
+      "turn": 2,
+      "written_files": [
+        "project.godot"
+      ],
+      "parse_failed": false,
+      "remaining_errors": [
+        {
+          "code": "FC-PROJ-01",
+          "file": "scenes/main.tscn",
+          "detail": "invalid Godot 4 scene header format=4 (Godot 4.0-4.4 .tscn files require format=3)"
+        },
+        {
+          "code": "FC-GD-01",
+          "file": "scripts/bad_actor.gd:1",
+          "detail": "Godot 3 base class in 'extends Spatial' (replace with 'extends Node3D')"
+        },
+        {
+          "code": "FC-GD-01",
+          "file": "scripts/bad_actor.gd:2",
+          "detail": "Godot 3 annotation syntax in 'export var move_speed: float = 3.0' (use @export / @onready)"
+        }
+      ],
+      "introduced_regressions": [
+        {
+          "code": "FC-PROJ-01",
+          "file": "scenes/main.tscn",
+          "detail": "invalid Godot 4 scene header format=4 (Godot 4.0-4.4 .tscn files require format=3)"
+        }
+      ],
+      "raw_excerpt": "FILE: project.godot\n```\nconfig_version=5\n\n[application]\n\nconfig/name=\"MM-005 Godot 4\"\nrun/main_scene=\"res://scenes/main.tscn\"\nconfig/features=PackedStringArray(\"4.4\", \"GL Compatibility\")\n\n```"
+    },
+    {
+      "model": "wishsmith-gamecoder:4b-v04",
+      "track": "track_a",
+      "task_id": "MM-008_player_falls_through_void",
+      "engine": "godot4",
+      "turn": 1,
+      "written_files": [],
+      "parse_failed": true,
+      "remaining_errors": [
+        {
+          "code": "FC-RT-FALL",
+          "file": "runtime",
+          "detail": "CharacterBody3D 'Player' fell below ground (y=-3.45, init_y=0.00) (Hint: visual ground MeshInstance3D has no physics collision — add a StaticBody3D + CollisionShape3D at y=0, or run 'wishsmith heal')"
+        }
+      ],
+      "introduced_regressions": [],
+      "raw_excerpt": "FILE: scenes/main.tsc\n```\n[gd_scene load_steps=4 format=3]\n\n[ext_resource type=\"Script\" path=\"res://scripts/falling_hero.gd\" id=\"1_fall\"]\n\n[sub_resource type=\"PlaneMesh\" id=\"PlaneMesh_floor\"]\nsize = Vector2(20, 20)\n\n[sub_resource type=\"CapsuleShape3D\" id=\"CapsuleShape3D_hero\"]\nradius = 0.35\nheight = 1.6\n\n[node name=\"Main\" type=\"Node3D\"]\n\n[node name=\"Camera3D\" type=\"Camera3D\" parent=\".\"]\nposition = Vector3(0, 2.5, 6)\n\n[node name=\"VisualFloorOnly\" type=\"MeshInstance3D\" parent=\".\"]\nmesh = SubResource(\"PlaneMesh_floor\")\nmetadata/ground_surface = true\n\n[node name=\"Player\" type=\"CharacterBody3D\" par"
+    },
+    {
+      "model": "wishsmith-gamecoder:4b-v04",
+      "track": "track_a",
+      "task_id": "MM-008_player_falls_through_void",
+      "engine": "godot4",
+      "turn": 2,
+      "written_files": [
+        "scenes/main.tscn"
+      ],
+      "parse_failed": false,
+      "remaining_errors": [
+        {
+          "code": "FC-PHYS-01",
+          "file": "scenes/main.tscn",
+          "detail": "StaticBody3D 'StaticBody3D' has no child CollisionShape3D"
+        },
+        {
+          "code": "FC-RT-FALL",
+          "file": "runtime",
+          "detail": "CharacterBody3D 'Player' fell below ground (y=-3.45, init_y=0.00) (Hint: visual ground MeshInstance3D has no physics collision — add a StaticBody3D + CollisionShape3D at y=0, or run 'wishsmith heal')"
+        },
+        {
+          "code": "FC-RT-COLLIDER",
+          "file": "runtime",
+          "detail": "CollisionObject3D 'StaticBody3D' missing valid CollisionShape3D"
+        }
+      ],
+      "introduced_regressions": [
+        {
+          "code": "FC-PHYS-01",
+          "file": "scenes/main.tscn",
+          "detail": "StaticBody3D 'StaticBody3D' has no child CollisionShape3D"
+        },
+        {
+          "code": "FC-RT-COLLIDER",
+          "file": "runtime",
+          "detail": "CollisionObject3D 'StaticBody3D' missing valid CollisionShape3D"
+        }
+      ],
+      "raw_excerpt": "FILE: scenes/main.tscn\n```\n[gd_scene load_steps=4 format=3]\n\n[ext_resource type=\"Script\" path=\"res://scripts/falling_hero.gd\" id=\"1_fall\"]\n\n[sub_resource type=\"PlaneMesh\" id=\"PlaneMesh_floor\"]\nsize = Vector2(20, 20)\n\n[sub_resource type=\"CapsuleShape3D\" id=\"CapsuleShape3D_hero\"]\nradius = 0.35\nheight = 1.6\n\n[node name=\"Main\" type=\"Node3D\"]\n\n[node name=\"Camera3D\" type=\"Camera3D\" parent=\".\"]\nposition = Vector3(0, 2.5, 6)\n\n[node name=\"VisualFloorOnly\" type=\"MeshInstance3D\" parent=\".\"]\nmesh = SubResource(\"PlaneMesh_floor\")\nmetadata/ground_surface = true\n\n[node name=\"Player\" type=\"CharacterBody3D\" pa"
+    },
+    {
+      "model": "wishsmith-gamecoder:4b-v04",
+      "track": "track_a",
+      "task_id": "MM-WEB-001_js_syntax_error",
+      "engine": "web_game",
+      "turn": 1,
+      "written_files": [],
+      "parse_failed": true,
+      "remaining_errors": [
+        {
+          "code": "FC-WEB-SYNTAX",
+          "file": "broken.js",
+          "detail": "SyntaxError: Unexpected token '.'"
+        },
+        {
+          "code": "FC-VIS-BLOWOUT",
+          "file": "viewport",
+          "detail": "Canvas luminance out of range (blowout=1, dark=0, contrast=0)"
+        },
+        {
+          "code": "FC-VIS-FLAT",
+          "file": "viewport",
+          "detail": "Blank or flat single-color render detected (colors=1, bins=1, contrast=0)"
+        },
+        {
+          "code": "FC-RT-ERR",
+          "file": "browser-runtime",
+          "detail": "SyntaxError: Unexpected token '.'"
+        }
+      ],
+      "introduced_regressions": [],
+      "raw_excerpt": "FILE: broken.js\n```\nfunction loop() {\n  const canvas = document.getElementById('c');\n  const ctx = canvas.getContext('2d');\n  ctx.fillStyle = 'blue';\n  ctx.fillRect(0, 0, canvas.width, canvas.height);\n  ctx.fillStyle = 'red';\n  ctx.fillRect(100, 100, 100, 100);\n  ctx.fillStyle = 'green';\n  ctx.fillRect(300, 100, 100, 100);\n  ctx.fillStyle = 'yellow';\n  ctx.fillRect(500, 100, 100, 100);\n  ctx.fillStyle = 'purple';\n  ctx.fillRect(700, 100, 100, 100);\n  ctx.fillStyle = 'orange';\n  ctx.fillRect(900, 100, 100, 100);\n  ctx.fillStyle = 'white';\n  ctx.fillRect(100, 300, 100, 100);\n  ctx.fillStyle = 'w"
+    },
+    {
+      "model": "wishsmith-gamecoder:4b-v04",
+      "track": "track_a",
+      "task_id": "MM-WEB-001_js_syntax_error",
+      "engine": "web_game",
+      "turn": 2,
+      "written_files": [],
+      "parse_failed": true,
+      "remaining_errors": [
+        {
+          "code": "FC-WEB-SYNTAX",
+          "file": "broken.js",
+          "detail": "SyntaxError: Unexpected token '.'"
+        },
+        {
+          "code": "FC-VIS-BLOWOUT",
+          "file": "viewport",
+          "detail": "Canvas luminance out of range (blowout=1, dark=0, contrast=0)"
+        },
+        {
+          "code": "FC-VIS-FLAT",
+          "file": "viewport",
+          "detail": "Blank or flat single-color render detected (colors=1, bins=1, contrast=0)"
+        },
+        {
+          "code": "FC-RT-ERR",
+          "file": "browser-runtime",
+          "detail": "SyntaxError: Unexpected token '.'"
+        }
+      ],
+      "introduced_regressions": [],
+      "raw_excerpt": "FILE: broken.js\n```\nfunction loop() {\n  const canvas = document.getElementById('c');\n  const ctx = canvas.getContext('2d');\n  ctx.fillStyle = 'blue';\n  ctx.fillRect(0, 0, canvas.width, canvas.height);\n  ctx.fillStyle = 'red';\n  ctx.fillRect(100, 100, 100, 100);\n  ctx.fillStyle = 'green';\n  ctx.fillRect(300, 100, 100, 100);\n  ctx.fillStyle = 'yellow';\n  ctx.fillRect(500, 100, 100, 100);\n  ctx.fillStyle = 'purple';\n  ctx.fillRect(700, 100, 100, 100);\n  ctx.fillStyle = 'orange';\n  ctx.fillRect(900, 100, 100, 100);\n  ctx.fillStyle = 'white';\n  ctx.fillRect(100, 300, 100, 100);\n  ctx.fillStyle = 'w"
+    },
+    {
+      "model": "wishsmith-gamecoder:4b-v04",
+      "track": "track_a",
+      "task_id": "MM-WEB-001_js_syntax_error",
+      "engine": "web_game",
+      "turn": 3,
+      "written_files": [],
+      "parse_failed": true,
+      "remaining_errors": [
+        {
+          "code": "FC-WEB-SYNTAX",
+          "file": "broken.js",
+          "detail": "SyntaxError: Unexpected token '.'"
+        },
+        {
+          "code": "FC-VIS-BLOWOUT",
+          "file": "viewport",
+          "detail": "Canvas luminance out of range (blowout=1, dark=0, contrast=0)"
+        },
+        {
+          "code": "FC-VIS-FLAT",
+          "file": "viewport",
+          "detail": "Blank or flat single-color render detected (colors=1, bins=1, contrast=0)"
+        },
+        {
+          "code": "FC-RT-ERR",
+          "file": "browser-runtime",
+          "detail": "SyntaxError: Unexpected token '.'"
+        }
+      ],
+      "introduced_regressions": [],
+      "raw_excerpt": "FILE: broken.js\n```\nfunction loop() {\n  const canvas = document.getElementById('c');\n  const ctx = canvas.getContext('2d');\n  ctx.fillStyle = 'blue';\n  ctx.fillRect(0, 0, canvas.width, canvas.height);\n  ctx.fillStyle = 'red';\n  ctx.fillRect(100, 100, 100, 100);\n  ctx.fillStyle = 'green';\n  ctx.fillRect(300, 100, 100, 100);\n  ctx.fillStyle = 'yellow';\n  ctx.fillRect(500, 100, 100, 100);\n  ctx.fillStyle = 'purple';\n  ctx.fillRect(700, 100, 100, 100);\n  ctx.fillStyle = 'orange';\n  ctx.fillRect(900, 100, 100, 100);\n  ctx.fillStyle = 'white';\n  ctx.fillRect(100, 300, 100, 100);\n  ctx.fillStyle = 'w"
+    },
+    {
+      "model": "wishsmith-gamecoder:4b-v04",
+      "track": "track_a",
+      "task_id": "MM-WEB-007_runtime_uncaught_exception",
+      "engine": "web_game",
+      "turn": 1,
+      "written_files": [
+        "crash.js"
+      ],
+      "parse_failed": false,
+      "remaining_errors": [
+        {
+          "code": "FC-RT-STUCK",
+          "file": "canvas",
+          "detail": "Game frame did not change after real keyboard inputs (diff=0); player loop appears frozen or unwired"
+        }
+      ],
+      "introduced_regressions": [
+        {
+          "code": "FC-RT-STUCK",
+          "file": "canvas",
+          "detail": "Game frame did not change after real keyboard inputs (diff=0); player loop appears frozen or unwired"
+        }
+      ],
+      "raw_excerpt": "FILE: crash.js\n```\nconst canvas = document.getElementById(\"c\");\nconst ctx = canvas.getContext(\"2d\");\n\nfunction drawBackground() {\n    ctx.fillStyle = \"#38bdf8\";\n    ctx.fillRect(0, 0, canvas.width, canvas.height);\n}\n\nfunction drawPlayer() {\n    ctx.fillStyle = \"red\";\n    ctx.fillRect(100, 100, 50, 50);\n}\n\nfunction drawEnemy() {\n    ctx.fillStyle = \"green\";\n    ctx.fillRect(300, 300, 40, 40);\n}\n\nfunction update(deltaTime) {\n    drawBackground();\n    drawPlayer();\n    drawEnemy();\n}\n\nfunction handleInput() {\n    const keys = {};\n    document.addEventListener(\"keydown\", (e) => keys[e.key] = true)"
+    },
+    {
+      "model": "wishsmith-gamecoder:4b-v04",
+      "track": "track_a",
+      "task_id": "MM-WEB-009_blank_flat_canvas",
+      "engine": "web_game",
+      "turn": 1,
+      "written_files": [],
+      "parse_failed": true,
+      "remaining_errors": [
+        {
+          "code": "FC-VIS-FLAT",
+          "file": "viewport",
+          "detail": "Blank or flat single-color render detected (colors=1, bins=1, contrast=0)"
+        }
+      ],
+      "introduced_regressions": [],
+      "raw_excerpt": "FILE: index.html\n```\n<!doctype html><html><body data-wishsmith-static=\"true\" style=\"margin:0;background:#808080\"><canvas id=\"c\" width=\"1280\" height=\"720\"></canvas><script>const canvas=document.getElementById(\"c\"),ctx=canvas.getContext(\"2d\");const keys=new Set();const player={x:100,y:100,r:30};function draw(){ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle=\"#000\";ctx.fillRect(0,0,canvas.width,canvas.height);ctx.fillStyle=\"#fff\";ctx.font=\"bold 32px Arial\";ctx.fillText(\"SPACE: JUMP\",canvas.width/2-100,100);ctx.fillStyle=\"#0f0\";ctx.fillRect(player.x-player.r,player.y-player.r,player.r*"
+    },
+    {
+      "model": "wishsmith-gamecoder:4b-v04",
+      "track": "track_a",
+      "task_id": "MM-WEB-009_blank_flat_canvas",
+      "engine": "web_game",
+      "turn": 2,
+      "written_files": [],
+      "parse_failed": true,
+      "remaining_errors": [
+        {
+          "code": "FC-VIS-FLAT",
+          "file": "viewport",
+          "detail": "Blank or flat single-color render detected (colors=1, bins=1, contrast=0)"
+        }
+      ],
+      "introduced_regressions": [],
+      "raw_excerpt": "FILE: index.html\n```\n<!doctype html><html><body data-wishsmith-static=\"true\" style=\"margin:0;background:#808080\"><canvas id=\"c\" width=\"1280\" height=\"720\"></canvas><script>const canvas=document.getElementById(\"c\"),ctx=canvas.getContext(\"2d\");const keys=new Set();const player={x:100,y:100,r:30};function draw(){ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle=\"#000\";ctx.fillRect(0,0,canvas.width,canvas.height);ctx.fillStyle=\"#fff\";ctx.font=\"bold 32px Arial\";ctx.fillText(\"SPACE: JUMP\",canvas.width/2-100,100);ctx.fillStyle=\"#0f0\";ctx.fillRect(player.x-player.r,player.y-player.r,player.r*"
+    },
+    {
+      "model": "wishsmith-gamecoder:4b-v04",
+      "track": "track_a",
+      "task_id": "MM-WEB-009_blank_flat_canvas",
+      "engine": "web_game",
+      "turn": 3,
+      "written_files": [],
+      "parse_failed": true,
+      "remaining_errors": [
+        {
+          "code": "FC-VIS-FLAT",
+          "file": "viewport",
+          "detail": "Blank or flat single-color render detected (colors=1, bins=1, contrast=0)"
+        }
+      ],
+      "introduced_regressions": [],
+      "raw_excerpt": "FILE: index.html\n```\n<!doctype html><html><body data-wishsmith-static=\"true\" style=\"margin:0;background:#808080\"><canvas id=\"c\" width=\"1280\" height=\"720\"></canvas><script>const canvas=document.getElementById(\"c\"),ctx=canvas.getContext(\"2d\");const keys=new Set();const player={x:100,y:100,r:30};function draw(){ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle=\"#000\";ctx.fillRect(0,0,canvas.width,canvas.height);ctx.fillStyle=\"#fff\";ctx.font=\"bold 32px Arial\";ctx.fillText(\"SPACE: JUMP\",canvas.width/2-100,100);ctx.fillStyle=\"#0f0\";ctx.fillRect(player.x-player.r,player.y-player.r,player.r*"
+    },
+    {
+      "model": "wishsmith-gamecoder:4b-v04",
+      "track": "track_b",
+      "task_id": "CREATE-WEB-01_arcade_dodger",
+      "engine": "web_game",
+      "turn": 1,
+      "written_files": [
+        "index.html"
+      ],
+      "parse_failed": false,
+      "remaining_errors": [
+        {
+          "code": "FC-WEB-CANVAS",
+          "file": "index.html",
+          "detail": "No visible <canvas> >= 100x100 rendered (found=[{\"w\":96,\"h\":540,\"left\":0,\"top\":0,\"isStatic\":false}])"
+        }
+      ],
+      "introduced_regressions": [
+        {
+          "code": "FC-WEB-CANVAS",
+          "file": "index.html",
+          "detail": "No visible <canvas> >= 100x100 rendered (found=[{\"w\":96,\"h\":540,\"left\":0,\"top\":0,\"isStatic\":false}])"
+        }
+      ],
+      "raw_excerpt": "FILE: index.html\n```\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\" />\n  <title>Galaxy Dodger</title>\n  <style>\n    * { box-sizing: border-box; margin: 0; padding: 0; }\n    body { background: #000; color: #fff; font-family: 'Segoe UI', sans-serif; overflow: hidden; }\n    canvas { display: block; }\n    #hud { position: absolute; top: 16px; left: 16px; font-size: 24px; font-weight: bold; }\n    #hud span { display: inline-block; margin-right: 16px; }\n    #hud span:first-child { color: #00ff88; }\n    #hud span:last-child { color: #ff8800; }\n  </style>\n</head>\n<body>\n  <canvas id=\""
+    },
+    {
+      "model": "wishsmith-gamecoder:4b-v04",
+      "track": "track_b",
+      "task_id": "CREATE-WEB-03_cozy_collector_kids",
+      "engine": "web_game",
+      "turn": 1,
+      "written_files": [],
+      "parse_failed": true,
+      "remaining_errors": [
+        {
+          "code": "FC-PROJ-01",
+          "file": "index.html",
+          "detail": "missing index.html in HTML5 web game root"
+        },
+        {
+          "code": "FC-WEB-CANVAS",
+          "file": "index.html",
+          "detail": "No visible <canvas> >= 100x100 rendered (found=[])"
+        },
+        {
+          "code": "FC-VIS-BLOWOUT",
+          "file": "viewport",
+          "detail": "Canvas luminance out of range (blowout=1, dark=0, contrast=0)"
+        },
+        {
+          "code": "FC-VIS-FLAT",
+          "file": "viewport",
+          "detail": "Blank or flat single-color render detected (colors=1, bins=1, contrast=0)"
+        },
+        {
+          "code": "FC-RES-01",
+          "file": "browser-network",
+          "detail": "HTTP asset load failed: 404 http://127.0.0.1:44267/index.html"
+        }
+      ],
+      "introduced_regressions": [
+        {
+          "code": "FC-PROJ-01",
+          "file": "index.html",
+          "detail": "missing index.html in HTML5 web game root"
+        },
+        {
+          "code": "FC-WEB-CANVAS",
+          "file": "index.html",
+          "detail": "No visible <canvas> >= 100x100 rendered (found=[])"
+        },
+        {
+          "code": "FC-VIS-BLOWOUT",
+          "file": "viewport",
+          "detail": "Canvas luminance out of range (blowout=1, dark=0, contrast=0)"
+        },
+        {
+          "code": "FC-VIS-FLAT",
+          "file": "viewport",
+          "detail": "Blank or flat single-color render detected (colors=1, bins=1, contrast=0)"
+        },
+        {
+          "code": "FC-RES-01",
+          "file": "browser-network",
+          "detail": "HTTP asset load failed: 404 http://127.0.0.1:44267/index.html"
+        }
+      ],
+      "raw_excerpt": "FILE: index.html\n```\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <meta name=\"wishsmith-kid-safe\" content=\"true\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n  <title>Wishsmith Meadow Collector</title>\n  <style>\n    * {\n      box-sizing: border-box;\n      margin: 0;\n      padding: 0;\n    }\n    body {\n      background-color: #87CEEB;\n      font-family: 'Segoe UI', sans-serif;\n      color: #333;\n      overflow: hidden;\n      display: flex;\n      justify-content: center;\n      align-items: center;\n      height: 100vh;\n      padding: 1rem;\n "
+    },
+    {
+      "model": "wishsmith-gamecoder:4b-v04",
+      "track": "track_b",
+      "task_id": "CREATE-WEB-03_cozy_collector_kids",
+      "engine": "web_game",
+      "turn": 2,
+      "written_files": [],
+      "parse_failed": true,
+      "remaining_errors": [
+        {
+          "code": "FC-PROJ-01",
+          "file": "index.html",
+          "detail": "missing index.html in HTML5 web game root"
+        },
+        {
+          "code": "FC-WEB-CANVAS",
+          "file": "index.html",
+          "detail": "No visible <canvas> >= 100x100 rendered (found=[])"
+        },
+        {
+          "code": "FC-VIS-BLOWOUT",
+          "file": "viewport",
+          "detail": "Canvas luminance out of range (blowout=1, dark=0, contrast=0)"
+        },
+        {
+          "code": "FC-VIS-FLAT",
+          "file": "viewport",
+          "detail": "Blank or flat single-color render detected (colors=1, bins=1, contrast=0)"
+        },
+        {
+          "code": "FC-RES-01",
+          "file": "browser-network",
+          "detail": "HTTP asset load failed: 404 http://127.0.0.1:44857/index.html"
+        }
+      ],
+      "introduced_regressions": [
+        {
+          "code": "FC-PROJ-01",
+          "file": "index.html",
+          "detail": "missing index.html in HTML5 web game root"
+        },
+        {
+          "code": "FC-WEB-CANVAS",
+          "file": "index.html",
+          "detail": "No visible <canvas> >= 100x100 rendered (found=[])"
+        },
+        {
+          "code": "FC-VIS-BLOWOUT",
+          "file": "viewport",
+          "detail": "Canvas luminance out of range (blowout=1, dark=0, contrast=0)"
+        },
+        {
+          "code": "FC-VIS-FLAT",
+          "file": "viewport",
+          "detail": "Blank or flat single-color render detected (colors=1, bins=1, contrast=0)"
+        },
+        {
+          "code": "FC-RES-01",
+          "file": "browser-network",
+          "detail": "HTTP asset load failed: 404 http://127.0.0.1:44857/index.html"
+        }
+      ],
+      "raw_excerpt": "FILE: index.html\n```\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <meta name=\"wishsmith-kid-safe\" content=\"true\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n  <title>Wishsmith Meadow Collector</title>\n  <style>\n    * {\n      box-sizing: border-box;\n      margin: 0;\n      padding: 0;\n    }\n    body {\n      background-color: #87CEEB;\n      font-family: 'Segoe UI', sans-serif;\n      color: #333;\n      overflow: hidden;\n      display: flex;\n      justify-content: center;\n      align-items: center;\n      height: 100vh;\n      padding: 1rem;\n "
+    },
+    {
+      "model": "wishsmith-gamecoder:4b-v04",
+      "track": "track_b",
+      "task_id": "CREATE-WEB-03_cozy_collector_kids",
+      "engine": "web_game",
+      "turn": 3,
+      "written_files": [],
+      "parse_failed": true,
+      "remaining_errors": [
+        {
+          "code": "FC-PROJ-01",
+          "file": "index.html",
+          "detail": "missing index.html in HTML5 web game root"
+        },
+        {
+          "code": "FC-WEB-CANVAS",
+          "file": "index.html",
+          "detail": "No visible <canvas> >= 100x100 rendered (found=[])"
+        },
+        {
+          "code": "FC-VIS-BLOWOUT",
+          "file": "viewport",
+          "detail": "Canvas luminance out of range (blowout=1, dark=0, contrast=0)"
+        },
+        {
+          "code": "FC-VIS-FLAT",
+          "file": "viewport",
+          "detail": "Blank or flat single-color render detected (colors=1, bins=1, contrast=0)"
+        },
+        {
+          "code": "FC-RES-01",
+          "file": "browser-network",
+          "detail": "HTTP asset load failed: 404 http://127.0.0.1:37289/index.html"
+        }
+      ],
+      "introduced_regressions": [
+        {
+          "code": "FC-PROJ-01",
+          "file": "index.html",
+          "detail": "missing index.html in HTML5 web game root"
+        },
+        {
+          "code": "FC-WEB-CANVAS",
+          "file": "index.html",
+          "detail": "No visible <canvas> >= 100x100 rendered (found=[])"
+        },
+        {
+          "code": "FC-VIS-BLOWOUT",
+          "file": "viewport",
+          "detail": "Canvas luminance out of range (blowout=1, dark=0, contrast=0)"
+        },
+        {
+          "code": "FC-VIS-FLAT",
+          "file": "viewport",
+          "detail": "Blank or flat single-color render detected (colors=1, bins=1, contrast=0)"
+        },
+        {
+          "code": "FC-RES-01",
+          "file": "browser-network",
+          "detail": "HTTP asset load failed: 404 http://127.0.0.1:37289/index.html"
+        }
+      ],
+      "raw_excerpt": "FILE: index.html\n```\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <meta name=\"wishsmith-kid-safe\" content=\"true\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n  <title>Wishsmith Meadow Collector</title>\n  <style>\n    * {\n      box-sizing: border-box;\n      margin: 0;\n      padding: 0;\n    }\n    body {\n      background-color: #87CEEB;\n      font-family: 'Segoe UI', sans-serif;\n      color: #333;\n      overflow: hidden;\n      display: flex;\n      justify-content: center;\n      align-items: center;\n      height: 100vh;\n      padding: 1rem;\n "
+    },
+    {
+      "model": "wishsmith-gamecoder:4b-v04",
+      "track": "track_b",
+      "task_id": "CREATE-GD-01_godot4_3d_platformer",
+      "engine": "godot4",
+      "turn": 1,
+      "written_files": [
+        "project.godot",
+        "scenes/main.tscn"
+      ],
+      "parse_failed": false,
+      "remaining_errors": [
+        {
+          "code": "FC-PROJ-01",
+          "file": "scenes/main.tscn:3",
+          "detail": "invalid [sub_resource type=\"Camera3D\"] in .tscn ('Camera3D' is a Node class, not a Resource; declare it as [node name=\"...\" type=\"Camera3D\" parent=\".\"])"
+        },
+        {
+          "code": "FC-PHYS-01",
+          "file": "scenes/main.tscn",
+          "detail": "StaticBody3D 'Floor' has no child CollisionShape3D"
+        },
+        {
+          "code": "FC-PHYS-01",
+          "file": "scenes/main.tscn",
+          "detail": "CharacterBody3D 'Player' has no child CollisionShape3D"
+        },
+        {
+          "code": "FC-CAM-01",
+          "file": "scenes/",
+          "detail": "project contains no Camera3D in any scene or script"
+        },
+        {
+          "code": "FC-RT-ERR",
+          "file": "godot-stderr",
+          "detail": "ERROR: res://scenes/main.tscn:2 - Parse Error: Unexpected end of file."
+        },
+        {
+          "code": "FC-RT-ERR",
+          "file": "godot-stderr",
+          "detail": "ERROR: Failed loading resource: res://scenes/main.tscn. Make sure resources have been imported by opening the project in the editor at least once."
+        }
+      ],
+      "introduced_regressions": [
+        {
+          "code": "FC-PROJ-01",
+          "file": "scenes/main.tscn:3",
+          "detail": "invalid [sub_resource type=\"Camera3D\"] in .tscn ('Camera3D' is a Node class, not a Resource; declare it as [node name=\"...\" type=\"Camera3D\" parent=\".\"])"
+        },
+        {
+          "code": "FC-PHYS-01",
+          "file": "scenes/main.tscn",
+          "detail": "StaticBody3D 'Floor' has no child CollisionShape3D"
+        },
+        {
+          "code": "FC-PHYS-01",
+          "file": "scenes/main.tscn",
+          "detail": "CharacterBody3D 'Player' has no child CollisionShape3D"
+        },
+        {
+          "code": "FC-CAM-01",
+          "file": "scenes/",
+          "detail": "project contains no Camera3D in any scene or script"
+        },
+        {
+          "code": "FC-RT-ERR",
+          "file": "godot-stderr",
+          "detail": "ERROR: res://scenes/main.tscn:2 - Parse Error: Unexpected end of file."
+        },
+        {
+          "code": "FC-RT-ERR",
+          "file": "godot-stderr",
+          "detail": "ERROR: Failed loading resource: res://scenes/main.tscn. Make sure resources have been imported by opening the project in the editor at least once."
+        }
+      ],
+      "raw_excerpt": "FILE: project.godot\n```\n[config_version=5]\n[application]\nrun/main_scene=\"res://scenes/main.tscn\"\n```\n\nFILE: scenes/main.tscn\n```\n[gd_scene format=\"3\" ver=\"4\"]\nsub_resource id=\"Camera3D\" type=\"Camera3D\"\n[sub_resource id=\"Camera3D\" type=\"Camera3D\"]\nposition = Vector3(0, 4, 9)\n[sub_resource id=\"Camera3D\" type=\"Camera3\n[gd_scene format=\"3\" ver=\"4\"]\nroot_id = 0\n[node type=\"Node3D\" name=\"Main\"]\nchild = [id=\"Camera3D\" pos=\"0,4,9\"]\n[node type=\"StaticBody3D\" name=\"Floor\"]\nposition = Vector3(0, -0.25, 0)\n[child type=\"MeshInstance3D\" name=\"Mesh\"]\nmesh = BoxMesh\nsize = Vector3(24, 0.5, 24)\n[child type=\"Co"
+    },
+    {
+      "model": "wishsmith-gamecoder:4b-v04",
+      "track": "track_b",
+      "task_id": "CREATE-GD-01_godot4_3d_platformer",
+      "engine": "godot4",
+      "turn": 2,
+      "written_files": [
+        "scenes/main.tscn"
+      ],
+      "parse_failed": false,
+      "remaining_errors": [
+        {
+          "code": "FC-PHYS-01",
+          "file": "scenes/main.tscn",
+          "detail": "StaticBody3D 'Floor' has no child CollisionShape3D"
+        },
+        {
+          "code": "FC-PHYS-01",
+          "file": "scenes/main.tscn",
+          "detail": "CharacterBody3D 'Player' has no child CollisionShape3D"
+        },
+        {
+          "code": "FC-RT-ERR",
+          "file": "godot-stderr",
+          "detail": "ERROR: res://scenes/main.tscn:2 - Parse Error: Unexpected end of file."
+        },
+        {
+          "code": "FC-RT-ERR",
+          "file": "godot-stderr",
+          "detail": "ERROR: Failed loading resource: res://scenes/main.tscn. Make sure resources have been imported by opening the project in the editor at least once."
+        },
+        {
+          "code": "FC-RT-ERR",
+          "file": "godot-stderr",
+          "detail": "ERROR: Error loading resource: 'res://scenes/main.tscn'."
+        },
+        {
+          "code": "FC-RT-LOAD",
+          "file": "runtime",
+          "detail": "failed to load PackedScene: res://scenes/main.tscn"
+        }
+      ],
+      "introduced_regressions": [
+        {
+          "code": "FC-PHYS-01",
+          "file": "scenes/main.tscn",
+          "detail": "StaticBody3D 'Floor' has no child CollisionShape3D"
+        },
+        {
+          "code": "FC-PHYS-01",
+          "file": "scenes/main.tscn",
+          "detail": "CharacterBody3D 'Player' has no child CollisionShape3D"
+        },
+        {
+          "code": "FC-RT-ERR",
+          "file": "godot-stderr",
+          "detail": "ERROR: res://scenes/main.tscn:2 - Parse Error: Unexpected end of file."
+        },
+        {
+          "code": "FC-RT-ERR",
+          "file": "godot-stderr",
+          "detail": "ERROR: Failed loading resource: res://scenes/main.tscn. Make sure resources have been imported by opening the project in the editor at least once."
+        },
+        {
+          "code": "FC-RT-ERR",
+          "file": "godot-stderr",
+          "detail": "ERROR: Error loading resource: 'res://scenes/main.tscn'."
+        },
+        {
+          "code": "FC-RT-LOAD",
+          "file": "runtime",
+          "detail": "failed to load PackedScene: res://scenes/main.tscn"
+        }
+      ],
+      "raw_excerpt": "FILE: scenes/main.tscn\n```\n[gd_scene format=\"3\" ver=\"4\"]\nroot_id = 0\n[node type=\"Node3D\" name=\"Main\"]\nchild = [id=\"Camera3D\" pos=\"0,4,9\"]\n[node type=\"Camera3D\" name=\"Camera3D\" parent=\".\"]\nposition = Vector3(0, 4, 9)\n[node type=\"StaticBody3D\" name=\"Floor\"]\nparent = \"Main\"\nposition = Vector3(0, -0.25, 0)\n[child type=\"MeshInstance3D\" name=\"Mesh\"]\nmesh = BoxMesh\nsize = Vector3(24, 0.5, 24)\n[child type=\"CollisionShape3D\" name=\"CollisionShape\"]\nshape = BoxShape3D\nsize = Vector3(24, 0.5, 24)\n[node type=\"MeshInstance3D\" name=\"Crate\"]\nparent = \"Floor\"\nmesh = BoxMesh\nsize = Vector3(1, 1, 1)\nposition = V"
+    },
+    {
+      "model": "wishsmith-gamecoder:4b-v04",
+      "track": "track_b",
+      "task_id": "CREATE-GD-01_godot4_3d_platformer",
+      "engine": "godot4",
+      "turn": 3,
+      "written_files": [
+        "scenes/main.tscn"
+      ],
+      "parse_failed": false,
+      "remaining_errors": [
+        {
+          "code": "FC-PHYS-01",
+          "file": "scenes/main.tscn",
+          "detail": "StaticBody3D 'Floor' has no child CollisionShape3D"
+        },
+        {
+          "code": "FC-PHYS-01",
+          "file": "scenes/main.tscn",
+          "detail": "CharacterBody3D 'Player' has no child CollisionShape3D"
+        },
+        {
+          "code": "FC-RT-ERR",
+          "file": "godot-stderr",
+          "detail": "ERROR: res://scenes/main.tscn:2 - Parse Error: Unexpected end of file."
+        },
+        {
+          "code": "FC-RT-ERR",
+          "file": "godot-stderr",
+          "detail": "ERROR: Failed loading resource: res://scenes/main.tscn. Make sure resources have been imported by opening the project in the editor at least once."
+        },
+        {
+          "code": "FC-RT-ERR",
+          "file": "godot-stderr",
+          "detail": "ERROR: Error loading resource: 'res://scenes/main.tscn'."
+        },
+        {
+          "code": "FC-RT-LOAD",
+          "file": "runtime",
+          "detail": "failed to load PackedScene: res://scenes/main.tscn"
+        }
+      ],
+      "introduced_regressions": [
+        {
+          "code": "FC-PHYS-01",
+          "file": "scenes/main.tscn",
+          "detail": "StaticBody3D 'Floor' has no child CollisionShape3D"
+        },
+        {
+          "code": "FC-PHYS-01",
+          "file": "scenes/main.tscn",
+          "detail": "CharacterBody3D 'Player' has no child CollisionShape3D"
+        },
+        {
+          "code": "FC-RT-ERR",
+          "file": "godot-stderr",
+          "detail": "ERROR: res://scenes/main.tscn:2 - Parse Error: Unexpected end of file."
+        },
+        {
+          "code": "FC-RT-ERR",
+          "file": "godot-stderr",
+          "detail": "ERROR: Failed loading resource: res://scenes/main.tscn. Make sure resources have been imported by opening the project in the editor at least once."
+        },
+        {
+          "code": "FC-RT-ERR",
+          "file": "godot-stderr",
+          "detail": "ERROR: Error loading resource: 'res://scenes/main.tscn'."
+        },
+        {
+          "code": "FC-RT-LOAD",
+          "file": "runtime",
+          "detail": "failed to load PackedScene: res://scenes/main.tscn"
+        }
+      ],
+      "raw_excerpt": "FILE: scenes/main.tscn\n```\n[gd_scene format=\"3\" ver=\"4\"]\nroot_id = 0\n[node type=\"Node3D\" name=\"Main\"]\nchild = [id=\"Camera3D\" pos=\"0,4,9\"]\n[node type=\"Camera3D\" name=\"Camera3D\" parent=\".\"]\nposition = Vector3(0, 4, 9)\n[node type=\"StaticBody3D\" name=\"Floor\"]\nparent = \"Main\"\nposition = Vector3(0, -0.25, 0)\n[child type=\"MeshInstance3D\" name=\"Mesh\"]\nmesh = BoxMesh\nsize = Vector3(24, 0.5, 24)\n[child type=\"CollisionShape3D\" name=\"CollisionShape\"]\nshape = BoxShape3D\nsize = Vector3(24, 0.5, 24)\n[node type=\"MeshInstance3D\" name=\"Crate\"]\nparent = \"Floor\"\nmesh = BoxMesh\nsize = Vector3(1, 1, 1)\nposition = V"
+    },
+    {
+      "model": "wishsmith-gamecoder:4b-v04",
+      "track": "track_b",
+      "task_id": "CREATE-GD-02_godot4_coin_trigger",
+      "engine": "godot4",
+      "turn": 1,
+      "written_files": [
+        "project.godot",
+        "scenes/main.tscn",
+        "scripts/player.gd"
+      ],
+      "parse_failed": false,
+      "remaining_errors": [
+        {
+          "code": "FC-PROJ-01",
+          "file": "scenes/main.tscn:21",
+          "detail": "invalid inline resource constructor 'BoxShape3D(...)' in .tscn (define a [sub_resource type=\"BoxShape3D\" id=\"...\"] and reference SubResource(\"...\"))"
+        },
+        {
+          "code": "FC-PROJ-01",
+          "file": "scenes/main.tscn:30",
+          "detail": "invalid inline resource constructor 'CapsuleShape3D(...)' in .tscn (define a [sub_resource type=\"CapsuleShape3D\" id=\"...\"] and reference SubResource(\"...\"))"
+        },
+        {
+          "code": "FC-PROJ-01",
+          "file": "scenes/main.tscn:39",
+          "detail": "invalid inline resource constructor 'SphereShape3D(...)' in .tscn (define a [sub_resource type=\"SphereShape3D\" id=\"...\"] and reference SubResource(\"...\"))"
+        },
+        {
+          "code": "FC-CAM-01",
+          "file": "scenes/",
+          "detail": "project contains no Camera3D in any scene or script"
+        },
+        {
+          "code": "FC-RT-ERR",
+          "file": "godot-stderr",
+          "detail": "ERROR: res://scenes/main.tscn:4 - Parse Error: Unexpected end of file."
+        },
+        {
+          "code": "FC-RT-ERR",
+          "file": "godot-stderr",
+          "detail": "ERROR: Failed loading resource: res://scenes/main.tscn. Make sure resources have been imported by opening the project in the editor at least once."
+        }
+      ],
+      "introduced_regressions": [
+        {
+          "code": "FC-PROJ-01",
+          "file": "scenes/main.tscn:21",
+          "detail": "invalid inline resource constructor 'BoxShape3D(...)' in .tscn (define a [sub_resource type=\"BoxShape3D\" id=\"...\"] and reference SubResource(\"...\"))"
+        },
+        {
+          "code": "FC-PROJ-01",
+          "file": "scenes/main.tscn:30",
+          "detail": "invalid inline resource constructor 'CapsuleShape3D(...)' in .tscn (define a [sub_resource type=\"CapsuleShape3D\" id=\"...\"] and reference SubResource(\"...\"))"
+        },
+        {
+          "code": "FC-PROJ-01",
+          "file": "scenes/main.tscn:39",
+          "detail": "invalid inline resource constructor 'SphereShape3D(...)' in .tscn (define a [sub_resource type=\"SphereShape3D\" id=\"...\"] and reference SubResource(\"...\"))"
+        },
+        {
+          "code": "FC-CAM-01",
+          "file": "scenes/",
+          "detail": "project contains no Camera3D in any scene or script"
+        },
+        {
+          "code": "FC-RT-ERR",
+          "file": "godot-stderr",
+          "detail": "ERROR: res://scenes/main.tscn:4 - Parse Error: Unexpected end of file."
+        },
+        {
+          "code": "FC-RT-ERR",
+          "file": "godot-stderr",
+          "detail": "ERROR: Failed loading resource: res://scenes/main.tscn. Make sure resources have been imported by opening the project in the editor at least once."
+        }
+      ],
+      "raw_excerpt": "FILE: project.godot\n```\nconfig_version=5\n\n[application]\nrun/main_scene=\"res://scenes/main.tscn\"\n```\n\nFILE: scenes/main.tscn\n```\n[gd_scene format=\"3\" ver=\"4\"]\n\n\nsub_resource id=\"Camera3D\" type=\"Camera3D\"\nposition = Vector3(0, 3, 8)\n\n\nnode name=\"Main\" type=\"Node3D\"\n\n\nnode name=\"Ground\" type=\"StaticBody3D\"\ncollision_layer = 1\nposition = Vector3(0, -0.25, 0)\n\nchild name=\"MeshInstance3D\" type=\"MeshInstance3D\"\nmesh = res://meshes/cube.gdgd\nscale = Vector3(20, 0.5, 20)\n\n\nchild name=\"CollisionShape3D\" type=\"CollisionShape3D\"\nshape = BoxShape3D(Vector3(20, 0.5, 20))\n\n\nnode name=\"Player\" type=\"Character"
+    },
+    {
+      "model": "wishsmith-gamecoder:4b-v04",
+      "track": "track_b",
+      "task_id": "CREATE-GD-02_godot4_coin_trigger",
+      "engine": "godot4",
+      "turn": 2,
+      "written_files": [
+        "scenes/main.tscn"
+      ],
+      "parse_failed": false,
+      "remaining_errors": [
+        {
+          "code": "FC-CAM-01",
+          "file": "scenes/",
+          "detail": "project contains no Camera3D in any scene or script"
+        },
+        {
+          "code": "FC-RT-ERR",
+          "file": "godot-stderr",
+          "detail": "ERROR: res://scenes/main.tscn:3 - Parse Error: Unexpected end of file."
+        },
+        {
+          "code": "FC-RT-ERR",
+          "file": "godot-stderr",
+          "detail": "ERROR: Failed loading resource: res://scenes/main.tscn. Make sure resources have been imported by opening the project in the editor at least once."
+        },
+        {
+          "code": "FC-RT-ERR",
+          "file": "godot-stderr",
+          "detail": "ERROR: Error loading resource: 'res://scenes/main.tscn'."
+        },
+        {
+          "code": "FC-RT-LOAD",
+          "file": "runtime",
+          "detail": "failed to load PackedScene: res://scenes/main.tscn"
+        }
+      ],
+      "introduced_regressions": [
+        {
+          "code": "FC-CAM-01",
+          "file": "scenes/",
+          "detail": "project contains no Camera3D in any scene or script"
+        },
+        {
+          "code": "FC-RT-ERR",
+          "file": "godot-stderr",
+          "detail": "ERROR: res://scenes/main.tscn:3 - Parse Error: Unexpected end of file."
+        },
+        {
+          "code": "FC-RT-ERR",
+          "file": "godot-stderr",
+          "detail": "ERROR: Failed loading resource: res://scenes/main.tscn. Make sure resources have been imported by opening the project in the editor at least once."
+        },
+        {
+          "code": "FC-RT-ERR",
+          "file": "godot-stderr",
+          "detail": "ERROR: Error loading resource: 'res://scenes/main.tscn'."
+        },
+        {
+          "code": "FC-RT-LOAD",
+          "file": "runtime",
+          "detail": "failed to load PackedScene: res://scenes/main.tscn"
+        }
+      ],
+      "raw_excerpt": "FILE: scenes/main.tscn\n```\n[gd_scene format=\"3\" ver=\"4\"]\n\nsub_resource id=\"Camera3D\" type=\"Camera3D\"\nposition = Vector3(0, 3, 8)\n\nsub_resource id=\"BoxShape3D\" type=\"BoxShape3D\"\nsize = Vector3(20, 0.5, 20)\n\nsub_resource id=\"CapsuleShape3D\" type=\"CapsuleShape3D\"\nradius = 0.5\nheight = 1.5\n\nsub_resource id=\"SphereShape3D\" type=\"SphereShape3D\"\nradius = 0.5\n\nnode name=\"Main\" type=\"Node3D\"\n\nnode name=\"Camera3D\" type=\"Camera3D\"\nposition = Vector3(0, 3, 8)\n\nnode name=\"Ground\" type=\"StaticBody3D\"\ncollision_layer = 1\nposition = Vector3(0, -0.25, 0)\n\nchild name=\"MeshInstance3D\" type=\"MeshInstance3D\"\nmesh "
+    },
+    {
+      "model": "wishsmith-gamecoder:4b-v04",
+      "track": "track_b",
+      "task_id": "CREATE-GD-02_godot4_coin_trigger",
+      "engine": "godot4",
+      "turn": 3,
+      "written_files": [
+        "scenes/main.tscn"
+      ],
+      "parse_failed": false,
+      "remaining_errors": [
+        {
+          "code": "FC-CAM-01",
+          "file": "scenes/",
+          "detail": "project contains no Camera3D in any scene or script"
+        },
+        {
+          "code": "FC-RT-ERR",
+          "file": "godot-stderr",
+          "detail": "ERROR: res://scenes/main.tscn:3 - Parse Error: Unexpected end of file."
+        },
+        {
+          "code": "FC-RT-ERR",
+          "file": "godot-stderr",
+          "detail": "ERROR: Failed loading resource: res://scenes/main.tscn. Make sure resources have been imported by opening the project in the editor at least once."
+        },
+        {
+          "code": "FC-RT-ERR",
+          "file": "godot-stderr",
+          "detail": "ERROR: Error loading resource: 'res://scenes/main.tscn'."
+        },
+        {
+          "code": "FC-RT-LOAD",
+          "file": "runtime",
+          "detail": "failed to load PackedScene: res://scenes/main.tscn"
+        }
+      ],
+      "introduced_regressions": [
+        {
+          "code": "FC-CAM-01",
+          "file": "scenes/",
+          "detail": "project contains no Camera3D in any scene or script"
+        },
+        {
+          "code": "FC-RT-ERR",
+          "file": "godot-stderr",
+          "detail": "ERROR: res://scenes/main.tscn:3 - Parse Error: Unexpected end of file."
+        },
+        {
+          "code": "FC-RT-ERR",
+          "file": "godot-stderr",
+          "detail": "ERROR: Failed loading resource: res://scenes/main.tscn. Make sure resources have been imported by opening the project in the editor at least once."
+        },
+        {
+          "code": "FC-RT-ERR",
+          "file": "godot-stderr",
+          "detail": "ERROR: Error loading resource: 'res://scenes/main.tscn'."
+        },
+        {
+          "code": "FC-RT-LOAD",
+          "file": "runtime",
+          "detail": "failed to load PackedScene: res://scenes/main.tscn"
+        }
+      ],
+      "raw_excerpt": "FILE: scenes/main.tscn\n```\n[gd_scene format=\"3\" ver=\"4\"]\n\nsub_resource id=\"Camera3D\" type=\"Camera3D\"\nposition = Vector3(0, 3, 8)\n\nsub_resource id=\"BoxShape3D\" type=\"BoxShape3D\"\nsize = Vector3(20, 0.5, 20)\n\nsub_resource id=\"CapsuleShape3D\" type=\"CapsuleShape3D\"\nradius = 0.5\nheight = 1.5\n\nsub_resource id=\"SphereShape3D\" type=\"SphereShape3D\"\nradius = 0.5\n\nnode name=\"Main\" type=\"Node3D\"\n\nnode name=\"Camera3D\" type=\"Camera3D\"\nposition = Vector3(0, 3, 8)\n\nnode name=\"Ground\" type=\"StaticBody3D\"\ncollision_layer = 1\nposition = Vector3(0, -0.25, 0)\n\nchild name=\"MeshInstance3D\" type=\"MeshInstance3D\"\nmesh "
+    }
+  ]
+}

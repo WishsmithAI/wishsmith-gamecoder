@@ -3,7 +3,7 @@ set -euo pipefail
 
 # Register a local Wishsmith-GameCoder GGUF checkpoint into Ollama.
 # Usage:
-#   ./scripts/install_ollama.sh 3b-v03 /path/to/wishsmith-gamecoder-3b-v0.3-Q4_K_M.gguf
+#   ./scripts/install_ollama.sh 4b-v04 /path/to/wishsmith-gamecoder-4b-v0.4-Q4_K_M.gguf
 #   ./scripts/install_ollama.sh 7b     /path/to/wishsmith-gamecoder-7b-Q4_K_M.gguf
 #   ./scripts/install_ollama.sh 14b    /path/to/wishsmith-gamecoder-14b-Q4_K_M.gguf
 
