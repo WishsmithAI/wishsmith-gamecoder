@@ -1,8 +1,8 @@
 {
   "name": "@wishsmithai/wishsmith-gamecoder",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "type": "module",
-  "description": "Wishsmith-GameCoder — 100% clean-room Apache-2.0 verifier-guided (RLVR / SFT-NLL Anchored DPO) multi-engine game-coding & live edge co-player model family (4B / 7B / 14B for Godot 4.4+, HTML5 Canvas2D/WebGL, Unity YAML/C#, and Wishsmith-Passport).",
+  "description": "Wishsmith-GameCoder — 100% clean-room Apache-2.0 verifier-guided (RLVR / SFT-NLL Anchored DPO / APO-zero) multi-engine game-coding & live edge co-player model family (2B / 4B / 7B / 14B for Godot 4.4+, HTML5 Canvas2D/WebGL, Unity YAML/C#, and Wishsmith-Passport).",
   "license": "Apache-2.0",
   "scripts": {
     "verify": "node ./scripts/verify_gamecoder_repo.mjs",

@@ -1,9 +1,12 @@
-# Model Card: Wishsmith-GameCoder (`7B` & `14B`, `v0.1` / `v0.2`)
+# Model Card: Wishsmith-GameCoder (`2B`, `4B`, `7B`, & `14B`, `v0.1`–`v0.5` / `v1.1`)
 
 ## Overview
 - **Developed by:** Wishsmith AI (`wishsmithai.ai`)
-- **Base Models:** `Qwen/Qwen2.5-Coder-7B-Instruct` and `Qwen/Qwen2.5-Coder-14B-Instruct` (Apache-2.0)
-- **Training Paradigm:** Verifier-Guided Reinforcement Learning with Verifiable Rewards (RLVR) — 4-bit NF4 QLoRA (`r=32`, `alpha=64`, all 7 attention/MLP linear projections) **SFT → Hard-Negative DPO (`beta=0.1`)**, merged to FP16 and quantized to `Q4_K_M` GGUF via `llama.cpp`.
+- **Base Models (100% `Apache-2.0`):** `Qwen/Qwen3.5-2B` (`Qwen3_5ForConditionalGeneration`), `Qwen/Qwen3-4B-Instruct-2507`, `Qwen/Qwen2.5-Coder-7B-Instruct`, and `Qwen/Qwen2.5-Coder-14B-Instruct`.
+- **Training Paradigms:**
+  - **`4B-v0.5` (Flagship Edge Co-Player, `1.933 GiB` `Q3_K_M`):** 4-bit NF4 QLoRA SFT (`65` steps, `3,192` clean-room rows) → TRL `1.19` SFT-NLL Anchored DPO (`loss_type=["sigmoid","sft"]`, `loss_weights=[1.0, 0.5]`, `25` steps, `1,222` pairs; `rewards/margin +1.177`, `80%` reward accuracy, `94.3%` token accuracy) → **NEW 4B Strict Zero-Fallback Passport record (`27/30 = 90.0%`, `100%` JSON valid, `582.4 ms` = `1.54×` faster than base)**.
+  - **`Qwen3.5-2B v1.1` (Experimental Ultra-Compact `1.197 GiB` `Q4_K_M` / `1.034 GiB` `Q3_K_M` + 4× `29.85 MB` `r=8` Cartridges):** Pure `bfloat16` (`Qwen3_5ForConditionalGeneration`, frozen vision encoder, `GatedDeltaNet` `linear_attn` + `self_attn` LoRA) 4-stage pipeline on `dataset-cleanroom-v1.0-1m` (`41,644` mid-train rows, `loss 0.4576`) → 4× `r=8` specialist cartridges (`passport_director` `0.0514`, `recipe_remix` `0.1279`, `godot4_pro` `0.7148`, `web_unity` `0.5263`) + Unified `r=32` SFT (`25,365` rows, `loss 0.3619`) → native `APO-zero` (`3,500` pairs, `loss 0.4767`) on Colab L4 (`peak 5.23 GB` VRAM).
+  - **`7B` / `14B` (`v0.1` / `v0.2`):** 4-bit NF4 QLoRA (`r=32`, `alpha=64`) SFT → Hard-Negative DPO (`beta=0.1`), merged to FP16 and quantized to `Q4_K_M` GGUF via `llama.cpp`.
 - **Target Domains:**
   1. **Godot 4.4.1** (`.tscn` scene graph structure, `project.godot` `config_version=5`, GDScript 4 `CharacterBody3D`/`Area3D` physics & grounding)
   2. **HTML5 Canvas 2D / WebGL** (single- and multi-file zero-error browser games with responsive `requestAnimationFrame` loops & in-viewport HUD)

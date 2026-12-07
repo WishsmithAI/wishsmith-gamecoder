@@ -1,0 +1,1396 @@
+{
+  "schema": "wishsmith.bench_manifest/1",
+  "suite_version": "wishbench-3d-v4-24tasks",
+  "model_id": "ollama/wishsmith-qwen35-2b:v1.1",
+  "agent_harness": "ollama-wishbench-v2-heal",
+  "hardware": "Colab L4",
+  "godot_version": "4.4.1-stable",
+  "tier": "full",
+  "repo_commit_sha": "live",
+  "timestamp": "2026-12-07T02:27:28.460Z",
+  "avg_wall_clock_s": 41.8,
+  "total_wall_clock_s": 1003.25,
+  "avg_tokens_per_sec": 90.71,
+  "ab_doubt_kit_lift": {
+    "tasks_total": 24,
+    "without_wishsmith_pass_at_1": 0.2917,
+    "with_diagnostics_pass_at_2": 0.2917,
+    "with_wishsmith_pass_at_3": 0.3333,
+    "diagnostics_lift": 0,
+    "heal_additional_lift": 0.0416,
+    "absolute_lift": 0.0416,
+    "recovered_by_doubt_kit": 1,
+    "recovered_by_deterministic_heal": 1,
+    "by_engine": {
+      "godot4": {
+        "tasks": 8,
+        "pass_at_1": 0,
+        "pass_at_2_diag": 0,
+        "pass_at_3": 0
+      },
+      "web_game": {
+        "tasks": 8,
+        "pass_at_1": 0,
+        "pass_at_2_diag": 0,
+        "pass_at_3": 0
+      },
+      "unity_static": {
+        "tasks": 8,
+        "pass_at_1": 0.875,
+        "pass_at_2_diag": 0.875,
+        "pass_at_3": 1
+      }
+    }
+  },
+  "track_a": {
+    "track": "WishBench-QA",
+    "tasks_total": 0,
+    "checks_total": 0,
+    "checks_passed": 0,
+    "checks_failed": 0,
+    "checks_skipped": 0,
+    "failure_recall": 0,
+    "tasks": [],
+    "metrics": {
+      "pass_at_1": 0,
+      "pass_at_2_diag": 0,
+      "pass_at_3": 0,
+      "zero_spatial_rate": 0,
+      "visual_sanity_rate": 0,
+      "composite": 0
+    }
+  },
+  "track_b": {
+    "track": "WishBench-Creation",
+    "portals_total": 24,
+    "portals_passed": 8,
+    "portals": [
+      {
+        "id": "V4-GD-01_minigolf_windmill_hole",
+        "engine": "godot4",
+        "verdict": "BLOCK",
+        "pass_at_1": false,
+        "pass_at_2_diag": false,
+        "pass_at_3": false,
+        "recovered_by_heal": false,
+        "passed_turn": null,
+        "bot_rate": 0,
+        "visual_ok": false,
+        "web_bundle_ok": false,
+        "final_error_codes": [
+          "FC-PROJ-01",
+          "FC-RT-LOAD"
+        ],
+        "elapsed_s": 91.14,
+        "turns": [
+          {
+            "turn": 1,
+            "ok": false,
+            "written_files": [],
+            "error_codes": [
+              "FC-PROJ-01",
+              "FC-RT-LOAD"
+            ],
+            "newly_introduced_count": 2,
+            "llm_sec": 35.38,
+            "tok_per_sec": 101.57
+          },
+          {
+            "turn": 2,
+            "ok": false,
+            "written_files": [],
+            "error_codes": [
+              "FC-PROJ-01",
+              "FC-RT-LOAD"
+            ],
+            "newly_introduced_count": 2,
+            "llm_sec": 36.17,
+            "tok_per_sec": 100.23
+          },
+          {
+            "turn": 3,
+            "ok": false,
+            "written_files": [],
+            "error_codes": [
+              "FC-PROJ-01",
+              "FC-RT-LOAD"
+            ],
+            "newly_introduced_count": 2,
+            "llm_sec": 4.08,
+            "tok_per_sec": 96.3
+          }
+        ]
+      },
+      {
+        "id": "V4-GD-02_sky_platformer_spring_coins",
+        "engine": "godot4",
+        "verdict": "BLOCK",
+        "pass_at_1": false,
+        "pass_at_2_diag": false,
+        "pass_at_3": false,
+        "recovered_by_heal": false,
+        "passed_turn": null,
+        "bot_rate": 0,
+        "visual_ok": false,
+        "web_bundle_ok": false,
+        "final_error_codes": [
+          "FC-RES-01",
+          "FC-CAM-01",
+          "FC-RT-LOAD"
+        ],
+        "elapsed_s": 20.58,
+        "turns": [
+          {
+            "turn": 1,
+            "ok": false,
+            "written_files": [
+              "project.godot"
+            ],
+            "error_codes": [
+              "FC-PROJ-01",
+              "FC-CAM-01",
+              "FC-RT-LOAD"
+            ],
+            "newly_introduced_count": 4,
+            "llm_sec": 1.91,
+            "tok_per_sec": 95.87
+          },
+          {
+            "turn": 2,
+            "ok": false,
+            "written_files": [
+              "project.godot"
+            ],
+            "error_codes": [
+              "FC-PROJ-01",
+              "FC-CAM-01",
+              "FC-RT-LOAD"
+            ],
+            "newly_introduced_count": 3,
+            "llm_sec": 1.51,
+            "tok_per_sec": 94.95
+          },
+          {
+            "turn": 3,
+            "ok": false,
+            "written_files": [
+              "project.godot"
+            ],
+            "error_codes": [
+              "FC-RES-01",
+              "FC-CAM-01",
+              "FC-RT-LOAD"
+            ],
+            "newly_introduced_count": 3,
+            "llm_sec": 1.66,
+            "tok_per_sec": 95.32
+          }
+        ]
+      },
+      {
+        "id": "V4-GD-03_kart_checkpoint_circuit",
+        "engine": "godot4",
+        "verdict": "BLOCK",
+        "pass_at_1": false,
+        "pass_at_2_diag": false,
+        "pass_at_3": false,
+        "recovered_by_heal": false,
+        "passed_turn": null,
+        "bot_rate": 0,
+        "visual_ok": false,
+        "web_bundle_ok": false,
+        "final_error_codes": [
+          "FC-PROJ-01",
+          "FC-CAM-01",
+          "FC-RT-LOAD"
+        ],
+        "elapsed_s": 18.91,
+        "turns": [
+          {
+            "turn": 1,
+            "ok": false,
+            "written_files": [
+              "project.godot"
+            ],
+            "error_codes": [
+              "FC-PROJ-01",
+              "FC-CAM-01",
+              "FC-RT-LOAD"
+            ],
+            "newly_introduced_count": 4,
+            "llm_sec": 0.93,
+            "tok_per_sec": 95.53
+          },
+          {
+            "turn": 2,
+            "ok": false,
+            "written_files": [
+              "project.godot"
+            ],
+            "error_codes": [
+              "FC-PROJ-01",
+              "FC-CAM-01",
+              "FC-RT-LOAD"
+            ],
+            "newly_introduced_count": 3,
+            "llm_sec": 0.98,
+            "tok_per_sec": 94.16
+          },
+          {
+            "turn": 3,
+            "ok": false,
+            "written_files": [
+              "project.godot"
+            ],
+            "error_codes": [
+              "FC-PROJ-01",
+              "FC-CAM-01",
+              "FC-RT-LOAD"
+            ],
+            "newly_introduced_count": 3,
+            "llm_sec": 1.5,
+            "tok_per_sec": 95.54
+          }
+        ]
+      },
+      {
+        "id": "V4-GD-04_voxel_mansion_builder",
+        "engine": "godot4",
+        "verdict": "BLOCK",
+        "pass_at_1": false,
+        "pass_at_2_diag": false,
+        "pass_at_3": false,
+        "recovered_by_heal": false,
+        "passed_turn": null,
+        "bot_rate": 0,
+        "visual_ok": false,
+        "web_bundle_ok": false,
+        "final_error_codes": [
+          "FC-PROJ-01",
+          "FC-CAM-01",
+          "FC-RT-ERR",
+          "FC-RT-ERR",
+          "FC-RT-LOAD"
+        ],
+        "elapsed_s": 18,
+        "turns": [
+          {
+            "turn": 1,
+            "ok": false,
+            "written_files": [
+              "project.godot"
+            ],
+            "error_codes": [
+              "FC-PROJ-01",
+              "FC-CAM-01",
+              "FC-RT-ERR",
+              "FC-RT-LOAD"
+            ],
+            "newly_introduced_count": 6,
+            "llm_sec": 0.79,
+            "tok_per_sec": 93.79
+          },
+          {
+            "turn": 2,
+            "ok": false,
+            "written_files": [
+              "project.godot"
+            ],
+            "error_codes": [
+              "FC-PROJ-01",
+              "FC-CAM-01",
+              "FC-RT-ERR",
+              "FC-RT-LOAD"
+            ],
+            "newly_introduced_count": 6,
+            "llm_sec": 0.86,
+            "tok_per_sec": 92.69
+          },
+          {
+            "turn": 3,
+            "ok": false,
+            "written_files": [
+              "project.godot"
+            ],
+            "error_codes": [
+              "FC-PROJ-01",
+              "FC-CAM-01",
+              "FC-RT-ERR",
+              "FC-RT-LOAD"
+            ],
+            "newly_introduced_count": 5,
+            "llm_sec": 0.85,
+            "tok_per_sec": 93.77
+          }
+        ]
+      },
+      {
+        "id": "V4-GD-05_cozy_animal_sanctuary",
+        "engine": "godot4",
+        "verdict": "BLOCK",
+        "pass_at_1": false,
+        "pass_at_2_diag": false,
+        "pass_at_3": false,
+        "recovered_by_heal": false,
+        "passed_turn": null,
+        "bot_rate": 0,
+        "visual_ok": false,
+        "web_bundle_ok": false,
+        "final_error_codes": [
+          "FC-PROJ-01",
+          "FC-CAM-01",
+          "FC-RT-ERR",
+          "FC-RT-ERR",
+          "FC-RT-LOAD"
+        ],
+        "elapsed_s": 35.86,
+        "turns": [
+          {
+            "turn": 1,
+            "ok": false,
+            "written_files": [
+              "project.godot"
+            ],
+            "error_codes": [
+              "FC-PROJ-01",
+              "FC-CAM-01",
+              "FC-RT-ERR",
+              "FC-RT-LOAD"
+            ],
+            "newly_introduced_count": 6,
+            "llm_sec": 6.66,
+            "tok_per_sec": 95.91
+          },
+          {
+            "turn": 2,
+            "ok": false,
+            "written_files": [
+              "project.godot"
+            ],
+            "error_codes": [
+              "FC-PROJ-01",
+              "FC-CAM-01",
+              "FC-RT-ERR",
+              "FC-RT-LOAD"
+            ],
+            "newly_introduced_count": 6,
+            "llm_sec": 6.83,
+            "tok_per_sec": 94.45
+          },
+          {
+            "turn": 3,
+            "ok": false,
+            "written_files": [
+              "project.godot"
+            ],
+            "error_codes": [
+              "FC-PROJ-01",
+              "FC-CAM-01",
+              "FC-RT-ERR",
+              "FC-RT-LOAD"
+            ],
+            "newly_introduced_count": 5,
+            "llm_sec": 6.85,
+            "tok_per_sec": 94.87
+          }
+        ]
+      },
+      {
+        "id": "V4-GD-06_party_dice_trophy_arena",
+        "engine": "godot4",
+        "verdict": "BLOCK",
+        "pass_at_1": false,
+        "pass_at_2_diag": false,
+        "pass_at_3": false,
+        "recovered_by_heal": false,
+        "passed_turn": null,
+        "bot_rate": 0,
+        "visual_ok": false,
+        "web_bundle_ok": false,
+        "final_error_codes": [
+          "FC-PROJ-01",
+          "FC-CAM-01",
+          "FC-RT-LOAD"
+        ],
+        "elapsed_s": 21,
+        "turns": [
+          {
+            "turn": 1,
+            "ok": false,
+            "written_files": [
+              "project.godot"
+            ],
+            "error_codes": [
+              "FC-PROJ-01",
+              "FC-CAM-01",
+              "FC-RT-LOAD"
+            ],
+            "newly_introduced_count": 4,
+            "llm_sec": 1.78,
+            "tok_per_sec": 98.99
+          },
+          {
+            "turn": 2,
+            "ok": false,
+            "written_files": [
+              "project.godot"
+            ],
+            "error_codes": [
+              "FC-PROJ-01",
+              "FC-CAM-01",
+              "FC-RT-LOAD"
+            ],
+            "newly_introduced_count": 4,
+            "llm_sec": 1.86,
+            "tok_per_sec": 96.99
+          },
+          {
+            "turn": 3,
+            "ok": false,
+            "written_files": [
+              "project.godot"
+            ],
+            "error_codes": [
+              "FC-PROJ-01",
+              "FC-CAM-01",
+              "FC-RT-LOAD"
+            ],
+            "newly_introduced_count": 3,
+            "llm_sec": 1.84,
+            "tok_per_sec": 98.41
+          }
+        ]
+      },
+      {
+        "id": "V4-GD-07_animated_glb_loader_showcase",
+        "engine": "godot4",
+        "verdict": "BLOCK",
+        "pass_at_1": false,
+        "pass_at_2_diag": false,
+        "pass_at_3": false,
+        "recovered_by_heal": false,
+        "passed_turn": null,
+        "bot_rate": 0,
+        "visual_ok": false,
+        "web_bundle_ok": false,
+        "final_error_codes": [
+          "FC-PROJ-01",
+          "FC-CAM-01",
+          "FC-RT-ERR",
+          "FC-RT-ERR",
+          "FC-RT-LOAD"
+        ],
+        "elapsed_s": 20.98,
+        "turns": [
+          {
+            "turn": 1,
+            "ok": false,
+            "written_files": [
+              "project.godot"
+            ],
+            "error_codes": [
+              "FC-PROJ-01",
+              "FC-CAM-01",
+              "FC-RT-ERR",
+              "FC-RT-LOAD"
+            ],
+            "newly_introduced_count": 6,
+            "llm_sec": 1.8,
+            "tok_per_sec": 94.88
+          },
+          {
+            "turn": 2,
+            "ok": false,
+            "written_files": [
+              "project.godot"
+            ],
+            "error_codes": [
+              "FC-PROJ-01",
+              "FC-CAM-01",
+              "FC-RT-ERR",
+              "FC-RT-LOAD"
+            ],
+            "newly_introduced_count": 6,
+            "llm_sec": 1.8,
+            "tok_per_sec": 95.13
+          },
+          {
+            "turn": 3,
+            "ok": false,
+            "written_files": [
+              "project.godot"
+            ],
+            "error_codes": [
+              "FC-PROJ-01",
+              "FC-CAM-01",
+              "FC-RT-ERR",
+              "FC-RT-LOAD"
+            ],
+            "newly_introduced_count": 5,
+            "llm_sec": 1.87,
+            "tok_per_sec": 94.94
+          }
+        ]
+      },
+      {
+        "id": "V4-GD-08_bridge_pressure_switch",
+        "engine": "godot4",
+        "verdict": "BLOCK",
+        "pass_at_1": false,
+        "pass_at_2_diag": false,
+        "pass_at_3": false,
+        "recovered_by_heal": false,
+        "passed_turn": null,
+        "bot_rate": 0,
+        "visual_ok": false,
+        "web_bundle_ok": false,
+        "final_error_codes": [
+          "FC-PROJ-01",
+          "FC-CAM-01",
+          "FC-RT-LOAD"
+        ],
+        "elapsed_s": 18.51,
+        "turns": [
+          {
+            "turn": 1,
+            "ok": false,
+            "written_files": [
+              "project.godot"
+            ],
+            "error_codes": [
+              "FC-PROJ-01",
+              "FC-CAM-01",
+              "FC-RT-LOAD"
+            ],
+            "newly_introduced_count": 4,
+            "llm_sec": 1,
+            "tok_per_sec": 95.3
+          },
+          {
+            "turn": 2,
+            "ok": false,
+            "written_files": [
+              "project.godot"
+            ],
+            "error_codes": [
+              "FC-PROJ-01",
+              "FC-CAM-01",
+              "FC-RT-LOAD"
+            ],
+            "newly_introduced_count": 4,
+            "llm_sec": 1.01,
+            "tok_per_sec": 94.65
+          },
+          {
+            "turn": 3,
+            "ok": false,
+            "written_files": [
+              "project.godot"
+            ],
+            "error_codes": [
+              "FC-PROJ-01",
+              "FC-CAM-01",
+              "FC-RT-LOAD"
+            ],
+            "newly_introduced_count": 3,
+            "llm_sec": 1,
+            "tok_per_sec": 94.23
+          }
+        ]
+      },
+      {
+        "id": "V4-WEB-01_minigolf_windmill_putt",
+        "engine": "web_game",
+        "verdict": "BLOCK",
+        "pass_at_1": false,
+        "pass_at_2_diag": false,
+        "pass_at_3": false,
+        "recovered_by_heal": false,
+        "passed_turn": null,
+        "bot_rate": 0,
+        "visual_ok": false,
+        "web_bundle_ok": false,
+        "final_error_codes": [
+          "FC-VIS-BLOWOUT",
+          "FC-VIS-FLAT",
+          "FC-RT-STUCK"
+        ],
+        "elapsed_s": 49.16,
+        "turns": [
+          {
+            "turn": 1,
+            "ok": false,
+            "written_files": [
+              "index.html"
+            ],
+            "error_codes": [
+              "FC-VIS-BLOWOUT",
+              "FC-VIS-FLAT",
+              "FC-RT-STUCK"
+            ],
+            "newly_introduced_count": 3,
+            "llm_sec": 10.25,
+            "tok_per_sec": 103.64
+          },
+          {
+            "turn": 2,
+            "ok": false,
+            "written_files": [
+              "index.html"
+            ],
+            "error_codes": [
+              "FC-VIS-BLOWOUT",
+              "FC-VIS-FLAT",
+              "FC-RT-STUCK"
+            ],
+            "newly_introduced_count": 3,
+            "llm_sec": 10.41,
+            "tok_per_sec": 103.18
+          },
+          {
+            "turn": 3,
+            "ok": false,
+            "written_files": [
+              "index.html"
+            ],
+            "error_codes": [
+              "FC-VIS-BLOWOUT",
+              "FC-VIS-FLAT",
+              "FC-RT-STUCK"
+            ],
+            "newly_introduced_count": 3,
+            "llm_sec": 10.41,
+            "tok_per_sec": 103.04
+          }
+        ]
+      },
+      {
+        "id": "V4-WEB-02_sky_platformer_double_jump",
+        "engine": "web_game",
+        "verdict": "BLOCK",
+        "pass_at_1": false,
+        "pass_at_2_diag": false,
+        "pass_at_3": false,
+        "recovered_by_heal": false,
+        "passed_turn": null,
+        "bot_rate": 0,
+        "visual_ok": false,
+        "web_bundle_ok": false,
+        "final_error_codes": [
+          "FC-VIS-FLAT",
+          "FC-RT-ERR"
+        ],
+        "elapsed_s": 60.24,
+        "turns": [
+          {
+            "turn": 1,
+            "ok": false,
+            "written_files": [
+              "index.html"
+            ],
+            "error_codes": [
+              "FC-VIS-FLAT",
+              "FC-RT-ERR"
+            ],
+            "newly_introduced_count": 2,
+            "llm_sec": 14.64,
+            "tok_per_sec": 96.95
+          },
+          {
+            "turn": 2,
+            "ok": false,
+            "written_files": [
+              "index.html"
+            ],
+            "error_codes": [
+              "FC-VIS-FLAT",
+              "FC-RT-ERR"
+            ],
+            "newly_introduced_count": 2,
+            "llm_sec": 14.43,
+            "tok_per_sec": 96.36
+          },
+          {
+            "turn": 3,
+            "ok": false,
+            "written_files": [
+              "index.html"
+            ],
+            "error_codes": [
+              "FC-VIS-FLAT",
+              "FC-RT-ERR"
+            ],
+            "newly_introduced_count": 2,
+            "llm_sec": 14.49,
+            "tok_per_sec": 95.91
+          }
+        ]
+      },
+      {
+        "id": "V4-WEB-03_kart_racer_ai_rival",
+        "engine": "web_game",
+        "verdict": "BLOCK",
+        "pass_at_1": false,
+        "pass_at_2_diag": false,
+        "pass_at_3": false,
+        "recovered_by_heal": false,
+        "passed_turn": null,
+        "bot_rate": 0,
+        "visual_ok": false,
+        "web_bundle_ok": false,
+        "final_error_codes": [
+          "FC-PROJ-01",
+          "FC-WEB-CANVAS",
+          "FC-VIS-BLOWOUT",
+          "FC-VIS-FLAT",
+          "FC-RES-01"
+        ],
+        "elapsed_s": 107.28,
+        "turns": [
+          {
+            "turn": 1,
+            "ok": false,
+            "written_files": [],
+            "error_codes": [
+              "FC-PROJ-01",
+              "FC-WEB-CANVAS",
+              "FC-VIS-BLOWOUT",
+              "FC-VIS-FLAT",
+              "FC-RES-01"
+            ],
+            "newly_introduced_count": 5,
+            "llm_sec": 37.5,
+            "tok_per_sec": 95.77
+          },
+          {
+            "turn": 2,
+            "ok": false,
+            "written_files": [],
+            "error_codes": [
+              "FC-PROJ-01",
+              "FC-WEB-CANVAS",
+              "FC-VIS-BLOWOUT",
+              "FC-VIS-FLAT",
+              "FC-RES-01"
+            ],
+            "newly_introduced_count": 5,
+            "llm_sec": 38.22,
+            "tok_per_sec": 94.87
+          },
+          {
+            "turn": 3,
+            "ok": false,
+            "written_files": [],
+            "error_codes": [
+              "FC-PROJ-01",
+              "FC-WEB-CANVAS",
+              "FC-VIS-BLOWOUT",
+              "FC-VIS-FLAT",
+              "FC-RES-01"
+            ],
+            "newly_introduced_count": 5,
+            "llm_sec": 3.09,
+            "tok_per_sec": 93.69
+          }
+        ]
+      },
+      {
+        "id": "V4-WEB-04_voxel_mansion_architect",
+        "engine": "web_game",
+        "verdict": "BLOCK",
+        "pass_at_1": false,
+        "pass_at_2_diag": false,
+        "pass_at_3": false,
+        "recovered_by_heal": false,
+        "passed_turn": null,
+        "bot_rate": 0,
+        "visual_ok": false,
+        "web_bundle_ok": false,
+        "final_error_codes": [
+          "FC-PROJ-01",
+          "FC-WEB-CANVAS",
+          "FC-VIS-BLOWOUT",
+          "FC-VIS-FLAT",
+          "FC-RES-01"
+        ],
+        "elapsed_s": 105.44,
+        "turns": [
+          {
+            "turn": 1,
+            "ok": false,
+            "written_files": [],
+            "error_codes": [
+              "FC-PROJ-01",
+              "FC-WEB-CANVAS",
+              "FC-VIS-BLOWOUT",
+              "FC-VIS-FLAT",
+              "FC-RES-01"
+            ],
+            "newly_introduced_count": 5,
+            "llm_sec": 36.54,
+            "tok_per_sec": 98.33
+          },
+          {
+            "turn": 2,
+            "ok": false,
+            "written_files": [],
+            "error_codes": [
+              "FC-PROJ-01",
+              "FC-WEB-CANVAS",
+              "FC-VIS-BLOWOUT",
+              "FC-VIS-FLAT",
+              "FC-RES-01"
+            ],
+            "newly_introduced_count": 5,
+            "llm_sec": 37.44,
+            "tok_per_sec": 96.86
+          },
+          {
+            "turn": 3,
+            "ok": false,
+            "written_files": [],
+            "error_codes": [
+              "FC-PROJ-01",
+              "FC-WEB-CANVAS",
+              "FC-VIS-BLOWOUT",
+              "FC-VIS-FLAT",
+              "FC-RES-01"
+            ],
+            "newly_introduced_count": 5,
+            "llm_sec": 2.98,
+            "tok_per_sec": 94.57
+          }
+        ]
+      },
+      {
+        "id": "V4-WEB-05_cozy_tower_defense",
+        "engine": "web_game",
+        "verdict": "BLOCK",
+        "pass_at_1": false,
+        "pass_at_2_diag": false,
+        "pass_at_3": false,
+        "recovered_by_heal": false,
+        "passed_turn": null,
+        "bot_rate": 0,
+        "visual_ok": false,
+        "web_bundle_ok": false,
+        "final_error_codes": [
+          "FC-PROJ-01",
+          "FC-WEB-CANVAS",
+          "FC-VIS-BLOWOUT",
+          "FC-VIS-FLAT",
+          "FC-RES-01"
+        ],
+        "elapsed_s": 70.86,
+        "turns": [
+          {
+            "turn": 1,
+            "ok": false,
+            "written_files": [],
+            "error_codes": [
+              "FC-PROJ-01",
+              "FC-WEB-CANVAS",
+              "FC-VIS-BLOWOUT",
+              "FC-VIS-FLAT",
+              "FC-RES-01"
+            ],
+            "newly_introduced_count": 5,
+            "llm_sec": 16.51,
+            "tok_per_sec": 0
+          },
+          {
+            "turn": 2,
+            "ok": false,
+            "written_files": [],
+            "error_codes": [
+              "FC-PROJ-01",
+              "FC-WEB-CANVAS",
+              "FC-VIS-BLOWOUT",
+              "FC-VIS-FLAT",
+              "FC-RES-01"
+            ],
+            "newly_introduced_count": 5,
+            "llm_sec": 13.09,
+            "tok_per_sec": 0
+          },
+          {
+            "turn": 3,
+            "ok": false,
+            "written_files": [],
+            "error_codes": [
+              "FC-PROJ-01",
+              "FC-WEB-CANVAS",
+              "FC-VIS-BLOWOUT",
+              "FC-VIS-FLAT",
+              "FC-RES-01"
+            ],
+            "newly_introduced_count": 5,
+            "llm_sec": 12.8,
+            "tok_per_sec": 0
+          }
+        ]
+      },
+      {
+        "id": "V4-WEB-06_party_prize_wheel_clash",
+        "engine": "web_game",
+        "verdict": "BLOCK",
+        "pass_at_1": false,
+        "pass_at_2_diag": false,
+        "pass_at_3": false,
+        "recovered_by_heal": false,
+        "passed_turn": null,
+        "bot_rate": 0,
+        "visual_ok": false,
+        "web_bundle_ok": false,
+        "final_error_codes": [
+          "FC-VIS-BLOWOUT",
+          "FC-VIS-FLAT",
+          "FC-RT-ERR"
+        ],
+        "elapsed_s": 75.68,
+        "turns": [
+          {
+            "turn": 1,
+            "ok": false,
+            "written_files": [
+              "index.html"
+            ],
+            "error_codes": [
+              "FC-VIS-BLOWOUT",
+              "FC-VIS-FLAT",
+              "FC-RT-ERR"
+            ],
+            "newly_introduced_count": 3,
+            "llm_sec": 19.65,
+            "tok_per_sec": 96.61
+          },
+          {
+            "turn": 2,
+            "ok": false,
+            "written_files": [
+              "index.html"
+            ],
+            "error_codes": [
+              "FC-VIS-BLOWOUT",
+              "FC-VIS-FLAT",
+              "FC-RT-ERR"
+            ],
+            "newly_introduced_count": 3,
+            "llm_sec": 19.7,
+            "tok_per_sec": 95.98
+          },
+          {
+            "turn": 3,
+            "ok": false,
+            "written_files": [
+              "index.html"
+            ],
+            "error_codes": [
+              "FC-VIS-BLOWOUT",
+              "FC-VIS-FLAT",
+              "FC-RT-ERR"
+            ],
+            "newly_introduced_count": 3,
+            "llm_sec": 19.82,
+            "tok_per_sec": 95.32
+          }
+        ]
+      },
+      {
+        "id": "V4-WEB-07_koala_sanctuary_care",
+        "engine": "web_game",
+        "verdict": "BLOCK",
+        "pass_at_1": false,
+        "pass_at_2_diag": false,
+        "pass_at_3": false,
+        "recovered_by_heal": false,
+        "passed_turn": null,
+        "bot_rate": 0,
+        "visual_ok": false,
+        "web_bundle_ok": false,
+        "final_error_codes": [
+          "FC-PROJ-01",
+          "FC-WEB-CANVAS",
+          "FC-VIS-BLOWOUT",
+          "FC-VIS-FLAT",
+          "FC-RES-01"
+        ],
+        "elapsed_s": 105.89,
+        "turns": [
+          {
+            "turn": 1,
+            "ok": false,
+            "written_files": [],
+            "error_codes": [
+              "FC-PROJ-01",
+              "FC-WEB-CANVAS",
+              "FC-VIS-BLOWOUT",
+              "FC-VIS-FLAT",
+              "FC-RES-01"
+            ],
+            "newly_introduced_count": 5,
+            "llm_sec": 36.83,
+            "tok_per_sec": 97.55
+          },
+          {
+            "turn": 2,
+            "ok": false,
+            "written_files": [],
+            "error_codes": [
+              "FC-PROJ-01",
+              "FC-WEB-CANVAS",
+              "FC-VIS-BLOWOUT",
+              "FC-VIS-FLAT",
+              "FC-RES-01"
+            ],
+            "newly_introduced_count": 5,
+            "llm_sec": 37.71,
+            "tok_per_sec": 96.17
+          },
+          {
+            "turn": 3,
+            "ok": false,
+            "written_files": [],
+            "error_codes": [
+              "FC-PROJ-01",
+              "FC-WEB-CANVAS",
+              "FC-VIS-BLOWOUT",
+              "FC-VIS-FLAT",
+              "FC-RES-01"
+            ],
+            "newly_introduced_count": 5,
+            "llm_sec": 2.93,
+            "tok_per_sec": 94.94
+          }
+        ]
+      },
+      {
+        "id": "V4-WEB-08_isometric_webgl_beacon_quest",
+        "engine": "web_game",
+        "verdict": "BLOCK",
+        "pass_at_1": false,
+        "pass_at_2_diag": false,
+        "pass_at_3": false,
+        "recovered_by_heal": false,
+        "passed_turn": null,
+        "bot_rate": 0,
+        "visual_ok": false,
+        "web_bundle_ok": false,
+        "final_error_codes": [
+          "FC-RT-STUCK",
+          "FC-RES-01"
+        ],
+        "elapsed_s": 92.91,
+        "turns": [
+          {
+            "turn": 1,
+            "ok": false,
+            "written_files": [
+              "index.html"
+            ],
+            "error_codes": [
+              "FC-RT-ERR"
+            ],
+            "newly_introduced_count": 1,
+            "llm_sec": 24.94,
+            "tok_per_sec": 96.6
+          },
+          {
+            "turn": 2,
+            "ok": false,
+            "written_files": [
+              "index.html"
+            ],
+            "error_codes": [
+              "FC-RT-ERR"
+            ],
+            "newly_introduced_count": 1,
+            "llm_sec": 25.42,
+            "tok_per_sec": 95.62
+          },
+          {
+            "turn": 3,
+            "ok": false,
+            "written_files": [
+              "index.html"
+            ],
+            "error_codes": [
+              "FC-RT-STUCK",
+              "FC-RES-01"
+            ],
+            "newly_introduced_count": 2,
+            "llm_sec": 25.81,
+            "tok_per_sec": 94.95
+          }
+        ]
+      },
+      {
+        "id": "V4-UNI-01_minigolf_putter",
+        "engine": "unity_static",
+        "verdict": "PASS",
+        "pass_at_1": true,
+        "pass_at_2_diag": true,
+        "pass_at_3": true,
+        "recovered_by_heal": false,
+        "passed_turn": 1,
+        "bot_rate": 1,
+        "visual_ok": true,
+        "web_bundle_ok": true,
+        "final_error_codes": [],
+        "elapsed_s": 34.97,
+        "turns": [
+          {
+            "turn": 1,
+            "ok": true,
+            "written_files": [
+              "ProjectSettings/ProjectVersion.txt"
+            ],
+            "error_codes": [],
+            "newly_introduced_count": 0,
+            "llm_sec": 34.97,
+            "tok_per_sec": 102.74
+          }
+        ]
+      },
+      {
+        "id": "V4-UNI-02_spring_platformer",
+        "engine": "unity_static",
+        "verdict": "PASS",
+        "pass_at_1": true,
+        "pass_at_2_diag": true,
+        "pass_at_3": true,
+        "recovered_by_heal": false,
+        "passed_turn": 1,
+        "bot_rate": 1,
+        "visual_ok": true,
+        "web_bundle_ok": true,
+        "final_error_codes": [],
+        "elapsed_s": 34.71,
+        "turns": [
+          {
+            "turn": 1,
+            "ok": true,
+            "written_files": [
+              "ProjectSettings/ProjectVersion.txt"
+            ],
+            "error_codes": [],
+            "newly_introduced_count": 0,
+            "llm_sec": 34.71,
+            "tok_per_sec": 103.46
+          }
+        ]
+      },
+      {
+        "id": "V4-UNI-03_kart_ai_racer",
+        "engine": "unity_static",
+        "verdict": "PASS",
+        "pass_at_1": false,
+        "pass_at_2_diag": false,
+        "pass_at_3": true,
+        "recovered_by_heal": true,
+        "passed_turn": "heal",
+        "bot_rate": 1,
+        "visual_ok": true,
+        "web_bundle_ok": true,
+        "final_error_codes": [],
+        "elapsed_s": 8.47,
+        "turns": [
+          {
+            "turn": 1,
+            "ok": false,
+            "written_files": [
+              "ProjectSettings/ProjectVersion.txt",
+              "Assets/Scenes/Main.unity",
+              "Assets/Scripts/KartController.cs.meta"
+            ],
+            "error_codes": [
+              "FC-UNI-CAM-01"
+            ],
+            "newly_introduced_count": 1,
+            "llm_sec": 4.35,
+            "tok_per_sec": 99.01
+          },
+          {
+            "turn": 2,
+            "ok": false,
+            "written_files": [
+              "ProjectSettings/ProjectVersion.txt",
+              "Assets/Scenes/Main.unity",
+              "Assets/Scripts/KartController.cs.meta"
+            ],
+            "error_codes": [
+              "FC-UNI-CAM-01"
+            ],
+            "newly_introduced_count": 1,
+            "llm_sec": 4.12,
+            "tok_per_sec": 98.42
+          },
+          {
+            "turn": "heal",
+            "ok": true,
+            "fixes_applied": 1,
+            "fix_codes": [
+              "FIX-UNI-CAM-01"
+            ],
+            "error_codes": []
+          }
+        ]
+      },
+      {
+        "id": "V4-UNI-04_voxel_placer",
+        "engine": "unity_static",
+        "verdict": "PASS",
+        "pass_at_1": true,
+        "pass_at_2_diag": true,
+        "pass_at_3": true,
+        "recovered_by_heal": false,
+        "passed_turn": 1,
+        "bot_rate": 1,
+        "visual_ok": true,
+        "web_bundle_ok": true,
+        "final_error_codes": [],
+        "elapsed_s": 0.99,
+        "turns": [
+          {
+            "turn": 1,
+            "ok": true,
+            "written_files": [
+              "ProjectSettings/ProjectVersion.txt"
+            ],
+            "error_codes": [],
+            "newly_introduced_count": 0,
+            "llm_sec": 0.99,
+            "tok_per_sec": 95.03
+          }
+        ]
+      },
+      {
+        "id": "V4-UNI-05_companion_follower",
+        "engine": "unity_static",
+        "verdict": "PASS",
+        "pass_at_1": true,
+        "pass_at_2_diag": true,
+        "pass_at_3": true,
+        "recovered_by_heal": false,
+        "passed_turn": 1,
+        "bot_rate": 1,
+        "visual_ok": true,
+        "web_bundle_ok": true,
+        "final_error_codes": [],
+        "elapsed_s": 8.39,
+        "turns": [
+          {
+            "turn": 1,
+            "ok": true,
+            "written_files": [
+              "ProjectSettings/ProjectVersion.txt",
+              "Assets/Scripts/CompanionFollow.cs.meta"
+            ],
+            "error_codes": [],
+            "newly_introduced_count": 0,
+            "llm_sec": 8.39,
+            "tok_per_sec": 97.67
+          }
+        ]
+      },
+      {
+        "id": "V4-UNI-06_checkpoint_timer",
+        "engine": "unity_static",
+        "verdict": "PASS",
+        "pass_at_1": true,
+        "pass_at_2_diag": true,
+        "pass_at_3": true,
+        "recovered_by_heal": false,
+        "passed_turn": 1,
+        "bot_rate": 1,
+        "visual_ok": true,
+        "web_bundle_ok": true,
+        "final_error_codes": [],
+        "elapsed_s": 1.31,
+        "turns": [
+          {
+            "turn": 1,
+            "ok": true,
+            "written_files": [
+              "ProjectSettings/ProjectVersion.txt"
+            ],
+            "error_codes": [],
+            "newly_introduced_count": 0,
+            "llm_sec": 1.31,
+            "tok_per_sec": 94.68
+          }
+        ]
+      },
+      {
+        "id": "V4-UNI-07_party_dice_roller",
+        "engine": "unity_static",
+        "verdict": "PASS",
+        "pass_at_1": true,
+        "pass_at_2_diag": true,
+        "pass_at_3": true,
+        "recovered_by_heal": false,
+        "passed_turn": 1,
+        "bot_rate": 1,
+        "visual_ok": true,
+        "web_bundle_ok": true,
+        "final_error_codes": [],
+        "elapsed_s": 0.91,
+        "turns": [
+          {
+            "turn": 1,
+            "ok": true,
+            "written_files": [
+              "ProjectSettings/ProjectVersion.txt"
+            ],
+            "error_codes": [],
+            "newly_introduced_count": 0,
+            "llm_sec": 0.91,
+            "tok_per_sec": 93.73
+          }
+        ]
+      },
+      {
+        "id": "V4-UNI-08_lantern_keeper",
+        "engine": "unity_static",
+        "verdict": "PASS",
+        "pass_at_1": true,
+        "pass_at_2_diag": true,
+        "pass_at_3": true,
+        "recovered_by_heal": false,
+        "passed_turn": 1,
+        "bot_rate": 1,
+        "visual_ok": true,
+        "web_bundle_ok": true,
+        "final_error_codes": [],
+        "elapsed_s": 1.02,
+        "turns": [
+          {
+            "turn": 1,
+            "ok": true,
+            "written_files": [
+              "ProjectSettings/ProjectVersion.txt"
+            ],
+            "error_codes": [],
+            "newly_introduced_count": 0,
+            "llm_sec": 1.02,
+            "tok_per_sec": 93.79
+          }
+        ]
+      }
+    ],
+    "metrics": {
+      "pass_at_1": 0.2917,
+      "pass_at_2_diag": 0.2917,
+      "pass_at_3": 0.3333,
+      "bot_completion_rate": 0.3333,
+      "visual_sanity_rate": 0.3333,
+      "web_bundle_rate": 0.3333,
+      "composite": 33.33
+    }
+  },
+  "evidence_links": {
+    "eval_harness": "wishbench/run_llm_eval.mjs",
+    "mistakes_log": "wishbench/results/wb_v4_cand_wishsmith_qwen35_2b_v11.mistakes.json",
+    "scoring_spec": "docs/research/PAPER_06_WISHBENCH_V2_SEVEN_MODEL_32B_ABLATION.md"
+  }
+}

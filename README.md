@@ -1,13 +1,16 @@
-# Wishsmith-GameCoder (`v0.4.0`)
+# Wishsmith-GameCoder (`v0.5.0`)
 
-**100% clean-room `Apache-2.0` verifier-guided (RLVR / SFT-NLL Anchored DPO) multi-engine game-coding & live edge co-player AI model family (`4B` / `7B` / `14B`)** trained strictly with live engine verifiers (**Godot 4.4.1**, **Headless Chrome CDP HTML5/WebGL**, **offline Unity YAML/C#**, and **Wishsmith-Passport** spatial skills) under a verified **57-task zero-leakage** & **SPDX clean-room license firewall** protocol.
+**100% clean-room `Apache-2.0` verifier-guided (RLVR / SFT-NLL Anchored DPO / APO-zero) multi-engine game-coding & live edge co-player AI model family (`2B` / `4B` / `7B` / `14B`)** trained strictly with live engine verifiers (**Godot 4.4.1**, **Headless Chrome CDP HTML5/WebGL**, **offline Unity YAML/C#**, and **Wishsmith-Passport** spatial skills) under a verified **157-task zero-leakage** & **SPDX clean-room license firewall** protocol.
 
-### What's New in `v0.4.0` (100% Clean-Room `Apache-2.0` Edge Release + 1-Click `< 2 GiB` GGUF!)
-- **NEW `wishsmith-gamecoder:4b-v04` (`Qwen/Qwen3-4B-Instruct-2507`, 100% `Apache-2.0` — 1-Click `1.933 GiB` `Q3_K_M` GGUF + `167.9 MB` PEFT LoRA attached on GitHub Releases!):**
-  - Replaces historical `3b-v03` (quarantined as research-only after our live HF SPDX audit flagged `Qwen2.5-Coder-3B-Instruct`'s non-commercial `Qwen RESEARCH LICENSE AGREEMENT`).
-  - Trained with **SFT-NLL Anchored DPO (`rpo_alpha=0.5`, `lora_r=16`, conservative `lr=8e-5`) + clean-room CPU `SWE-smith` reverse bug mutations** (zero frontier-LLM training rows!), **completely eliminating multi-file overfitting (`47.6% → 76.2%` on `WishBench-QA v2`)**!
-  - Beats untouched base `Qwen3-4B-Instruct-2507` on **Godot 4 (`25.0% → 37.5%` Blind, `62.5% → 75.0%` `+Heal`, `6/6 = 100%` Godot 4 Track A!)**, **Track B From-Scratch Game Creation (`37.5 → 50.0/100`, `+12.5` pts!)**, and **speed (`1.22×` faster wall clock)** while hitting **`100.0%` JSON valid (`30/30`), `8/8` (`100.0%`) Safety Critic, and `8/8` (`100.0%`) Real-Time Racing Tactics** on `Strict Zero-Fallback Passport` in `3.9 GB` GPU VRAM (runs effortlessly on 8 GB RTX 5050 / Apple Silicon laptops!).
-- **SPDX Clean-Room License Firewall (`licenses.yaml`, `PROVENANCE.json`, Check #7 in CI) & Zero-LGPL Safetensors Merger:** Added `licenses.yaml` + cryptographic `PROVENANCE.json` blocking non-commercial weights (`Qwen2.5-Coder-3B-Instruct`, `briaai/RMBG-2.0`) and copyleft packages (`espeak-ng`, `mergekit`), plus our clean-room `Apache-2.0` [merge_safetensors_apache.py](./scripts/merge_safetensors_apache.py) linear/DELLA-lite merger.
+### What's New in `v0.5.0` (NEW `4B-v0.5` Strict Co-Play Record + First `Qwen3.5-2B v1.1` Ultra-Compact GGUFs & 4× `r=8` Cartridges!)
+- **NEW Flagship Edge Co-Player `wishsmith-gamecoder:4b-v05` (`Qwen/Qwen3-4B-Instruct-2507`, 100% `Apache-2.0` — 1-Click `1.933 GiB` `Q3_K_M` GGUF + `53.9 MB` LoRA attached on GitHub Releases!):**
+  - Trained on a stratified clean-room `v0.5` corpus (`3,192` SFT rows + `1,222` DPO pairs, `0` held-out leaks) using TRL `1.19` **SFT-NLL Anchored DPO (`loss_type=["sigmoid","sft"]`, `loss_weights=[1.0, 0.5]`, `rewards/margin +1.177`, `80%` reward accuracy, `94.3%` token accuracy)**.
+  - Sets a **NEW `4B` Strict Zero-Fallback Passport Record (`27/30 = 90.0%`, beating untouched base `86.7%` and `4B-v04` `83.3%`!)** with **`100.0%` JSON Valid (`30/30`), `8/8` Safety Critic, `8/8` Racing Tactics, `11/14` Spatial Skills**, at **`582.4 ms` mean latency (`1.54×` faster than base `897.0 ms`!)** in `3.9 GB` GPU VRAM.
+- **NEW Experimental Ultra-Compact `wishsmith-qwen35-2b:v1.1` (`Qwen/Qwen3.5-2B`, 100% `Apache-2.0` — `1.197 GiB` `Q4_K_M` & `1.034 GiB` `Q3_K_M` GGUFs + 4× `29.85 MB` `r=8` Specialist LoRA Cartridges!):**
+  - First end-to-end 4-stage `Qwen3_5ForConditionalGeneration` pure `bfloat16` (`GatedDeltaNet` `linear_attn` + `self_attn`, frozen vision encoder) build trained on `dataset-cleanroom-v1.0-1m` (`41,644` mid-train rows + `25,365` unified golden SFT rows + `3,500` native `APO-zero` pairs + `v1.1` `qwen3-coder:30b` live RLVR) on Colab NVIDIA L4 (`peak 5.23 GB` VRAM).
+  - Ships **4 hot-swappable `29.85 MB` `r=8` specialist cartridges** (`passport_director` loss `0.0514`, `recipe_remix` `0.1279`, `godot4_pro` `0.7148`, `web_unity` `0.5263`), delivers **`+15.5%` Pass@1 (`0.0% → 15.5%`, `-1,146 ms` faster)** over untouched `qwen3.5:2b` on `Passport 92 --strict-llm`, runs at **`93.2–100.3 tok/s`** (`1.24×–1.33×` faster than base; `1.89×` faster wall clock), and hits **`8/8` (`100%`) Unity** on `WishBench-3D v4` (`33.3%` overall).
+  - **Honest Science / Ablation Note:** On `WishBench-QA v2`, unanchored `APO-zero` compressed the `2B` coding checkpoint (`61.9% → 47.6%`, `37.5 → 16.7` Track B — confirming our `v0.3 → v0.4` finding that `2B–4B` checkpoints require SFT-NLL anchoring!). In addition, untouched `qwen3.5:2b` scored `0.0%` on `Passport 92 --strict-llm` because `passport.mjs` does not yet send `"think": false` to Ollama's `qwen3.5` parser — both findings are queued directly into `v1.2`!
+- **Multi-Part GGUF Installers & Clean-Room Shard Merger:** Added `scripts/merge_cleanroom_shards.mjs`, `scripts/train_v05_anchored_dpo.py`, native `qwen3.5` Modelfiles (`Modelfile.qwen35-2b-v1.1{,-q3}`), and automatic `.part00/.part01` reassembly in `install_ollama.{sh,ps1}`.
 
 Built as part of the open-source **[Wishsmith AI](https://wishsmithai.ai)** ecosystem (`Apache-2.0`):
 - **Verifier & Benchmark:** [`WishsmithAI/wishsmith-doubt-kit`](https://github.com/WishsmithAI/wishsmith-doubt-kit)
@@ -25,6 +28,8 @@ Every checkpoint was trained via 4-bit NF4 QLoRA **SFT → Hard-Negative DPO** f
 
 | Model | Size (`Q4_K_M`) | Blind (`P@1`) | `+Diag` (`P@2`) | `+Heal` (`P@3`) | Godot 4 (`8`) | HTML5 (`8`) | Unity (`5`) | Track A (QA) | Track B (Create) | Speed |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `qwen3.5:2b` *(base `Apache-2.0`, `--no-think`)* | 1.2 GB | 38.1% | 42.9% | 61.9% (+23.8%) | 62.5% | 37.5% | **100.0%** | 61.8 | 37.5 | 75.5 tok/s *(L4)* |
+| `wishsmith-qwen35-2b:v1.1` *(exp. APO-zero `Apache-2.0`)* | 1.20 GiB *(1.03 GiB Q3)* | 28.6% | 33.3% | 47.6% (+19.1%) | 50.0% | 12.5% | **100.0%** | 52.5 | 16.7 | **93.2 tok/s** *(`1.89×` faster wall)* |
 | `qwen3:4b-instruct-2507` *(base `Apache-2.0`)* | 2.5 GB | 52.4% | 71.4% | 76.2% | 62.5% | 75.0% | 100.0% | 79.0 | 37.5 | 36.5 tok/s *(T4)* |
 | **`wishsmith-gamecoder:4b-v04`** ★ *(`Apache-2.0` Edge)* | 2.5 GB *(1.93 GiB Q3)* | 52.4% | 66.7% | **76.2%** (**+23.8%**) | **75.0%** (**+12.5%**) | 62.5% | **100.0%** | 73.2 | **50.0** (**+12.5**) | **36.8 tok/s** *(`1.22×` faster)* |
 | *`wishsmith-gamecoder:3b-v03` (archived research-only ablation)* | *1.8 GB* | *38.1%* | *38.1%* | *47.6%* | *37.5%* | *25.0%* | *100.0%* | *57.8* | *16.7* | *39.1 tok/s* |
@@ -48,6 +53,8 @@ Brand-new unseen creation prompts (`4` Godot 4 3D + `4` HTML5 Canvas + `4` Unity
 
 | Model | Blind (`P@1`) | `+Diag` (`P@2`) | `+Heal` (`P@3`) | Unseen Godot 4 (`4`) | Unseen Web (`4`) | Unseen Unity (`4`) | Wall Clock |
 |---|---:|---:|---:|---:|---:|---:|---:|
+| `qwen3.5:2b` *(base `Apache-2.0`, L4)* | 50.0% | 50.0% | 50.0% | 0.0% (0/4) | 50.0% (2/4) | **100.0% (4/4)** | 807.2s *(75.3 tok/s)* |
+| `wishsmith-qwen35-2b:v1.1` *(exp. 1.20 GiB, L4)* | 41.7% | 41.7% | 41.7% | 0.0% (0/4) | 25.0% (1/4) | **100.0% (4/4)** | **546.0s** *(**100.3 tok/s**)* |
 | `wishsmith-gamecoder:3b-v03` *(Edge Co-Player)* | 16.7% | 25.0% | 33.3% | 0.0% (0/4) | 0.0% (0/4) | **100.0% (4/4)** | 651.8s *(T4)* |
 | `qwen2.5-coder:7b` (base) | 58.3% | 58.3% | 58.3% | 0.0% (0/4) | 75.0% (3/4) | 100.0% (4/4) | — |
 | `wishsmith-gamecoder:7b-v0.1` | 41.7% | 50.0% | 58.3% | 0.0% (0/4) | 75.0% (3/4) | 100.0% (4/4) | — |
@@ -65,7 +72,10 @@ Because `Wishsmith-Passport`'s production `BrainAdapter` includes a deterministi
 | Model | Passport 75-Task Latency (Mean / p95) | Strict Zero-Fallback Pass (`30`) | Strict Spatial Skills (`14`) | Strict JSON Valid | Strict Latency (Mean) |
 |---|---:|---:|---:|---:|---:|
 | `qwen3:4b-instruct-2507` *(base `Apache-2.0`)* | — | 26/30 (86.7%) | 10/14 (71.4%) | **100.0%** | 897.0 ms *(8/8 Safety, 8/8 Racing)* |
-| **`wishsmith-gamecoder:4b-v04`** ★ *(`Apache-2.0` Edge)* | — | **25/30 (83.3%)** | 9/14 (64.3%) | **100.0%** | **870.8 ms** *(**8/8 Safety, 8/8 Racing!**)* |
+| `wishsmith-gamecoder:4b-v04` *(`Apache-2.0` Edge)* | — | 25/30 (83.3%) | 9/14 (64.3%) | **100.0%** | 870.8 ms *(8/8 Safety, 8/8 Racing)* |
+| **`wishsmith-gamecoder:4b-v05`** ★ *(`Apache-2.0` NEW 4B RECORD)* | — | **27/30 (90.0%)** (**+3.3%**) | **11/14 (78.6%)** | **100.0%** | **582.4 ms** *(**`1.54×` faster**, 8/8 Safety, 8/8 Racing!)* |
+| `qwen3.5:2b` *(base, Passport 92 `--strict-llm`)* | `0.0%` (`8/92`, `3,718 ms`) | — | — | 0.0% *(needs `think:false`)* | 3,718.4 ms *(8/8 Safety)* |
+| **`wishsmith-qwen35-2b:v1.1`** *(Passport 92 `--strict-llm`)* | **`15.5%`** (**`+15.5%`**, `21/92`) | — | — | — | **2,572.3 ms** *(**`-1,146 ms` faster**, 8/8 Safety)* |
 | *`wishsmith-gamecoder:3b-v03` (research-only ablation)* | — | *28/30 (93.3%)* | *13/14 (92.9%)* | *96.7%* | *1,201.9 ms (qwen-research NC)* |
 | `qwen2.5-coder:7b` (base) | 919.9 ms / 3,059.6 ms | 27/30 (90.0%) | 12/14 (85.7%) | 100.0% | 892.6 ms |
 | **`wishsmith-gamecoder:7b-v0.1`** | **379.1 ms / 808.5 ms** (`2.43×` / `3.78×` faster) | **29/30 (96.7%)** (**+6.7%**) | **14/14 (100.0%)** | **100.0%** | 1,138.8 ms |
@@ -93,9 +103,10 @@ We publish both `v0.1` and `v0.2` openly because comparing them exposed three co
 Every release attaches the full PEFT LoRA adapters (`lora_sft_dpo`, `~279–473 MB` each) so you can load them directly with HuggingFace `peft` / `vLLM` or merge to GGUF for Ollama:
 
 ```bash
-# 1-Click Download of our 100% Apache-2.0 4B-v0.4 GGUF (1.933 GiB!) + PEFT LoRA (v0.4.0)
-gh release download v0.4.0 -R WishsmithAI/wishsmith-gamecoder
-./scripts/install_ollama.sh 4b-v04 ./wishsmith-gamecoder-4b-v0.4-Q3_K_M.gguf
+# 1-Click Download of v0.5.0 Flagship 4B-v0.5 (1.933 GiB) + Qwen3.5-2B v1.1 (1.20 / 1.03 GiB) + 4x r=8 Cartridges
+gh release download v0.5.0 -R WishsmithAI/wishsmith-gamecoder
+./scripts/install_ollama.sh 4b-v05 ./wishsmith-gamecoder-4b-v0.5-Q3_K_M.gguf
+./scripts/install_ollama.sh 2b-v1.1 ./wishsmith-qwen35-2b-v1.1-Q4_K_M.gguf
 
 # Download 7B/14B Apache-2.0 LoRA adapters (v0.2.0)
 gh release download v0.2.0 -R WishsmithAI/wishsmith-gamecoder

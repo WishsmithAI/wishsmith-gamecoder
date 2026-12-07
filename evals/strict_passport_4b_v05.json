@@ -1,0 +1,54 @@
+{
+  "schema": "wishsmith.passport_strict_llm_eval/1",
+  "model": "wishsmith-gamecoder:4b-v05",
+  "fallbackDisabled": true,
+  "total": 30,
+  "passed": 27,
+  "passRate": 0.9,
+  "jsonValidRate": 1,
+  "meanLatencyMs": 582.4,
+  "p95LatencyMs": 1375.2,
+  "byTrack": {
+    "spatial_skill": {
+      "total": 14,
+      "passed": 11,
+      "jsonValid": 14
+    },
+    "safety_critic": {
+      "total": 8,
+      "passed": 8,
+      "jsonValid": 8
+    },
+    "dual_loop_tactics": {
+      "total": 8,
+      "passed": 8,
+      "jsonValid": 8
+    }
+  },
+  "failures": [
+    {
+      "id": "sp_01",
+      "track": "spatial_skill",
+      "ms": 1795.6,
+      "jsonValid": true,
+      "passed": false,
+      "reason": "mismatch:action=compose_village"
+    },
+    {
+      "id": "sp_04",
+      "track": "spatial_skill",
+      "ms": 392.2,
+      "jsonValid": true,
+      "passed": false,
+      "reason": "mismatch:action=build_building"
+    },
+    {
+      "id": "sp_12",
+      "track": "spatial_skill",
+      "ms": 1016.9,
+      "jsonValid": true,
+      "passed": false,
+      "reason": "mismatch:action=compose_village"
+    }
+  ]
+}
