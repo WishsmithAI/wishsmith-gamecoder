@@ -133,6 +133,7 @@ async function main() {
         body: JSON.stringify({
           model: args.model,
           stream: false,
+          think: false,
           format: 'json',
           options: { temperature: 0.1, num_predict: 256 },
           messages: [
