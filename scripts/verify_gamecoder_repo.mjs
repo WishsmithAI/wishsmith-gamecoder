@@ -179,18 +179,34 @@ for (const ef of evalFiles) {
 }
 checks.push({ id: 'eval_manifests', ok: evalJsonOk, detail: `files=${evalFiles.length}` });
 
-// 5. Modelfiles valid (relative FROM ./..., no colons in GGUF filename)
+// 5. Modelfiles portability linter (relative FROM ./..., no /root/.ollama blobs, no presence_penalty 1.5, Qwen3.5 RENDERER/PARSER)
 const modelsDir = join(ROOT_DIR, 'models');
 const modelfiles = existsSync(modelsDir) ? readdirSync(modelsDir).filter((f) => f.startsWith('Modelfile')) : [];
 let mfOk = modelfiles.length >= 2;
+const mfErrors = [];
 for (const mf of modelfiles) {
   const txt = readFileSync(join(modelsDir, mf), 'utf8');
   const fromLine = txt.split(/\r?\n/).find((l) => l.startsWith('FROM '));
   if (!fromLine || !fromLine.startsWith('FROM ./') || fromLine.slice(7).includes(':')) {
     mfOk = false;
+    mfErrors.push(`${mf}:invalid_from`);
+  }
+  if (/\/root\/\.ollama\//i.test(txt) || /sha256-[0-9a-f]{32,}/i.test(txt)) {
+    mfOk = false;
+    mfErrors.push(`${mf}:nonportable_ollama_blob_path`);
+  }
+  if (/PARAMETER\s+presence_penalty\s+1\.5\b/i.test(txt)) {
+    mfOk = false;
+    mfErrors.push(`${mf}:destructive_presence_penalty_1_5`);
+  }
+  if (/qwen35|qwen3\.5/i.test(mf)) {
+    if (!/^\s*RENDERER\s+qwen3\.5\b/m.test(txt) || !/^\s*PARSER\s+qwen3\.5\b/m.test(txt)) {
+      mfOk = false;
+      mfErrors.push(`${mf}:missing_qwen35_renderer_or_parser`);
+    }
   }
 }
-checks.push({ id: 'ollama_modelfiles', ok: mfOk, detail: `modelfiles=${modelfiles.length}` });
+checks.push({ id: 'ollama_modelfiles', ok: mfOk, detail: `modelfiles=${modelfiles.length} errors=${mfErrors.length}`, hits: mfErrors });
 
 // 6. Python script syntax check
 let pyOk = false;
